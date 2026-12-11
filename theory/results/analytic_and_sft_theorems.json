@@ -1,0 +1,545 @@
+{
+  "theorem_1_period2_mod6_classification": {
+    "structural_lemmas_verified_up_to": 150,
+    "mod6_table_range": [
+      3,
+      250
+    ],
+    "by_mod6": {
+      "0": {
+        "dag": 13,
+        "self1": 28,
+        "pure_cycle": 0
+      },
+      "1": {
+        "dag": 0,
+        "self1": 0,
+        "pure_cycle": 41
+      },
+      "2": {
+        "dag": 8,
+        "self1": 33,
+        "pure_cycle": 0
+      },
+      "3": {
+        "dag": 18,
+        "self1": 0,
+        "pure_cycle": 24
+      },
+      "4": {
+        "dag": 42,
+        "self1": 0,
+        "pure_cycle": 0
+      },
+      "5": {
+        "dag": 17,
+        "self1": 0,
+        "pure_cycle": 24
+      }
+    },
+    "odd_pure_cycle_samples_b_le_40": [
+      {
+        "base": 5,
+        "mod6": 5,
+        "cycle_width_k": 8
+      },
+      {
+        "base": 7,
+        "mod6": 1,
+        "cycle_width_k": 6
+      },
+      {
+        "base": 13,
+        "mod6": 1,
+        "cycle_width_k": 5
+      },
+      {
+        "base": 17,
+        "mod6": 5,
+        "cycle_width_k": 20
+      },
+      {
+        "base": 19,
+        "mod6": 1,
+        "cycle_width_k": 4
+      },
+      {
+        "base": 25,
+        "mod6": 1,
+        "cycle_width_k": 9
+      },
+      {
+        "base": 29,
+        "mod6": 5,
+        "cycle_width_k": 12
+      },
+      {
+        "base": 31,
+        "mod6": 1,
+        "cycle_width_k": 22
+      },
+      {
+        "base": 33,
+        "mod6": 3,
+        "cycle_width_k": 18
+      },
+      {
+        "base": 37,
+        "mod6": 1,
+        "cycle_width_k": 9
+      },
+      {
+        "base": 39,
+        "mod6": 3,
+        "cycle_width_k": 8
+      }
+    ]
+  },
+  "theorem_2_universal_mersenne_conserved_charge": {
+    "edge_conservation_checks": [
+      {
+        "base": 10,
+        "p": 4,
+        "ovf": "0xa",
+        "d": 3,
+        "states_verified_phi0": 17
+      },
+      {
+        "base": 10,
+        "p": 6,
+        "ovf": "0x2a",
+        "d": 9,
+        "states_verified_phi0": 33
+      },
+      {
+        "base": 10,
+        "p": 8,
+        "ovf": "0xaa",
+        "d": 3,
+        "states_verified_phi0": 3009
+      },
+      {
+        "base": 10,
+        "p": 12,
+        "ovf": "0x888",
+        "d": 9,
+        "states_verified_phi0": 3000
+      },
+      {
+        "base": 7,
+        "p": 6,
+        "ovf": "0x24",
+        "d": 3,
+        "states_verified_phi0": 1859
+      },
+      {
+        "base": 16,
+        "p": 4,
+        "ovf": "0xa",
+        "d": 15,
+        "states_verified_phi0": 157
+      },
+      {
+        "base": 22,
+        "p": 6,
+        "ovf": "0x2a",
+        "d": 21,
+        "states_verified_phi0": 97
+      },
+      {
+        "base": 26,
+        "p": 4,
+        "ovf": "0xa",
+        "d": 5,
+        "states_verified_phi0": 756
+      }
+    ],
+    "base10_p12_mod9_selection": [
+      {
+        "cS": "0x4ad",
+        "cP": "0xb52",
+        "rev12_cS": 2898,
+        "mod9": 0
+      },
+      {
+        "cS": "0xad4",
+        "cP": "0x52b",
+        "rev12_cS": 693,
+        "mod9": 0
+      },
+      {
+        "cS": "0xd4a",
+        "cP": "0x2b5",
+        "rev12_cS": 1323,
+        "mod9": 0
+      }
+    ],
+    "corollary_2_2_all_mask_obstructions": [
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 4,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 7,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 10,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 13,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 16,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 19,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 2,
+        "M_p": 3,
+        "base": 22,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 3,
+        "M_p": 7,
+        "base": 8,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 3,
+        "M_p": 7,
+        "base": 15,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 3,
+        "M_p": 7,
+        "base": 22,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 3,
+        "M_p": 7,
+        "base": 29,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 3,
+        "M_p": 7,
+        "base": 36,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 3,
+        "M_p": 7,
+        "base": 43,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 4,
+        "M_p": 15,
+        "base": 16,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 4,
+        "M_p": 15,
+        "base": 31,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 4,
+        "M_p": 15,
+        "base": 46,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 4,
+        "M_p": 15,
+        "base": 61,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 5,
+        "M_p": 31,
+        "base": 32,
+        "comp1_all_masks": 0
+      },
+      {
+        "p": 5,
+        "M_p": 31,
+        "base": 63,
+        "comp1_all_masks": 0
+      }
+    ]
+  },
+  "theorem_3_symbolic_all_power_of_2_induction": {
+    "family": "b = 2^k (ALL k >= 1)",
+    "period": "2k + 2",
+    "delta": 1,
+    "half_cycle_1_invariant": "(d,d) 0^(m+2) (b-d, b-d-1, b-d-1, b-d-1) (b-1)^(m+2) (d-1, d), d = 2^(r-1)",
+    "half_cycle_2_invariant": "(d,d) 0^(m+3) (b-d, b-2d-1, b-d-1) (b-1)^(m+3) (d-1, d), d = 2^(r-1)",
+    "closing_step": "d = h/2 -> W(m+1) via (6q-1) = b + (2q-1), (4q-1) = b-1, q = 2^(k-2) >= 1",
+    "non_palindrome_proof": "Steps 1, k+1 have leading 1 != trailing 0; all other steps have 2nd digit d != (d-1) = 2nd-to-last digit",
+    "status": "PROVED_SYMBOLICALLY_FOR_ALL_K_GE_1"
+  },
+  "theorem_4_cross_base_sft_spectral_atlas": [
+    {
+      "base": 5,
+      "p": 2,
+      "ovf": "0x2",
+      "description": "Base 5 isolated pure 8-cycle (lambda=1)",
+      "states": 23,
+      "edges": 26,
+      "max_depth": 8,
+      "truncated": false,
+      "nontrivial_sccs": 1,
+      "max_scc_size": 8,
+      "self_loops": 0,
+      "scc_girths": [
+        8
+      ],
+      "lambda_max": 1.0,
+      "topological_entropy_bits_per_digit": 0.0
+    },
+    {
+      "base": 5,
+      "p": 5,
+      "ovf": "0x12",
+      "description": "Base 5 positive-entropy 42-node SFT",
+      "states": 651,
+      "edges": 690,
+      "max_depth": 41,
+      "truncated": false,
+      "nontrivial_sccs": 1,
+      "max_scc_size": 42,
+      "self_loops": 0,
+      "scc_girths": [
+        13
+      ],
+      "lambda_max": 1.047203,
+      "topological_entropy_bits_per_digit": 0.066541
+    },
+    {
+      "base": 6,
+      "p": 6,
+      "ovf": "0x2a",
+      "description": "Base 6 positive-entropy 238-node SFT (contains Hughes 2026 L=6 self-loop)",
+      "states": 9237,
+      "edges": 9962,
+      "max_depth": 37,
+      "truncated": false,
+      "nontrivial_sccs": 7,
+      "max_scc_size": 238,
+      "self_loops": 8,
+      "scc_girths": [
+        1
+      ],
+      "lambda_max": 1.241278,
+      "topological_entropy_bits_per_digit": 0.311826
+    },
+    {
+      "base": 7,
+      "p": 2,
+      "ovf": "0x2",
+      "description": "Base 7 isolated pure 6-cycle (lambda=1)",
+      "states": 19,
+      "edges": 22,
+      "max_depth": 6,
+      "truncated": false,
+      "nontrivial_sccs": 1,
+      "max_scc_size": 6,
+      "self_loops": 0,
+      "scc_girths": [
+        6
+      ],
+      "lambda_max": 1.0,
+      "topological_entropy_bits_per_digit": 0.0
+    },
+    {
+      "base": 7,
+      "p": 6,
+      "ovf": "0x24",
+      "description": "Base 7 dual 44-cycles + 2 dead self-loops",
+      "states": 1859,
+      "edges": 1949,
+      "max_depth": 52,
+      "truncated": false,
+      "nontrivial_sccs": 4,
+      "max_scc_size": 44,
+      "self_loops": 2,
+      "scc_girths": [
+        44,
+        44
+      ],
+      "lambda_max": 1.0,
+      "topological_entropy_bits_per_digit": 0.0
+    },
+    {
+      "base": 10,
+      "p": 8,
+      "ovf": "0xaa",
+      "description": "Base 10 positive-entropy 1,104-node SFT + two 20-cycles",
+      "states": 244785,
+      "edges": 263584,
+      "max_depth": 87,
+      "truncated": false,
+      "nontrivial_sccs": 3,
+      "max_scc_size": 1104,
+      "self_loops": 0,
+      "scc_girths": [
+        48,
+        20,
+        20
+      ],
+      "lambda_max": 1.053304,
+      "topological_entropy_bits_per_digit": 0.074922
+    },
+    {
+      "base": 10,
+      "p": 12,
+      "ovf": "0x888",
+      "description": "Base 10 isolated 9-cycle + three mod-9-selected self-loops",
+      "states": 136653,
+      "edges": 137003,
+      "max_depth": 70,
+      "truncated": false,
+      "nontrivial_sccs": 4,
+      "max_scc_size": 9,
+      "self_loops": 3,
+      "scc_girths": [
+        9
+      ],
+      "lambda_max": 1.0,
+      "topological_entropy_bits_per_digit": 0.0
+    },
+    {
+      "base": 13,
+      "p": 2,
+      "ovf": "0x2",
+      "description": "Base 13 isolated pure 5-cycle (lambda=1)",
+      "states": 18,
+      "edges": 21,
+      "max_depth": 5,
+      "truncated": false,
+      "nontrivial_sccs": 1,
+      "max_scc_size": 5,
+      "self_loops": 0,
+      "scc_girths": [
+        5
+      ],
+      "lambda_max": 1.0,
+      "topological_entropy_bits_per_digit": 0.0
+    },
+    {
+      "base": 19,
+      "p": 2,
+      "ovf": "0x2",
+      "description": "Base 19 isolated pure 4-cycle (lambda=1)",
+      "states": 14,
+      "edges": 17,
+      "max_depth": 4,
+      "truncated": false,
+      "nontrivial_sccs": 1,
+      "max_scc_size": 4,
+      "self_loops": 0,
+      "scc_girths": [
+        4
+      ],
+      "lambda_max": 1.0,
+      "topological_entropy_bits_per_digit": 0.0
+    }
+  ],
+  "theorem_5_asymptotic_growth_rate_theory": [
+    {
+      "base": 2,
+      "gamma_benford_uniform_analytic": 0.73401,
+      "gamma_empirical_mean": 0.5888,
+      "diff": -0.14521
+    },
+    {
+      "base": 3,
+      "gamma_benford_uniform_analytic": 0.54253,
+      "gamma_empirical_mean": 0.59733,
+      "diff": 0.0548
+    },
+    {
+      "base": 4,
+      "gamma_benford_uniform_analytic": 0.47974,
+      "gamma_empirical_mean": 0.47147,
+      "diff": -0.00827
+    },
+    {
+      "base": 5,
+      "gamma_benford_uniform_analytic": 0.44898,
+      "gamma_empirical_mean": 0.45547,
+      "diff": 0.00648
+    },
+    {
+      "base": 6,
+      "gamma_benford_uniform_analytic": 0.43096,
+      "gamma_empirical_mean": 0.42347,
+      "diff": -0.00749
+    },
+    {
+      "base": 7,
+      "gamma_benford_uniform_analytic": 0.41924,
+      "gamma_empirical_mean": 0.40587,
+      "diff": -0.01337
+    },
+    {
+      "base": 8,
+      "gamma_benford_uniform_analytic": 0.4111,
+      "gamma_empirical_mean": 0.39893,
+      "diff": -0.01217
+    },
+    {
+      "base": 9,
+      "gamma_benford_uniform_analytic": 0.40517,
+      "gamma_empirical_mean": 0.37067,
+      "diff": -0.0345
+    },
+    {
+      "base": 10,
+      "gamma_benford_uniform_analytic": 0.40069,
+      "gamma_empirical_mean": 0.412,
+      "diff": 0.01131
+    },
+    {
+      "base": 12,
+      "gamma_benford_uniform_analytic": 0.39447,
+      "gamma_empirical_mean": 0.404,
+      "diff": 0.00953
+    },
+    {
+      "base": 16,
+      "gamma_benford_uniform_analytic": 0.38773,
+      "gamma_empirical_mean": 0.36747,
+      "diff": -0.02026
+    },
+    {
+      "base": 20,
+      "gamma_benford_uniform_analytic": 0.38441,
+      "gamma_empirical_mean": 0.3752,
+      "diff": -0.00921
+    }
+  ]
+}

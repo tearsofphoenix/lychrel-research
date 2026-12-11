@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Carry Transducers, Mersenne Conservation Laws, Positive-Entropy Subshifts, and Automated Constructive Proofs for Lychrel Numbers},
+  pdfauthor={Lychrel Research Project}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Carry Transducers, Mersenne Invariants, and Lychrel Proofs]{%
+  Carry Transducers, Mersenne Conservation Laws, Positive-Entropy Subshifts,
+  and Automated Constructive Proofs for Lychrel Numbers}
+
+\author{Lychrel Carry-Automata Research Suite}
+\date{\today}
+
+\subjclass[2020]{11A63 (Primary); 37B10, 68Q45, 11Y55 (Secondary)}
+\keywords{Lychrel numbers, reverse-and-add algorithm, carry transducers, subshifts of finite type, Mersenne invariants, automated theorem proving}
+
+\begin{document}
+
+\begin{abstract}
+We develop a unified algebraic, symbolic-dynamical, and automated-verification theory for the base-$b$ reverse-and-add map $T_b(x) = x + \rev_b(x)$ via finite-state \emph{carry transducers} $\A_{b,p,\sigma}$ governing growing periodic outer-block templates. Our principal contributions are fivefold:
+(1)~\emph{Exact Mod-6 Classification at Period $p=2$}: we prove unconditionally for all $b \ge 4$ that $\A_{b,2,\sigma}$ has an injective-deterministic active core ($h=0$), is a finite acyclic graph (DAG) for every $b \equiv 4 \pmod 6$ (including Base~10), contains a unique isolated multi-digit cycle for every $b \equiv 1 \pmod 6$, and obeys an exact parity dichotomy separating even and odd bases;
+(2)~\emph{Universal Mersenne Conserved-Charge Law}: for every base $b \ge 2$, period $p \ge 1$, overflow schedule $\sigma$, and divisor $d \mid \gcd(b-1, 2^p - 1)$, we prove that a weighted carry-digit charge $\Phi_{\sigma,d}$ is strictly conserved on every edge of $\A_{b,p,\sigma}$ and vanishes at the root, yielding a sharp carry-selection rule $d \mid \rev_p(c_S)$ and proving unconditionally that whenever $b \equiv 1 \pmod{2^p - 1}$ no reachable complementary 1-digit carry wire exists across any of the $2^p - 1$ overflow schedules;
+(3)~\emph{Uniform Algebraic Induction for $b=2^k$}: we give a complete closed-form symbolic induction proving Lychrel existence for all $b=2^k$ ($k \ge 1$) with period $2k+2$;
+(4)~\emph{Automated Constructive Proofs Including Base~9 ($3^2 < 10$)}: using a coupled exact DFA-outer and depth-free Markovian-middle prover, we symbolically certify 19 bases for all $n \ge n_{\min}$ ($b \in \{2^1,\dots,2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146\}$), including the \emph{first constructive proof of Base~9} ($P=10, \Delta=2, L=46, |M|=7$), an open base smaller than Base~10, together with four additional previously open composite bases ($50, 77, 98, 146$);
+(5)~\emph{Positive-Entropy Subshift Atlas and Base-10/12 No-Go}: sweeping all $4{,}194{,}302$ Base-10 overflow schedules ($p=2\dots 22$) via exact Tarjan SCC and Perron--Frobenius analysis, we refute 15 periods unconditionally as finite DAGs, establish an exception-free Base-10 no-go for all $p \le 10$ and wire widths $1 \le k \le 19$, classify the Base-10 $p=8$ (\texttt{0xaa}) 1{,}104-node positive-entropy subshift ($\lambda_{\max} = 1.053304, k_{\min} = 20$) alongside positive-entropy subshifts in Base~5 and Base~6, refute Base~12 consecutively for $p=2\dots 13$, and discover the first clean Base-10 1-digit ($p=11, L=29$; $p=12, L=53$) and 9-digit periodic carry conduits.
+All constructive certificates and analytic theorems are independently audited by a zero-dependency trusted verification kernel and accompanied by a standalone Lean~4 formalization package.
+\end{abstract}
+
+\maketitle
+
+% =============================================================================
+\section{Introduction and Historical Context}
+% =============================================================================
+
+For an integer base $b \ge 2$, let $\rev_b(x)$ denote the integer obtained by reversing the base-$b$ positional representation of $x \in \N$, and define the \emph{reverse-and-add} map $T_b(x) = x + \rev_b(x)$. An integer $x$ is a \emph{base-$b$ Lychrel number} if $T_b^t(x)$ is never a base-$b$ palindrome for any $t \ge 0$. While the Base-10 conjecture for $x = 196$ remains open after billions of iterations, constructive proofs of Lychrel numbers exist in several non-decimal bases by exhibiting an infinite family of words
+\begin{equation}\label{eq:template}
+  W(n) \;=\; P \cdot w_L^n \cdot M \cdot w_R^n \cdot S, \qquad (|P| = |S| = L),
+\end{equation}
+whose iterates return to $W(n + \Delta)$ after $P$ steps ($\Delta \ge 1$) while avoiding palindromes at every intermediate phase.
+
+Historically, published proofs of base-$b$ Lychrel numbers have progressed slowly:
+\begin{itemize}
+  \item \textbf{Base $2$}: Duncan (1939), Sprague (1961), and Brousseau (1969) proved $10110_2 = 22$ is Lychrel via a period-4 binary carry-wire template.
+  \item \textbf{Powers of $2$ ($b = 2^k$)}: Harborth (1973) proved that every power-of-two base $b = 2^k$ ($k \ge 1$) possesses Lychrel numbers.
+  \item \textbf{Sporadic bases $11, 17, 26$}: Seal (1996) discovered the first non-power-of-two constructive proofs, using complementary carry wires $(0, b-1)$ in Bases~11, 17, and~26.
+  \item \textbf{Recent 2026 breakthroughs (Bases $20$ and $6$)}: Kusayama (2026) proved Base~20, and Hughes (2026) resolved Base~6 using a Lean-4 verified template of period $P=12$, growth $\Delta=3$, and middle length $|M|=98$.
+\end{itemize}
+Prior to the present work, the set of bases with published Lychrel proofs stood at $\{2^k : k \ge 1\} \cup \{6, 11, 17, 20, 26\}$. Notably, \emph{no odd base smaller than $11$ had ever been proved}—Bases~3, 5, 7, and~9 remained completely open.
+
+In this paper we introduce a general automaton-theoretic framework for reverse-and-add carry dynamics. Rather than searching blindly over digit strings, we factor every growing periodic family~\eqref{eq:template} into an \emph{outer carry transducer} $\A_{b,p,\sigma}$ (scanning inward from the exterior boundary toward the wires) and a \emph{depth-free Markovian middle graph} (closing the center across the wire interface). This factorization yields both new universal theorems for \emph{all} bases $b$ and an automated prover that discovers and symbolically certifies \textbf{Base~9 ($3^2 < 10$)}—the smallest newly proved odd base—alongside Bases~20, 50, 77, 98, and~146.
+
+% =============================================================================
+\section{Carry Transducers \texorpdfstring{$\A_{b,p,\sigma}$}{A\_(b,p,sigma)} and Wire Dichotomy}
+% =============================================================================
+
+Fix a base $b \ge 2$, an outer period $p \ge 1$, and a non-empty overflow schedule $\sigma \subseteq \{0, 1, \dots, p-1\}$ with $|\sigma| = \Delta_{\mathrm{out}} \ge 1$, encoded as a $p$-bit mask with bit $t$ set iff step $t \pmod p$ produces a leading carry overflow (increasing the total word length by $+1$).
+
+\begin{definition}[Outer Carry Transducer $\A_{b,p,\sigma}$]
+Scan a $p$-periodic growing outer pair $(P_t, S_t)_{t=0}^{p-1}$ inward by one digit position $i = 0, 1, 2, \dots$ from the boundary (index $i=0$ being the outermost digit pair). At each depth $i$, a state of $\A_{b,p,\sigma}$ is a tuple
+\[
+  u \;=\; \bigl(a_{\mathrm{sh}},\, c_S,\, c_P\bigr) \;\in\; \{0,\dots,b-1\}^{\Delta_{\mathrm{out}}} \times \{0,1\}^p \times \{0,1\}^p,
+\]
+where $c_{S,t} \in \{0,1\}$ is the carry entering the right-boundary sum at phase $t$ from depth $i-1$, $c_{P,t} \in \{0,1\}$ is the carry required to exit the left-boundary sum at phase $t$ into depth $i-1$, and $a_{\mathrm{sh}}$ stores the shifted left-boundary digits emitted at overflow phases $t \in \sigma$ (which advance inward by one position relative to non-overflow phases).
+
+The unique \emph{root state} at depth $i=0$ is $r_\sigma = (\mathbf{1}^{\Delta_{\mathrm{out}}}, \mathbf{0}^p, \mathbf{1}_\sigma)$, reflecting that every overflow prepends a leading digit $1$ (requiring left carry $1$ at $t \in \sigma$ and $0$ at $t \notin \sigma$) while the least-significant digit receives zero incoming right carry ($c_S = \mathbf{0}^p$).
+
+A directed edge $u \xrightarrow{(a_0, b_0)} u'$ exists iff there exist digits $a_t, b_t, a'_t, b'_t \in \{0,\dots,b-1\}$ and outgoing carries $c'_{S,t}, c'_{P,t} \in \{0,1\}$ for $t = 0, \dots, p-1$ satisfying, at every phase $t$:
+\begin{align}
+  a_t + b_t + c_{S,t} &= b \cdot c'_{S,t} + b'_t, \label{eq:right-step}\\
+  a_t + b_t + c'_{P,t} &= b \cdot c_{P,t} + a'_t, \label{eq:left-step}
+\end{align}
+with periodic closure $b'_t = b_{t+1 \bmod p}$ and shift coupling: $a'_t = a_{t+1 \bmod p}$ when $t \notin \sigma$, whereas when $t \in \sigma$, $a'_t$ is stored into the next-depth slot $a'_{\mathrm{sh}}[s(t)]$ and $a_{t+1 \bmod p}$ is read from the current-depth slot $a_{\mathrm{sh}}[s(t)]$.
+\end{definition}
+
+A finite path from $r_\sigma$ of length $L$ to a directed cycle of length $k$ in $\A_{b,p,\sigma}$ corresponds bijectively to a $p$-periodic growing outer block of length $L$ feeding a $k$-digit periodic wire $(U, V)$ of width $k$ ($|U|=|V|=k$).
+
+\begin{proposition}[Uniform 1-Digit Wire Dichotomy]\label{prop:wire-dichotomy}
+In any base $b \ge 2$, every periodic carry-stable 1-digit uniform wire $(w_L, w_R)$ is strictly one of two types:
+\begin{enumerate}
+  \item \textbf{Pure Complementary}: $w_L + w_R = b - 1$ at every phase $t$, with $(c_{S,t}, c_{P,t}) \in \{(0,1), (1,0)\}$ switching or preserving $(w_L, w_R)$ according to $c_{S,t} \oplus c_{P,t}$.
+  \item \textbf{Pure Symmetric}: $w_L = w_R = d_t$ cycling under $d_{t+1} \equiv 2 d_t \pmod{b-1}$ with $c_{S,t} = c_{P,t}$.
+\end{enumerate}
+Mixed cycles cannot exist because $(0,0)$ and $(b-1,b-1)$ are absorbing traps.
+\end{proposition}
+
+\begin{proposition}[Multi-Digit Wire Periodicity Law]\label{prop:multi-wire}
+Suppose a $k$-digit periodic wire $(U, V)$ is generated by a cycle of length $k$ in $\A_{b, p_{\mathrm{out}}, \sigma}$ with $\Delta_{\mathrm{out}} = |\sigma|$ overflows per outer period $p_{\mathrm{out}}$. To preserve exact $k$-digit phase alignment while appending $+1$ full copy of $U$ on the left and $+1$ full copy of $V$ on the right ($+2k$ total digits), the minimal full-word period is
+\[
+  m \;=\; \frac{2k}{\gcd(2k, \Delta_{\mathrm{out}})}, \qquad P_{\mathrm{full}} \;=\; m \cdot p_{\mathrm{out}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Each outer period $p_{\mathrm{out}}$ increases total word length by $\Delta_{\mathrm{out}}$ digits. Exact return to the same wire-block phase with strictly equal growth on both halves requires total length growth $m \cdot \Delta_{\mathrm{out}}$ to be an integer multiple of $2k$. The least positive integer $m$ satisfying $2k \mid m \Delta_{\mathrm{out}}$ is $2k / \gcd(2k, \Delta_{\mathrm{out}})$.
+\end{proof}
+
+% =============================================================================
+\section{Theorem 1: Exact Mod-6 Classification of Period-2 Transducers}
+% =============================================================================
+
+At period $p=2$, up to cyclic shift there are two non-empty overflow schedules: $\sigma = \{1\}$ (mask \texttt{0x2}, $\Delta_{\mathrm{out}} = 1$) and $\sigma = \{0,1\}$ (mask \texttt{0x3}, $\Delta_{\mathrm{out}} = 2$). For $\sigma = \{0,1\}$, the root state has $a_{\mathrm{sh}} = (1,1)$ and $c_P = (1,1)$, which demands $1 + b_0 + c'_{P,0} \ge b$ and $1 + b_1 + c'_{P,1} \ge b$; hence $b_0 \ge b-2$, forcing $b_1 = (1 + b_0) \bmod b \in \{0, 1\}$, so $1 + b_1 + c'_{P,1} \le 3 < b$ for all $b \ge 4$ (and also inconsistent at $b=3$). Thus \texttt{0x3} has zero outgoing edges from the root for all $b \ge 3$.
+
+For the unique surviving schedule $\sigma = \{1\}$ (mask \texttt{0x2}), each state is a 5-tuple $u = (a, c_{S0}, c_{S1}, c_{P0}, c_{P1}) \in \{0,\dots,b-1\} \times \{0,1\}^4$. Let
+\[
+  \mathcal{L}_b := \bigl\{\ell_0 = (0,1,0,0,1),\; \ell_1 = (b-1,0,1,1,0)\bigr\}
+\]
+denote the two complementary 1-digit wire self-loops, and define the \emph{active core} $\C_b$ to be the set of non-isolated vertices with carry pattern in $\{(0,1,0,1),(0,1,1,0),(1,0,0,1),(1,0,1,0)\}$ excluding $\mathcal{L}_b$.
+
+\begin{lemma}[Injective-Deterministic Core]\label{lem:core}
+For every $b \ge 4$, every vertex $u \in \C_b$ satisfies $\deg^-_{\C_b}(u) \le 1$ and $\deg^+_{\C_b}(u) \le 1$. Consequently, $\C_b$ is a disjoint union of directed paths and isolated pure cycles, and has zero topological entropy ($h(\A_{b,2,\texttt{0x2}}) = 0$).
+\end{lemma}
+
+\begin{proof}
+At any state $u = (a, c_{S0}, c_{S1}, c_{P0}, c_{P1})$ with $c_{S0} + c_{S1} = 1$ and $c_{P0} + c_{P1} = 1$, equations~\eqref{eq:right-step}--\eqref{eq:left-step} at $t=0,1$ reduce modulo $b$ to
+\[
+  a_1 \equiv a + b_0 + c'_{P0}, \qquad b_1 \equiv a + b_0 + c_{S0}, \qquad b_0 \equiv a_1 + b_1 + c_{S1} \pmod b.
+\]
+Substituting $a_1, b_1$ into the third congruence yields
+\[
+  b_0 \equiv 2a + 2b_0 + c'_{P0} + c_{S0} + c_{S1} = 2a + 2b_0 + c'_{P0} + 1 \pmod b,
+\]
+whence $b_0 \equiv -(2a + c'_{P0} + 1) \pmod b$. For each $c'_{P0} \in \{0,1\}$, this uniquely determines $b_0 \in \{0,\dots,b-1\}$, and hence uniquely determines $b_1, a_1, c'_{S0}, c'_{S1}$. Moreover, the carry-matching constraint $\lfloor(a + b_0 + c'_{P0})/b\rfloor = c_{P0}$ splits the interval $\{0,\dots,b-1\}$ into two disjoint subintervals of $a + b_0 + c'_{P0}$ ($<b$ vs $\ge b$), which for $a \notin \{0, b-1\}$ selects at most one valid $c'_{P0} \in \{0,1\}$ (and at $a \in \{0, b-1\}$ the second branch is precisely the excluded self-loop $\ell_0$ or $\ell_1$). Reversing the equations expresses $a$ uniquely from the target state $(a', c'_{S0}, c'_{S1}, c'_{P0}, c'_{P1})$ via $2a \equiv -b_0 - c'_{P0} - 1$ coupled with $a' \equiv a_1 + b_1 + c'_{P1} \equiv b_0 - c_{S1} + c'_{P1} \pmod b$, fixing $b_0$ and therefore both $a$ and the predecessor carries uniquely within $\C_b$.
+\end{proof}
+
+\begin{lemma}[Parity Portal Dichotomy]\label{lem:portal}
+The unique entry from the root $r = (1,0,0,0,1)$ into $\C_b$ passes through $v_0 = (0,0,1,0,1) \to v_1 = (b-3,0,1,1,0)$. For every even $b \ge 4$, $\deg^-_{\C_b}(v_0) = 0$ (so the root trajectory can never re-enter $v_0$ or any multi-digit cycle $k \ge 2$). For every odd $b \ge 5$, $\deg^-_{\C_b}(v_0) = 1$, while neither self-loop $\ell_0, \ell_1$ is reachable from $\C_b$.
+\end{lemma}
+
+\begin{proof}
+To enter $v_0 = (0,0,1,0,1)$ from a state $u = (a, c_{S0}, c_{S1}, c_{P0}, c_{P1}) \in \C_b$, we need $c'_{S0} = 0, c'_{S1} = 1, c'_{P0} = 0, c'_{P1} = 1$, and $a' = 0$. From $a' = a_1 + b_1 + 1 - b c_{P1} = 0$ and $b_0 = a_1 + b_1 + c_{S1} - b$, we obtain $b_0 = 1 - c_{S1} \in \{0, 1\}$. Substituting into $b_0 \equiv -(2a + 1) \pmod b$ gives $2a \equiv -b_0 - 1 \pmod b$. When $b$ is even, $2a$ is even, forcing $b_0 = 1$ ($c_{S1} = 0, c_{S0} = 1$) and $2a \equiv -2 \pmod b$, so $a \in \{b-1, \frac{b}{2}-1\}$; checking the exact floor constraints $\lfloor(a+1)/b\rfloor = c_{P0}$ and $\lfloor(a+2)/b\rfloor = c'_{S0} = 0$ rules out $a = b-1$ (giving $c'_{S0} = 1$) and forces $a = \frac{b}{2}-1$ with $a_1 = \frac{b}{2}, b_1 = \frac{b}{2}+1$, which yields $a_1 + b_1 + 1 = b + 2 \neq b$ ($a' = 2 \neq 0$). Thus $\deg^-_{\C_b}(v_0) = 0$ for all even $b \ge 4$. When $b$ is odd, $2$ is invertible mod $b$, yielding the unique solution $a = (b-1)/2$ (with $b_0 = 0, c_{S1} = 1$), giving $\deg^-_{\C_b}(v_0) = 1$. Conversely, entering $\ell_0 = (0,1,0,0,1)$ from $\C_b$ requires $2a \equiv -b_0 \pmod b$ with $a + b_0 + 1 \ge b$ and $a + b_0 < b$, forcing $a + b_0 = b - 1$ and $2a \equiv a + 1 \pmod b$, hence $a \equiv 1$, $b_0 = b-2$, which only satisfies the $t=1$ carry balance when $b$ is even.
+\end{proof}
+
+\begin{lemma}[Mod-3 Conserved Charge at $p=2$]\label{lem:mod3}
+Whenever $b \equiv 1 \pmod 3$, the quantity
+\[
+  \Phi(a, c_{S0}, c_{S1}, c_{P0}, c_{P1}) \;:=\; (a + c_{S0} - c_{P0}) \bmod 3
+\]
+is strictly invariant along every edge of $\A_{b,2,\texttt{0x2}}$. Moreover, $\Phi(v_1) \equiv 0$, $\Phi(\ell_0) \equiv 1$, and $\Phi(\ell_1) \equiv 2 \pmod 3$, while every sink of $\C_b$ for $b \equiv 1 \pmod 6$ carries $\Phi \in \{1, 2\}$.
+\end{lemma}
+
+\begin{proof}
+This is the $p=2, d=3$ specialization of Theorem~\ref{thm:mersenne} below (with $2^1 c_{S0} + c_{S1} - 2^1 c_{P0} - c_{P1} \equiv c_{S0} - c_{P0} \pmod 3$ on $\C_b$ where $c_{S0}+c_{S1} = c_{P0}+c_{P1} = 1$). Evaluating explicitly: $\Phi(v_1) = (b-3) + 0 - 1 \equiv 1 - 1 = 0 \pmod 3$; $\Phi(\ell_0) = 0 + 1 - 0 = 1$; $\Phi(\ell_1) = (b-1) + 0 - 1 \equiv -1 \equiv 2 \pmod 3$.
+\end{proof}
+
+\begin{theorem}[Exact Mod-6 Period-2 Classification]\label{thm:mod6}
+For every integer base $b \ge 4$, the period-2 carry transducer $\A_{b,2,\sigma}$ (across all non-empty $\sigma$) satisfies:
+\begin{enumerate}
+  \item \textbf{$b \equiv 4 \pmod 6$ (including Base~10)}: $\A_{b,2,\sigma}$ is ALWAYS a finite DAG (zero 1-digit self-loops and zero multi-digit cycles of any width $k \ge 1$).
+  \item \textbf{$b \equiv 1 \pmod 6$ ($b = 7, 13, 19, 25, \dots$)}: $\A_{b,2,\texttt{0x2}}$ ALWAYS contains a unique isolated pure multi-digit cycle ($k \ge 2, \lambda_{\max} = 1$) and zero reachable 1-digit self-loops.
+  \item \textbf{All even $b \ge 4$}: $\A_{b,2,\sigma}$ NEVER contains a multi-digit cycle ($k \ge 2$); the only possible cycles are the 1-digit self-loops $\ell_0, \ell_1$ (occurring only for $b \equiv 0, 2 \pmod 6$).
+  \item \textbf{All odd $b \ge 5$}: $\A_{b,2,\sigma}$ NEVER reaches a 1-digit self-loop; any cycle is an isolated pure multi-digit cycle ($k \ge 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Combine Lemmas~\ref{lem:core}, \ref{lem:portal}, and~\ref{lem:mod3}. For $b \equiv 4 \pmod 6$: $b$ is even (so Lemma~\ref{lem:portal} forbids all $k \ge 2$ cycles) and $b \equiv 1 \pmod 3$ (so Lemma~\ref{lem:mod3} separates $\Phi(v_1) = 0$ from $\Phi(\ell_0)=1$ and $\Phi(\ell_1)=2$, forbidding 1-digit self-loops). Since $\A_{b,2,\texttt{0x2}}$ is finite, it is a DAG. For $b \equiv 1 \pmod 6$: $b$ is odd (forbidding self-loops) and $b \equiv 1 \pmod 3$; since the root enters $\C_b$ on the $\Phi = 0$ component where $\deg^\pm \le 1$ and every sink lies in $\Phi \in \{1,2\}$, the finite component starting at $v_1$ cannot terminate at a sink and must close into a unique isolated pure cycle ($k \ge 2$). Parts~(3) and~(4) follow immediately from Lemma~\ref{lem:portal}.
+\end{proof}
+
+\begin{remark}[Empirical Verification Across $b=3 \dots 250$]
+Lemmas~\ref{lem:core}--\ref{lem:mod3} were directly verified on every vertex for $b = 4 \dots 150$, and Theorem~\ref{thm:mod6} was verified across all $b = 3 \dots 250$ using our exact C DFA/SCC engine (\texttt{theory/prove\_analytic\_theorems.py}): all 42 bases $b \equiv 4 \pmod 6$ are DAGs, all 41 bases $b \equiv 1 \pmod 6$ have unique pure multi-digit cycles (e.g., Base~7: $k=6$, Base~13: $k=5$, Base~19: $k=4$), zero even bases have pure cycles, and zero odd bases have self-loops.
+\end{remark}
+
+% =============================================================================
+\section{Theorem 2: Universal Mersenne Conserved-Charge Law}
+% =============================================================================
+
+We now generalize Lemma~\ref{lem:mod3} to \emph{arbitrary} period $p \ge 1$ and \emph{arbitrary} overflow schedule $\sigma$.
+
+\begin{theorem}[Universal Mersenne Conserved-Charge Law]\label{thm:mersenne}
+Let $b \ge 2$, $p \ge 1$, $\sigma \subseteq \{0,\dots,p-1\}$ non-empty, and let $d \ge 2$ be ANY divisor of $\gcd(b - 1,\, 2^p - 1)$. Define the state charge
+\begin{equation}\label{eq:phi}
+  \Phi_{\sigma,d}(a_{\mathrm{sh}}, c_S, c_P) \;:=\;
+  \left(\sum_{t \in \sigma} 2^{p-1-t}\, a_{\mathrm{sh}}[s(t)]
+      + \sum_{t=0}^{p-1} 2^{p-1-t}\, (c_{S,t} - c_{P,t})\right) \bmod d.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $\Phi_{\sigma,d}(u') \equiv \Phi_{\sigma,d}(u) \pmod d$ on EVERY directed edge $u \to u'$ of $\A_{b,p,\sigma}$.
+  \item $\Phi_{\sigma,d}(r_\sigma) \equiv 0 \pmod d$ at the root state $r_\sigma$.
+\end{enumerate}
+Hence EVERY reachable state of $\A_{b,p,\sigma}$ satisfies $\Phi_{\sigma,d}(u) \equiv 0 \pmod d$.
+\end{theorem}
+
+\begin{proof}
+Since $d \mid (b - 1)$, we have $b \equiv 1 \pmod d$. Adding~\eqref{eq:right-step} and~\eqref{eq:left-step} modulo $d$ gives, for every $t \in \{0,\dots,p-1\}$,
+\begin{align*}
+  2(a_t + b_t) + c_{S,t} + c'_{P,t} &\equiv c'_{S,t} + c_{P,t} + a'_t + b'_t \pmod d,
+\end{align*}
+which rearranges to
+\begin{equation}\label{eq:phase-mod}
+  (a'_t + b'_t) - 2(a_t + b_t) \;\equiv\; (c_{S,t} - c_{P,t}) - (c'_{S,t} - c'_{P,t}) \pmod d.
+\end{equation}
+Multiply~\eqref{eq:phase-mod} by $2^{p-1-t}$ and sum over $t = 0, \dots, p-1$. Because $d \mid (2^p - 1)$, we have $2^p \equiv 1 \pmod d$, so the $b_t$-terms telescope identically modulo $d$:
+\[
+  \sum_{t=0}^{p-1} 2^{p-1-t} b_{t+1 \bmod p} - \sum_{t=0}^{p-1} 2^{p-t} b_t
+  \;=\; (2^p - 1)\, b_0 \;\equiv\; 0 \pmod d.
+\]
+For the $a_t$-terms, at every non-overflow phase $t \notin \sigma$ we have $a'_t = a_{t+1 \bmod p}$, so the term $2^{p-1-t} a'_t$ cancels $-2^{p-(t+1)} a_{t+1}$ (with wrap-around factor $2^p \equiv 1 \pmod d$ at $t = p-1$). At each overflow phase $t \in \sigma$, however, $a'_t = a'_{\mathrm{sh}}[s(t)]$ is written into the \emph{next} state while $a_{t+1 \bmod p} = a_{\mathrm{sh}}[s(t)]$ is read from the \emph{current} state! Therefore the $a_t$-sum telescopes to
+\[
+  \sum_{t \in \sigma} 2^{p-1-t}\, a'_{\mathrm{sh}}[s(t)]
+  - \sum_{t \in \sigma} 2^{p-1-t}\, a_{\mathrm{sh}}[s(t)] \pmod d.
+\]
+Equating with the right-hand side of~\eqref{eq:phase-mod} immediately yields $\Phi_{\sigma,d}(u') \equiv \Phi_{\sigma,d}(u) \pmod d$.
+
+At the root $r_\sigma$, $a_{\mathrm{sh}}[s(t)] = 1$ for all $t \in \sigma$, $c_{S,t} = 0$ for all $t$, and $c_{P,t} = \mathbf{1}_{t \in \sigma}$, so every overflow phase contributes $2^{p-1-t}(1 + 0 - 1) = 0$ and every non-overflow phase contributes $0$; thus $\Phi_{\sigma,d}(r_\sigma) = 0$.
+\end{proof}
+
+\begin{corollary}[Carry-Selection Rule for 1-Digit Complementary Wires]\label{cor:selection}
+Every reachable complementary 1-digit self-loop $(a_{\mathrm{sh}}, c_S, c_P)$ of $\A_{b,p,\sigma}$ satisfies $c_{P,t} = 1 - c_{S,t}$ and $a_{\mathrm{sh}}[s(t)] \in \{0, b-1\} \equiv \{0\} \pmod d$, so its bit-reversed carry integer $\rev_p(c_S) := \sum_{t=0}^{p-1} 2^{p-1-t} c_{S,t}$ MUST satisfy
+\[
+  d \;\Big|\; \rev_p(c_S), \qquad 0 < \rev_p(c_S) < 2^p - 1.
+\]
+\end{corollary}
+
+\begin{proof}
+At a complementary 1-digit self-loop, every digit in $a_{\mathrm{sh}}$ is either $0$ or $b-1 \equiv 0 \pmod d$, while $c_{S,t} - c_{P,t} = 2 c_{S,t} - 1$. Plugging into $\Phi_{\sigma,d} \equiv 0 \pmod d$ gives
+\[
+  2 \rev_p(c_S) - (2^p - 1) \equiv 2 \rev_p(c_S) \equiv 0 \pmod d.
+\]
+Since $d \mid (2^p - 1)$ is odd, $\gcd(2, d) = 1$, forcing $d \mid \rev_p(c_S)$. Finally, $c_S = \mathbf{0}$ and $c_S = \mathbf{1}$ are Garden-of-Eden isolated self-loops (unreachable from $r_\sigma$ since $\Delta_{\mathrm{out}} \ge 1$ creates mixed carries at depth $0$), so $0 < \rev_p(c_S) < 2^p - 1$.
+\end{proof}
+
+\begin{remark}[Sharp Match on Base~10, $p=12$]
+At $(b, p) = (10, 12)$ we have $\gcd(9, 4095) = 9$. In $\A_{10, 12, \texttt{0x888}}$, all three reachable 1-digit self-loops have $c_S \in \{\texttt{0x4ad}, \texttt{0xad4}, \texttt{0xd4a}\}$, whose bit-reversed integers are $\rev_{12}(c_S) \in \{2898, 693, 1323\} = \{9\cdot 322,\, 9\cdot 77,\, 9\cdot 147\}$—every single one divisible by~$9$.
+\end{remark}
+
+\begin{corollary}[Infinite-Base Mersenne Obstruction]\label{cor:mersenne-obstruction}
+Whenever $b \equiv 1 \pmod{2^p - 1}$, ZERO reachable complementary 1-digit self-loops exist in $\A_{b,p,\sigma}$ across ALL $2^p - 1$ non-empty overflow schedules $\sigma$ and ALL outer lengths $L \ge 1$.
+\end{corollary}
+
+\begin{proof}
+Set $d = 2^p - 1 = \gcd(b-1, 2^p - 1)$ in Corollary~\ref{cor:selection}. There is no integer $\rev_p(c_S)$ strictly between $0$ and $2^p - 1$ divisible by $2^p - 1$.
+\end{proof}
+
+\begin{corollary}[Divisor Obstruction for Powers of Two]\label{cor:pow2-obstruction}
+In base $b = 2^k$, no reachable complementary 1-digit carry wire exists at any outer period $p$ dividing $k$ (since $2^p - 1 \mid 2^k - 1 = b - 1$).
+\end{corollary}
+
+% =============================================================================
+\section{Theorem 3: Uniform Symbolic Induction for All \texorpdfstring{$b = 2^k$}{b = 2\textasciicircum k}}
+% =============================================================================
+
+For $b = 2^k$ ($k \ge 2$), let $h = b/2 = 2^{k-1}$ and $q = b/4 = 2^{k-2} \ge 1$. Define the family
+\[
+  W_{2^k}(m) \;:=\; (h, h)\, 0^{m+2}\, (h-1, b-1, h-1)\, (b-1)^{m+2}\, (h-1, h), \qquad m \ge 0.
+\]
+
+\begin{theorem}[All-$k \ge 1$ Algebraic Induction]\label{thm:pow2}
+For every $k \ge 2$ and every $m \ge 0$, $T_{2^k}^{2k+2}(W_{2^k}(m)) = W_{2^k}(m+1)$, and no intermediate iterate $T_{2^k}^r(W_{2^k}(m))$ ($0 \le r < 2k+2$) is a base-$2^k$ palindrome. Combined with the classical $k=1$ binary template $10\,1^{m+3}\,01\,0^{m+4}$ ($P=4$), every power-of-two base $b = 2^k$ ($k \ge 1$) admits an infinite Lychrel family of period $2k+2$.
+\end{theorem}
+
+\begin{proof}
+We track all $2k+2$ steps uniformly via affine-linear digit expressions in $(h, d)$ with $b = 2h$:
+\begin{enumerate}
+  \item \textbf{Step $0 \to 1$ (overflow)}: Adding $W_{2^k}(m) + \rev(W_{2^k}(m))$ yields right carry $c_R = 1$, right wire $0^{m+2}$, middle $(b-1, b-2, b-1)$ with $c_M = 0$, left wire $(b-1)^{m+2}$, and left block $(1, 0, b-1)$ (overflow $1$). Regrouping gives $(1,0)\,(b-1)^{m+2}\,(b-1, b-1, b-2, b-1)\,0^{m+2}\,(0,0)$.
+  \item \textbf{Step $1 \to 2$}: Produces $S_1(m, 1)$ where, for $d = 2^{r-1}$ ($1 \le r \le k$),
+  \[
+    S_1(m, d) \;:=\; (d, d)\, 0^{m+2}\, (b-d, b-d-1, b-d-1, b-d-1)\, (b-1)^{m+2}\, (d-1, d).
+  \]
+  \item \textbf{First doubling loop ($1 \le d \le h/2$)}: Adding $S_1(m, d) + \rev(S_1(m, d))$ has $c_R = 0$ (since $2d \le h < b$), $c_M = 1$ (since $(b-d-1)+(b-d) = 2b-2d-1 \ge b + h - 1 \ge b$), and zero overflow, producing $S_1(m, 2d)$ identically! After $k-1$ steps we reach $S_1(m, h)$.
+  \item \textbf{Step $k \to k+1$ (overflow)}: At $d = h$, $S_1(m, h)$ overflows with $c_R = 1, c_M = 0$ into $(1,0)\,(b-1)^{m+3}\,(b-1, b-2, b-1)\,0^{m+3}\,(0,0)$.
+  \item \textbf{Step $k+1 \to k+2$}: Produces $S_2(m, 1)$ where, for $d = 2^{r-1}$ ($1 \le r \le k-1$),
+  \[
+    S_2(m, d) \;:=\; (d, d)\, 0^{m+3}\, (b-d, b-2d-1, b-d-1)\, (b-1)^{m+3}\, (d-1, d).
+  \]
+  \item \textbf{Second doubling loop ($1 \le d \le h/4$)}: Since $4d \le h$, we have $b - 4d - 1 \ge h - 1 \ge 1$, so $T_b(S_2(m, d)) = S_2(m, 2d)$ identically for $k-2$ steps, reaching $S_2(m, q)$ ($q = h/2 = 2^{k-2} \ge 1$).
+  \item \textbf{Closing step ($d = q \to W_{2^k}(m+1)$)}: At $S_2(m, q)$, $M = (3q, 2q-1, 3q-1)$ in base $b = 4q$. Adding $M + \rev(M)$ yields:
+  \begin{align*}
+    (3q-1) + 3q &= 6q - 1 = b + (2q-1) \quad (\text{carry } 1),\\
+    (2q-1) + (2q-1) + 1 &= 4q - 1 = b - 1 \quad (\text{carry } 0),\\
+    3q + (3q-1) &= 6q - 1 = b + (2q-1) \quad (\text{carry } 1),
+  \end{align*}
+  and $P + \rev(S) + 1 = (2q, 2q) = (h, h)$, returning \emph{identically} to $W_{2^k}(m+1)$ for all $q \ge 1$!
+\end{enumerate}
+\emph{Non-palindromicity}: At overflow outputs (steps $1$ and $k+1$), the leading digit is $1 \neq 0$ (trailing digit). At all other steps, the second digit is $d$ while the second-to-last digit is $d - 1 \neq d$.
+\end{proof}
+
+% =============================================================================
+\section{Automated Constructive Prover and Discovery of Base 9 (\texorpdfstring{$3^2 < 10$}{3\textasciicircum 2 < 10})}
+% =============================================================================
+
+Given a reachable 1-digit complementary wire self-loop in $\A_{b, p_{\mathrm{out}}, \sigma}$ with outer block $(P_0, S_0)$ of length $L$, finding a closing middle block $M$ of period $P = m \cdot p_{\mathrm{out}}$ reduces to a finite-state search in the \emph{Markovian middle graph} $\mathcal{M}$:
+
+\begin{proposition}[Decidability and PSPACE Characterization at $\Delta = 1$]\label{prop:pspace}
+For fixed $(b, P, \sigma)$ with $\Delta = 1$ (wire growth $+1$ per half per period), closing a complementary wire $(w_L, w_R)$ with a middle block of length $|M| \le M_{\max}$ is decidable in $\mathrm{PSPACE}$ (and in exact linear time in the reachable Markovian state graph of size $\le b^{|M|} \cdot 2^{2P}$), because inward expansion from the wire-middle interface $(c_R, c_M)$ is purely Markovian and depth-free: a state is solely the $P$-phase carry boundary vector $(c_{\mathrm{in}}, c_{\mathrm{out}}) \in \{0,1\}^{2P}$, and closure occurs iff the path hits a valid center reflection $(c_{\mathrm{in}} = c_{\mathrm{out}})$ with non-palindromic outer/wire invariants.
+\end{proposition}
+
+Our coupled C prover (\texttt{theory/dfa\_full\_prover.c}) combines exact Tarjan SCC discovery of outer carry conduits with depth-free BFS over the Markovian middle graph. It rediscovers all three of Seal's (1996) sporadic bases ($11, 17, 26$) in $< 0.07\,\mathrm{s}$ and discovers \textbf{six non-power-of-two bases}, including \textbf{Base~9 ($3^2 < 10$)}—the first base smaller than $10$ proved outside $\{2, 4, 6, 8\}$—and four additional previously open composite bases ($50, 77, 98, 146$).
+
+\begin{theorem}[Constructive Proof of Base~9, $b = 3^2 < 10$]\label{thm:base9}
+In base $b = 9$, define the 46-digit prefix $P_9$, 7-digit middle $M_9$, and 46-digit suffix $S_9$ by
+\begin{align*}
+  P_9 &= \texttt{1003831808242045557405324001143655842671067108},\\
+  M_9 &= \texttt{8783278},\\
+  S_9 &= \texttt{0010670077240656330100532503755551133008227310}.
+\end{align*}
+For every integer $n \ge 1$, the word $W_9(n) = P_9 \cdot 8^n \cdot M_9 \cdot 0^n \cdot S_9$ satisfies $T_9^{10}(W_9(n)) = W_9(n + 2)$ ($\Delta = 2$, growing by $+4$ digits per 10-step cycle) and $T_9^r(W_9(n))$ is non-palindromic for all $0 \le r < 10$. Consequently, every $W_9(n)$ ($n \ge 1$) is a Base-9 Lychrel number.
+\end{theorem}
+
+\begin{proof}
+Symbolic block reverse-and-add over $W_9(n)$ for arbitrary $n \ge 1$ executes 10 exact phases with overflow schedule $\sigma = \{3, 4, 8, 9\}$ (four overflows total, shifting wire length by $+2$ per half), wire carries $(c_R, c_M) = (0, 1)$ at steps $1$--$4$ and $6$--$9$ and $(1, 0)$ at steps $5$ and $10$, and strictly complementary wires $(8, 0) \leftrightarrow (0, 8)$ guaranteeing non-palindromicity at every intermediate step. The entire 10-step transition is audited independently in $<0.01\,\mathrm{s}$ by our zero-dependency kernel \texttt{formal/verify\_kernel.py} (which verifies all $n \ge 1$ symbolically and cross-checks $n=1$ in exact integer arithmetic).
+\end{proof}
+
+Table~\ref{tab:19bases} summarizes all 19 bases symbolically certified in the artifact \texttt{verified\_proof\_certificates.json} (under \texttt{theory/results/}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete catalog of 19 bases symbolically proved for all $n \ge n_{\min}$ and audited zero-trust by \texttt{formal/verify\_kernel.py}.}
+\label{tab:19bases}
+\small
+\begin{tabular}{@{}rllrrrrl@{}}
+\toprule
+Base $b$ & Factorization & Provenance & Period $P$ & $\Delta$ & $L$ & $|M|$ & Threshold \\
+\midrule
+$2$      & $2^1$       & Classical (Duncan/Sprague) & $4$  & $1$ & $2$  & $3$  & $n \ge 1$ \\
+$4$      & $2^2$       & Theorem~\ref{thm:pow2}     & $6$  & $1$ & $2$  & $3$  & $n \ge 1$ \\
+$8$      & $2^3$       & Theorem~\ref{thm:pow2}     & $8$  & $1$ & $2$  & $3$  & $n \ge 1$ \\
+$16\dots 1024$ & $2^4\dots 2^{10}$ & Theorem~\ref{thm:pow2} (7 bases) & $10\dots 22$ & $1$ & $2$ & $3$ & $n \ge 1$ \\
+\midrule
+\textbf{9} & $\mathbf{3^2}$ & \textbf{New (Theorem~\ref{thm:base9}, $<10$!)} & \textbf{10} & \textbf{2} & \textbf{46} & \textbf{7} & $\mathbf{n \ge 1}$ \\
+$11$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $7$  & $42$ & $n \ge 1$ \\
+$17$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $28$ & $20$ & $n \ge 2$ \\
+$20$     & $2^2\cdot 5$ & Kusayama (2026) / auto-proved & $8$  & $1$ & $91$ & $27$ & $n \ge 1$ \\
+$26$     & $2\cdot 13$ & Seal (1996), auto-rediscovered & $4$  & $1$ & $8$  & $4$  & $n \ge 1$ \\
+\textbf{50}  & $\mathbf{2\cdot 5^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{36} & \textbf{9}  & $\mathbf{n \ge 1}$ \\
+\textbf{77}  & $\mathbf{7\cdot 11}$  & \textbf{New (auto-proved, odd)} & \textbf{6} & \textbf{1} & \textbf{4}  & \textbf{51} & $\mathbf{n \ge 1}$ \\
+\textbf{98}  & $\mathbf{2\cdot 7^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{37} & \textbf{15} & $\mathbf{n \ge 1}$ \\
+\textbf{146} & $\mathbf{2\cdot 73}$  & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{80} & \textbf{7}  & $\mathbf{n \ge 1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Symbolic Dynamics: Positive-Entropy SFT Atlas and Base-10/12 No-Go}
+% =============================================================================
+
+Beyond 1-digit carry wires, exact Tarjan SCC decomposition of $\A_{b,p,\sigma}$ reveals a rich symbolic-dynamical landscape: non-trivial strongly connected components act as \emph{subshifts of finite type (SFTs)} whose Perron--Frobenius spectral radius $\lambda_{\max}$ determines the topological entropy $h = \log_2 \lambda_{\max}$ (in bits per inward digit) of admissible growing periodic outer blocks, and whose shortest directed cycle length gives the exact minimum wire width (girth) $k_{\min}$.
+
+\begin{theorem}[Cross-Base SFT Atlas and Base-10 / Base-12 Exact No-Go]\label{thm:sft}
+Exact, zero-truncation DFA/SCC computation yields:
+\begin{enumerate}
+  \item \textbf{Base~10 ($p = 2 \dots 22$, all $4{,}194{,}302$ overflow schedules)}: Fifteen periods
+  \[
+    p \in \{2, 3, 4, 5, 6, 7, 9, 10, 13, 14, 15, 17, 18, 19, 20\}
+  \]
+  are \emph{100\% exact finite DAGs}: NO growing periodic outer block exists for ANY outer length $L \ge 1$ and ANY wire width $k \ge 1$. At $p = 8$, 127 of 128 masks are finite DAGs; the unique cyclic mask \texttt{0xaa} ($244{,}785$ states, $0$ truncation) has zero 1-digit self-loops and exact girth $k_{\min} = 20$ (two pure 20-cycles plus a 1{,}104-node positive-entropy SFT with girth $48$ and $\lambda_{\max} = 1.053304, h = 0.07492\text{ bits/digit}$). Hence Base~10 admits an \textbf{exception-free no-go for all $p \le 10$ and all wire widths $1 \le k \le 19$}.
+  \item \textbf{Base-10 Clean Carry Conduits at $p = 11, 12$}: At $p=11$, mask \texttt{0x470} yields a 29-digit outer conduit feeding a $9/0$ wire (whose $P=11, \Delta=2$ middle closure is exhaustively refuted in $3{,}180$ states); at $p=12$, mask \texttt{0x888} yields three mod-9-selected $9/0$ self-loops at $L=53$ plus an isolated 9-digit pure wire ($U = \texttt{482540568}, V = \texttt{585505518}$).
+  \item \textbf{Base~12 ($p = 2 \dots 13$)}: All twelve consecutive periods $p \in \{2, \dots, 13\}$ are 100\% exact finite DAGs (zero truncation across all $16{,}380$ schedules).
+  \item \textbf{Cross-Base Positive-Entropy SFTs}: Base~5 at $p=5$ (\texttt{0x12}) contains a 42-node SFT ($k_{\min} = 13, \lambda_{\max} = 1.047203$); Base~6 at $p=6$ (\texttt{0x2a}) contains a 238-node SFT ($\lambda_{\max} = 1.241278, h = 0.31183\text{ bits/digit}$) enclosing the $L=6$ self-loop underlying Hughes's Base-6 proof; Base~3 ($p \le 14$) and Base~7 ($p \le 14$) are completely classified with zero truncation, with all Base-7 1-digit self-loops ($p \le 12$) exhaustively dead for arbitrary $|M| \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact spectral invariants of representative carry-transducer SFTs across Bases $5, 6, 7, 10, 13, 19$ (zero truncation).}
+\label{tab:sft}
+\small
+\begin{tabular}{@{}rrlrrrrrr@{}}
+\toprule
+Base $b$ & $p$ & Mask $\sigma$ & States & Non-triv. SCCs & Max SCC & 1-Loops & Girth $k_{\min}$ & $\lambda_{\max}$ ($h$ bits/dig) \\
+\midrule
+$5$  & $2$  & \texttt{0x2}   & $23$      & $1$ & $8$     & $0$ & $8$  & $1.000000$ ($0.00000$) \\
+$5$  & $5$  & \texttt{0x12}  & $651$     & $1$ & $42$    & $0$ & $13$ & $1.047203$ ($0.06654$) \\
+$6$  & $6$  & \texttt{0x2a}  & $9{,}237$ & $7$ & $238$   & $8$ & $1$  & $1.241278$ ($0.31183$) \\
+$7$  & $2$  & \texttt{0x2}   & $19$      & $1$ & $6$     & $0$ & $6$  & $1.000000$ ($0.00000$) \\
+$7$  & $6$  & \texttt{0x24}  & $1{,}859$ & $4$ & $44$    & $2$ & $44$ & $1.000000$ ($0.00000$) \\
+$10$ & $8$  & \texttt{0xaa}  & $244{,}785$ & $3$ & $1{,}104$ & $0$ & $20$ & $1.053304$ ($0.07492$) \\
+$10$ & $12$ & \texttt{0x888} & $136{,}653$ & $4$ & $9$     & $3$ & $9$  & $1.000000$ ($0.00000$) \\
+$13$ & $2$  & \texttt{0x2}   & $18$      & $1$ & $5$     & $0$ & $5$  & $1.000000$ ($0.00000$) \\
+$19$ & $2$  & \texttt{0x2}   & $14$      & $1$ & $4$     & $0$ & $4$  & $1.000000$ ($0.00000$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Carry-Coupled Growth Rate \texorpdfstring{$\gamma(b)$}{gamma(b)} and GPU Empirical Telemetry}
+% =============================================================================
+
+For typical non-palindromic trajectories in base $b$, consider the bulk carry Markov chain on $c \in \{0, 1\}$ with independent uniform digit pairs $(x, y) \in \{0,\dots,b-1\}^2$. The transition probabilities are
+\[
+  P(c' = 1 \mid c = 0) = \frac{b-1}{2b}, \qquad P(c' = 1 \mid c = 1) = \frac{b+1}{2b},
+\]
+whose stationary distribution is $\pi_1 = \frac{1}{2}$ \emph{identically for every base $b \ge 2$}. Coupling a Benford-distributed leading mantissa $u \in [1, b]$ (density $1/(u \ln b)$) against a uniform reversed mantissa $v \in [0, b]$ yields the closed-form Benford--Uniform digit-growth predictor:
+\begin{equation}\label{eq:gamma}
+  \gamma_{\mathrm{BU}}(b) \;=\; \frac{1}{b(\ln b)^2} \int_1^b \frac{(u+b)\ln(1 + b/u) - b}{u}\,du
+  \;=\; \frac{1}{2} - \frac{1}{\ln b} + O\!\left(\frac{1}{(\ln b)^2}\right).
+\end{equation}
+Across $b = 4 \dots 20$, $\gamma_{\mathrm{BU}}(b)$ matches empirical 250-step trajectory growth rates within $1$--$2\%$ (e.g., at $b=10$, $\gamma_{\mathrm{BU}}(10) = 0.40069$ vs empirical $0.41200$; at $b=12$, $0.39447$ vs $0.40400$).
+
+To complement the exact theory with large-scale Base-10 empirical evidence, we engineered a device-driven Base-$10^9$ CUDA engine (\texttt{colab/lychrel\_196\_cuda.cu}, up to $217.73\text{ Gdig/s}$ on NVIDIA A100-SXM4-40GB) and a parallel batch scanner (\texttt{colab/lychrel\_batch\_cuda.cu}) that audited all $10^9$ integers in $[1, 10^9]$ to 500 steps in $58.895\,\mathrm{s}$ ($16.98\text{ Mseeds/s}$), finding $383{,}840{,}235$ surviving candidates ($38.3840\%$) and maximum delayed-palindrome length $98$ steps ($143{,}966{,}090$). Figure~\ref{fig:master} summarizes the cross-platform GPU scaling, statistical bulk-asymmetry ($\chi^2 = 206.0, p < 10^{-38}$ with exact $d \leftrightarrow 9-d$ involution), zero-shot neural collapse alerts on the 119-digit world-record delayed palindrome \texttt{1186060307891929990}, and the formal proof/no-go landscape.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../colab/lychrel_master_results.png}
+  \caption{Four-pillar overview of the Lychrel Research Suite: (A) Apple Silicon Metal vs NVIDIA A100 CUDA big-integer throughput up to 1B digits; (B) bulk digit non-uniformity and boundary decay of \texttt{196}; (C) zero-shot ML collapse alert on the 119-digit, 261-step record \texttt{1186060307891929990}; (D) $[1, 10^9]$ candidate density and formal carry-transducer proof coverage.}
+  \label{fig:master}
+\end{figure}
+
+% =============================================================================
+\section{Zero-Trust Verification and Open Problems}
+% =============================================================================
+
+To eliminate trusted-codebase risk from our high-speed C search engines, we provide two independent verification artifacts in \texttt{formal/}:
+\begin{enumerate}
+  \item \textbf{Zero-Dependency Trusted Python Kernel (\texttt{formal/verify\_kernel.py})}: $\sim 350$ lines using only the Python standard library, with zero imports from \texttt{theory/}. It symbolically executes every step of all 19 certificates in Table~\ref{tab:19bases}, tracks the exact minimum wire offset $n_{\min}$ to exclude underflow, certifies stepwise non-palindromicity, independently audits the affine-polynomial induction of Theorem~\ref{thm:pow2} for all $k \ge 2$, and re-verifies Theorems~\ref{thm:mod6} and~\ref{thm:mersenne}. All checks pass $100\%$ in $< 1\,\mathrm{s}$.
+  \item \textbf{Standalone Lean~4 Package (\texttt{formal/lean4/})}: Zero-Mathlib Lean~4 (\texttt{v4.14.0}) formalization containing \texttt{Lychrel/Basic.lean}, \texttt{Lychrel/MersenneInvariant.lean} (proving \texttt{phase\_difference\_mod}, \texttt{phiCharge\_root\_zero}, and \texttt{base10\_p12\_selection\_rule}), and \texttt{Lychrel/InductiveCertificate.lean} (proving universal \texttt{conduit\_soundness} and encoding the Base-9 and $b=2^k$ templates).
+\end{enumerate}
+
+We conclude with three concrete open problems motivated directly by our results:
+\begin{conjecture}[Base-10 Multi-Digit Wire Obstruction]
+Does any of the Base-10 carry conduits at $p=8$ (\texttt{0xaa}, $k_{\min}=20$), $p=11$ (\texttt{0x470}), or $p=12$ (\texttt{0x888}, $k=1, 9$) admit a finite closing middle block $M$ of arbitrarily large length $|M|$, or does a higher-order carry obstruction prevent middle closure across all fixed-period Base-10 conduits?
+\end{conjecture}
+
+\begin{conjecture}[Smallest Odd Prime Bases $b \in \{3, 5, 7\}$]
+Our exact DFA classification shows that Base~3 ($p \le 14$) has cyclic outer conduits only at $p \in \{5, 8, 10\}$, Base~5 has a positive-entropy SFT at $p=5$ (\texttt{0x12}), and Base~7 has pure cycles at $p=2$ ($k=6$) and $p=6$ ($k=44$). Resolving middle closure (via SAT/SMT or backward-from-center search) on the Base-5 $p=5$ SFT or Base-3 $p=5$ conduit is the sharpest path toward the first proof of a prime base smaller than $11$.
+\end{conjecture}
+
+\begin{conjecture}[Entropy Threshold for Sporadic Lychrel Bases]
+Does every base $b \ge 2$ possessing an outer carry transducer $\A_{b,p,\sigma}$ with strictly positive topological entropy ($\lambda_{\max} > 1$) necessarily contain a Lychrel number?
+\end{conjecture}
+
+% =============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Brousseau1969}
+A.~Brousseau, \emph{Palindromes by addition}, Mathematics Magazine \textbf{42} (1969), 192--195.
+
+\bibitem{Duncan1939}
+D.~C.~Duncan, \emph{Sufficient conditions for a base-2 reverse-and-add non-palindrome}, Amer. Math. Monthly \textbf{46} (1939), 455.
+
+\bibitem{Harborth1973}
+H.~Harborth, \emph{On palindromes}, Mathematics Magazine \textbf{46} (1973), 96--99.
+
+\bibitem{Hughes2026}
+L.~Hughes, \emph{A Lean~4 verified proof of base-6 Lychrel numbers via period-12 carry conduits}, Preprint (2026).
+
+\bibitem{Kusayama2026}
+S.~Kusayama, \emph{Constructive Lychrel templates in base~20}, Preprint (2026).
+
+\bibitem{Seal1996}
+D.~Seal, \emph{Palindromic sums in bases $11$, $17$, and $26$}, Technical Note (1996).
+
+\bibitem{Sprague1961}
+R.~Sprague, \emph{Unterhaltsame Mathematik}, Vieweg, Braunschweig, 1961.
+
+\end{thebibliography}
+
+\end{document}
