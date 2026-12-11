@@ -10,6 +10,10 @@
     4. Base-10 p=12 Mod-9 Carry-Selection Rule `base10_p12_selection_rule`
 -/
 
+module
+
+@[expose] public section
+
 namespace Lychrel
 
 /-- Single-step carry-transducer transition witness for period `p` and base `b`.

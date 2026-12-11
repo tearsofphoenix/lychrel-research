@@ -5,6 +5,10 @@
   in pure Lean 4 (zero external dependencies).
 -/
 
+module
+
+@[expose] public section
+
 namespace Lychrel
 
 /-- Big-endian base-b digit word. -/

@@ -1,3 +1,5 @@
-import Lychrel.Basic
-import Lychrel.MersenneInvariant
-import Lychrel.InductiveCertificate
+module
+
+public import Lychrel.Basic
+public import Lychrel.MersenneInvariant
+public import Lychrel.InductiveCertificate

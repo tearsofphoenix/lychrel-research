@@ -1,0 +1,314 @@
+version: "v0.4"
+
+project:
+  name: "Carry Transducers, Mersenne Conservation Laws, and Zero-Mathlib Lychrel Proofs Across 15 Bases"
+  description: >-
+    Standalone, zero-Mathlib Lean 4 (v4.36.0) formalization of (1) the Universal
+    Mersenne Conserved-Charge Law (phiCharge_conserved, phiCharge_root_zero, and
+    the Base-10 period-12 mod-9 carry-selection rule base10_p12_selection_rule)
+    for base-b, period-p reverse-and-add carry transducers; (2) the abstract
+    carry-conduit soundness theorem (conduit_soundness) and kernel-executable
+    symbolic reflection verifier; and (3) 16 unconditional infinite-family
+    Lychrel theorems across 15 distinct bases (2, 4, 8, 16, 32; both Base-6
+    period-12 families; a 101-digit n>=1 Base-9 family; and Bases 11, 17, 20,
+    26, 50, 77, 98, 146), proved purely in the Lean kernel with zero sorry, zero
+    native_decide, and only standard axioms (propext, Quot.sound,
+    Classical.choice). The companion monograph (Zenodo 10.5281/zenodo.25089638)
+    additionally presents zero-computer algebraic theorems (Period-2 Mod-6
+    classification, Stage-2 Mod-4 eight-state obstruction, all-k b=2^k
+    induction, PSPACE decidability), positive-entropy SFT classifications, and
+    external C/Z3 refutations (Base 3 p<=14 across 454.1M states; Base 10
+    p<=22) that are outside this Lean package; Base 10 (196) remains open.
+  authors:
+    - name: "Isaac Liu"
+      orcid: "0009-0003-7255-9217"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "Isaac Liu"
+      orcid: "0009-0003-7255-9217"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "cs.LO"
+  msc2020:
+    - "11A63"
+    - "37B10"
+    - "68Q45"
+    - "11Y55"
+
+sources:
+  - title: "Carry Transducers, Mersenne Conservation Laws, Positive-Entropy Subshifts, and Automated Constructive Proofs for Lychrel Numbers"
+    authors:
+      - name: "Isaac Liu"
+        orcid: "0009-0003-7255-9217"
+    id: "https://doi.org/10.5281/zenodo.25089638"
+    type: "paper"
+    location: "https://github.com/tearsofphoenix/lychrel-research (paper/lychrel_carry_automata.pdf); Zenodo v1.0.0 DOI 10.5281/zenodo.25089638 (concept DOI 10.5281/zenodo.25089637)"
+    relationship: "formalizes"
+    note: >-
+      Companion monograph presenting the Universal Mersenne Conserved-Charge Law
+      (Theorem 4.1, formalized here as phiCharge_conserved), root vanishing
+      (phiCharge_root_zero), Base-10 p=12 mod-9 selection check
+      (base10_p12_selection_rule), abstract conduit soundness (conduit_soundness),
+      and the 16 concrete infinite-family Lychrel theorems across 15 bases.
+      Other paper results (Theorems 3.4, 4.7, 5.1, Proposition 6.1, external
+      C/Z3/GPU sweeps including Base-3 p<=14 and Base-10 p<=22) are not
+      formalized in this Lean package.
+    license: "MIT"
+    author_endorsement: "participated"
+  - title: "Self-similar reverse-and-add cycles and a base-9 Lychrel family"
+    authors:
+      - "Yuki Kusayama"
+    id: "https://doi.org/10.5281/zenodo.23289049"
+    type: "other"
+    location: "GitHub dew-web/lychrel-self-similar; Zenodo v1 (10 Oct. 2026) 10.5281/zenodo.23289049 and v2026.11.27 (27 Nov. 2026) 10.5281/zenodo.24581754"
+    relationship: "independently-proves"
+    note: >-
+      First public constructive proofs of Base 9 (10 Oct. 2026, N(m) for m>=2,
+      106 base-9 digits) and Base 77 (21 Nov. 2026), alongside independent
+      proofs of Bases 20, 50, 98, 146. Our Lean package provides a standalone
+      zero-Mathlib kernel proof for a distinct shorter Base-9 family (L=46,
+      |M|=7, valid for all n>=1, 101 base-9 digits at n=1) and kernel proofs for
+      Bases 20, 50, 77, 98, 146.
+    license: "MIT"
+    author_endorsement: "not-contacted"
+  - title: "Two Infinite Families of Base-6 Lychrel Numbers: Carry Proofs and Six-Orbit Counts"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.24706996"
+    type: "paper"
+    location: "Math Discoveries / Zenodo 10.5281/zenodo.24706996; Palomar PALOMAR-2026-11-22-000028 (Nov. 2026)"
+    relationship: "independently-proves"
+    note: >-
+      First constructive proof and Lean 4 + Mathlib formalization of Base-6
+      Lychrel numbers. Our package provides an independent, standalone
+      zero-Mathlib Lean 4 kernel proof of both Base-6 period-12 families
+      (base6_is_lychrel and base6_alt_is_lychrel), discovered via a 5.98x
+      smaller 64-bit bitpacked Stage-2 BFS (48.12M vs 287.67M states).
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "Lychrel numbers in bases 50, 98, and 146"
+    authors:
+      - "mizopl"
+    id: "https://doi.org/10.5281/zenodo.23468033"
+    type: "paper"
+    location: "Zenodo 10.5281/zenodo.23468033 (19 Oct. 2026)"
+    relationship: "independently-proves"
+    note: >-
+      First public constructive proofs for Bases 50, 98, and 146; independently
+      rediscovered by our prover and kernel-verified here in zero-Mathlib Lean 4.
+    author_endorsement: "not-contacted"
+  - title: "Self-similar reverse-and-add sequences in bases 11, 17, 20, and 26"
+    authors:
+      - "David Seal"
+    id: "https://www.mathpages.com/home/dseal.htm"
+    type: "web discussion"
+    location: "Usenet rec.puzzles (Jan. 1996); archived on MathPages"
+    relationship: "independently-proves"
+    note: >-
+      Classical sporadic constructions in Bases 11, 17, 20, and 26, kernel-verified
+      here in standalone zero-Mathlib Lean 4.
+    author_endorsement: "n/a"
+  - title: "On palindromes"
+    authors:
+      - "Heiko Harborth"
+    id: "https://doi.org/10.1080/0025570X.1973.11976290"
+    type: "article"
+    location: "Mathematics Magazine 46 (1973), no. 2, 96-99"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-22-000028"
+    relationship: "independent"
+    note: >-
+      Hughes's Lean 4 + Mathlib formalization of Base-6 Lychrel families and
+      six-orbit counts. Our formalization is completely independent, uses zero
+      Mathlib dependencies, and covers 15 bases plus the Universal Mersenne
+      Conserved-Charge Law via a unified symbolic-reflection verifier.
+  - id: "https://github.com/taco-jpg/p196-algorithm"
+    relationship: "independent"
+    note: >-
+      Independent Lean 4 formalization work on reverse-and-add families (Bases
+      9, 13, 20, and Base-10 outer strings).
+
+status:
+  scope: >-
+    Unconditional standalone zero-Mathlib Lean 4 (v4.36.0) formalization with
+    zero sorry in Lychrel/ and Solution.lean, zero native_decide, and only the
+    three standard Lean axioms (propext, Quot.sound, Classical.choice). Compares
+    20 theorems: (1) Universal Mersenne Conserved-Charge Law
+    (phiCharge_conserved), exact root vanishing (phiCharge_root_zero), and the
+    Base-10 p=12 mod-9 carry-selection check (base10_p12_selection_rule);
+    (2) abstract carry-conduit soundness (conduit_soundness); and (3) 16
+    concrete infinite-family Lychrel theorems for all n >= 1 across 15 distinct
+    bases (2, 4, 8, 16, 32, both Base-6 period-12 families, Base 9, Base 11,
+    Base 17, Base 20, Base 26, Base 50, Base 77, Base 98, Base 146). Digit words
+    are represented directly as big-endian List Nat with explicit reverse-and-add
+    iteration revAdd / revAddIter; equivalence with Nat arithmetic is
+    straightforward from addEqualLen but not separately stated as a Nat-valued
+    theorem. Other companion-paper results (Period-2 Mod-6 classification,
+    Stage-2 Mod-4 eight-state obstruction, symbolic all-k b=2^k induction,
+    PSPACE decidability, and external C/Z3/GPU refutations) are not formalized
+    in this Lean package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini / Antigravity coding assistant"
+      framework: "Pi coding agent harness"
+      tool_setup: >-
+        AI-assisted Lean 4 theorem proving and C/Z3 certificate discovery under
+        human direction by Isaac Liu. Concrete carry-conduit templates were
+        discovered by custom C Markovian BFS provers (dfa_full_prover.c,
+        bitpacked_stage2_prover.c), then certified independently inside the
+        Lean 4 kernel via symbolic reflection (verifyCertificate_sound + by
+        decide) so no Lean proof depends on any C or Python search code.
+      cost:
+        wall_time: "~1 day (Dec. 2026)"
+        spend_usd: "subscription-based"
+        hardware: "Apple M4 Pro (local) + Google Colab NVIDIA A100 (GPU empirical section only)"
+      prompting_notes: "Iterative human-directed mathematical exploration, formalization, and verification."
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed by Isaac Liu with AI-assisted Lean formalization and external C/Z3
+    search tools; all 20 compared theorems are mechanically verified by Lean's
+    kernel and external checkers via lake comparator without trusting any
+    external search tool.
+
+fidelity:
+  divergences: >-
+    (1) IsLychrel b w is stated directly on big-endian base-b digit words
+    (List Nat) with explicit carry-propagating reverse-and-add revAdd /
+    revAddIter rather than Nat.digits / Nat.ofDigits; all concrete certificates
+    have nonzero leading digit and all digits strictly less than b, so revAdd
+    coincides with base-b integer reverse-and-add on every iterate.
+    (2) The concrete base-6 theorems prove IsLychrel 6 for all n >= 1 (whereas
+    the template also holds at n = 0 in direct computation).
+    (3) Companion-paper Theorems 3.4, 4.7, 5.1, Proposition 6.1, and external
+    C/Z3/GPU sweeps are outside this Lean package.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Isaac Liu"
+  notes: >-
+    Statement audit and independent cross-verification performed by Isaac Liu
+    using both Lean 4 v4.36.0 (`lake build`, `lake comparator --paranoid`) and
+    an independent zero-dependency Python verification kernel
+    (`formal/verify_kernel.py`). No external human mathematician has refereed
+    this formalization yet.
+
+alignment:
+  namespace: "Lychrel"
+  statements:
+    - source: "Theorem 4.1 (Universal Mersenne Conserved-Charge Law)"
+      lean: "Lychrel.phiCharge_conserved"
+      module: "Lychrel.MersenneInvariant"
+      status: "proved"
+      note: "Exact conservation modulo any d dividing both b - 1 and 2^p - 1."
+    - source: "Theorem 4.1 (Root Vanishing)"
+      lean: "Lychrel.phiCharge_root_zero"
+      module: "Lychrel.MersenneInvariant"
+      status: "proved"
+      note: "Exact root identity Phi_{sigma,d}(root) = 0."
+    - source: "Corollary 4.2 (Base-10 p=12 Mod-9 Carry-Selection Rule)"
+      lean: "Lychrel.base10_p12_selection_rule"
+      module: "Lychrel.MersenneInvariant"
+      status: "proved"
+      note: "Verifies 9 | rev_12(cS) for all three reachable self-loops 0x4ad, 0xad4, 0xd4a."
+    - source: "Section 6 / 9 (Carry-Conduit Inductive Soundness)"
+      lean: "Lychrel.conduit_soundness"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "General inductive soundness for growing periodic templates."
+    - source: "Table 1 (Base 2)"
+      lean: "Lychrel.base2_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-4 binary family for all n >= 1."
+    - source: "Table 1 (Base 4)"
+      lean: "Lychrel.base4_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-6 base-4 family for all n >= 1."
+    - source: "Table 1 (Base 8)"
+      lean: "Lychrel.base8_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-8 base-8 family for all n >= 1."
+    - source: "Table 1 (Base 16)"
+      lean: "Lychrel.base16_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-10 base-16 family for all n >= 1."
+    - source: "Table 1 (Base 32)"
+      lean: "Lychrel.base32_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-12 base-32 family for all n >= 1."
+    - source: "Table 1 (Base 6, 13343/52443 family)"
+      lean: "Lychrel.base6_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-12, delta=3, L=5, |M|=99 base-6 family for all n >= 1 (independent zero-Mathlib proof)."
+    - source: "Table 1 (Base 6, 133535/003443 family)"
+      lean: "Lychrel.base6_alt_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-12, delta=3, L=6, |M|=98 base-6 family for all n >= 1 (independent zero-Mathlib proof)."
+    - source: "Theorem 6.2 & Table 1 (Base 9)"
+      lean: "Lychrel.base9_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-10, delta=2, L=46, |M|=7 base-9 family for all n >= 1 (101 base-9 digits at n=1)."
+    - source: "Table 1 (Base 11)"
+      lean: "Lychrel.base11_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-6, delta=1, L=7, |M|=42 base-11 family for all n >= 1."
+    - source: "Table 1 (Base 17)"
+      lean: "Lychrel.base17_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-6, delta=1, L=29, |M|=21 base-17 family for all n >= 1."
+    - source: "Table 1 (Base 20)"
+      lean: "Lychrel.base20_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-8, delta=1, L=91, |M|=27 base-20 family for all n >= 1."
+    - source: "Table 1 (Base 26)"
+      lean: "Lychrel.base26_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-4, delta=1, L=8, |M|=4 base-26 family for all n >= 1."
+    - source: "Table 1 (Base 50)"
+      lean: "Lychrel.base50_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-4, delta=1, L=36, |M|=9 base-50 family for all n >= 1."
+    - source: "Table 1 (Base 77)"
+      lean: "Lychrel.base77_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-6, delta=1, L=4, |M|=51 odd-composite base-77 family for all n >= 1."
+    - source: "Table 1 (Base 98)"
+      lean: "Lychrel.base98_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-4, delta=1, L=37, |M|=15 base-98 family for all n >= 1."
+    - source: "Table 1 (Base 146)"
+      lean: "Lychrel.base146_is_lychrel"
+      module: "Lychrel.InductiveCertificate"
+      status: "proved"
+      note: "Period-4, delta=1, L=80, |M|=7 base-146 family for all n >= 1."
+
+acknowledgements: >-
+  Built on Lean 4 (v4.36.0) with zero external Lean dependencies. Prior work by
+  D. Seal (1996), Y. Kusayama (2026), mizopl (2026), taco-jpg (2026), and
+  T. B. Hughes (2026) is gratefully acknowledged.

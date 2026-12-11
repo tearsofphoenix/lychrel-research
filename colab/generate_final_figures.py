@@ -169,13 +169,13 @@ def main():
     ax.legend(handles=legend_handles, loc="upper right", fontsize=6.3, framealpha=0.95,
               bbox_to_anchor=(0.998, 0.995))
     ax.text(0.012, 0.985,
-            "20 Certified Bases (15 Lean 4 / 16 zero-Mathlib thms):\n"
+            "20 Certified Bases (15 Lean 4 / 20 Palomar thms):\n"
             "• 2^k: 2, 4, 8, 16, 32, ..., 1024 (all-k Thm. 3)\n"
             "• Seal (1996): 11, 17, 20 (explicit), 26\n"
-            "• Base 6: 5.98× fewer states (48.1M) + Lean 4\n"
-            "• NEW: 9 (Δ=2, <10!), 50, 77, 98, 146\n"
+            "• Base 6: 5.98× fewer states (48.1M) + 0-Mathlib Lean 4\n"
+            "• Compact Base 9 (L=46, n≥1); 50, 77, 98, 146\n"
             "• Base 3 p≤14 refuted (454.1M exact states)",
-            transform=ax.transAxes, fontsize=6.2, verticalalignment="top",
+            transform=ax.transAxes, fontsize=6.1, verticalalignment="top",
             bbox=dict(boxstyle="round,pad=0.25", fc="#f8fafc", ec="#94a3b8"))
     ax.set_xlabel("Outer Block Period $p$ (Sweeping ALL 4,194,302 Overflow Schedules)")
     ax.set_ylabel("Max DFA Depth Reached (Digits)")

@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Lychrel.phiCharge_conserved",
+    "Lychrel.phiCharge_root_zero",
+    "Lychrel.base10_p12_selection_rule",
+    "Lychrel.conduit_soundness",
+    "Lychrel.base2_is_lychrel",
+    "Lychrel.base4_is_lychrel",
+    "Lychrel.base8_is_lychrel",
+    "Lychrel.base16_is_lychrel",
+    "Lychrel.base32_is_lychrel",
+    "Lychrel.base6_is_lychrel",
+    "Lychrel.base6_alt_is_lychrel",
+    "Lychrel.base9_is_lychrel",
+    "Lychrel.base11_is_lychrel",
+    "Lychrel.base17_is_lychrel",
+    "Lychrel.base20_is_lychrel",
+    "Lychrel.base26_is_lychrel",
+    "Lychrel.base50_is_lychrel",
+    "Lychrel.base77_is_lychrel",
+    "Lychrel.base98_is_lychrel",
+    "Lychrel.base146_is_lychrel"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -3,13 +3,17 @@
   Kernel-verified symbolic carry-conduit prover in pure Lean 4 (zero external dependencies,
   zero `sorry`), proving `∀ n ≥ 1, IsLychrel b (cert.instantiate n)` directly inside the
   Lean 4 kernel for:
-    - Base 6 (2*3, P = 12, delta = 3, L = 5, |M| = 99 & L = 6, |M| = 98) — first Lean 4 kernel-verified Base 6 proofs!
-    - Base 9 (3^2 < 10, P = 10, delta = 2, L = 46, |M| = 7) — newly discovered!
+    - Base 6 (2*3, P = 12, delta = 3, L = 5, |M| = 99 & L = 6, |M| = 98)
+    - Base 9 (3^2 < 10, P = 10, delta = 2, L = 46, |M| = 7)
     - Bases 2, 4, 8, 16, 32 (powers of two)
-    - Bases 11, 17, 20, 26, 50, 77, 98, 146 (classical & newly discovered composite bases)
+    - Bases 11, 17, 20, 26, 50, 77, 98, 146 (classical & composite bases)
 -/
 
-import Lychrel.Basic
+module
+
+public import Lychrel.Basic
+
+@[expose] public section
 
 namespace Lychrel
 
@@ -521,7 +525,7 @@ theorem base146_is_lychrel : ∀ n ≥ 1, IsLychrel 146 (base146Certificate.inst
 
 /-- **KERNEL-VERIFIED THEOREM (Base 6, `P = 12, delta = 3, L = 5, |M| = 99`, 109 digits at `n = 0`)**:
     Independently discovered via 12-thread 64-bit bitpacked Stage-2 Markovian BFS (`48,122,399` states,
-    `13.64 s`) on the `13343 / 52443` conduit. First Lean 4 kernel-verified proof of Base 6! -/
+    `13.64 s`) on the `13343 / 52443` conduit. Standalone zero-Mathlib Lean 4 kernel proof. -/
 def base6Certificate : ConduitTemplate where
   base := 6; period := 12; delta := 3; wL := 0; wR := 5
   P := [1,3,3,4,3]
@@ -534,7 +538,7 @@ theorem base6_is_lychrel : ∀ n ≥ 1, IsLychrel 6 (base6Certificate.instantiat
 
 /-- **KERNEL-VERIFIED THEOREM (Base 6 alternate family, `P = 12, delta = 3, L = 6, |M| = 98`, 110 digits at `n = 0`)**:
     Independently discovered via 12-thread 64-bit bitpacked Stage-2 Markovian BFS (`48,122,399` states,
-    `12.25 s`) on the `133535 / 003443` conduit (matching T. B. Hughes's Nov 2026 Base-6 frontier). -/
+    `12.25 s`) on the `133535 / 003443` conduit (matching T. B. Hughes's Nov 2026 Base-6 family). -/
 def base6AltCertificate : ConduitTemplate where
   base := 6; period := 12; delta := 3; wL := 5; wR := 0
   P := [1,3,3,5,3,5]
