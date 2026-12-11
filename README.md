@@ -2,10 +2,10 @@
 
 A rigorous, publication-ready investigation of the Lychrel / reverse-and-add problem ($T_b(x) = x + \operatorname{rev}_b(x)$) uniting **pure number theory**, **symbolic dynamics (SFTs)**, **automated theorem proving**, **zero-trust formal verification**, and **Apple Silicon Metal / NVIDIA A100 CUDA big-integer engines**.
 
-- **AMS LaTeX Monograph**: [`paper/lychrel_carry_automata.tex`](paper/lychrel_carry_automata.tex) · Compiled 14-page PDF: [`paper/lychrel_carry_automata.pdf`](paper/lychrel_carry_automata.pdf)
+- **AMS LaTeX Monograph**: [`paper/lychrel_carry_automata.tex`](paper/lychrel_carry_automata.tex) · Compiled 15-page PDF: [`paper/lychrel_carry_automata.pdf`](paper/lychrel_carry_automata.pdf)
 - **Machine-Checked Lean 4 Package**: [`formal/lean4/`](formal/lean4/) (zero-Mathlib Lean 4 `v4.14.0`, **`lake build` 0 errors / 0 warnings / 0 `sorry` / 0 custom axioms**, kernel-verifying Theorem 2 + **14 concrete bases**)
 - **Zero-Trust Verification Kernel**: [`formal/verify_kernel.py`](formal/verify_kernel.py) (zero external dependencies, 100% PASS in `< 1 s`)
-- **Z3 Bit-Vector SMT Solver**: [`theory/z3_middle_solver.py`](theory/z3_middle_solver.py) · Results: [`theory/results/z3_smt_results.json`](theory/results/z3_smt_results.json)
+- **Z3 Bit-Vector SMT Solvers ($k=1$ & $k \ge 2$)**: [`theory/z3_middle_solver.py`](theory/z3_middle_solver.py) · [`theory/z3_multidigit_wire_solver.py`](theory/z3_multidigit_wire_solver.py) · Results: [`theory/results/z3_smt_results.json`](theory/results/z3_smt_results.json)
 - **Detailed Research Report**: [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md)
 
 ## Headline Contributions (5 Pillars)
@@ -23,11 +23,18 @@ A rigorous, publication-ready investigation of the Lychrel / reverse-and-add pro
      - **Base 20** ($2^2 \cdot 5$, $P=8, L=91, |M|=27$), plus four additional newly proved composite bases: **Base 50** ($2 \cdot 5^2$), **Base 77** ($7 \cdot 11$, odd composite), **Base 98** ($2 \cdot 7^2$), and **Base 146** ($2 \cdot 73$).
    - Total certified catalog: **19 formally proved bases** ($2^1 \dots 2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146$).
 
-3. **Symbolic Dynamics SFT Atlas, Exact Cross-Base Refutations & Z3 SMT Bounds (`theory/dfa_scc_prover.c`, `theory/z3_middle_solver.py`)**
+3. **Symbolic Dynamics SFT Atlas, Odd-Prime $b \in \{3, 5, 7\}$ Refutations & General $k$-Digit Wire Z3 SMT Bounds (`theory/dfa_scc_prover.c`, `theory/z3_middle_solver.py`, `theory/z3_multidigit_wire_solver.py`)**
    - Swept all **4,194,302** Base-10 overflow schedules ($p = 2 \dots 22$): **15 periods** ($p \in \{2,3,4,5,6,7,9,10,13,14,15,17,18,19,20\}$) are 100% exact finite DAGs (NO growing periodic outer block for ANY $L \ge 1, k \ge 1$).
    - Exact classification of Base-10 `p=8 (0xaa)` (`244,785` states, 0 truncation): 0 1-digit wires, exact girth $k_{\min} = 20$, two 20-cycles + 1,104-node positive-entropy SFT ($\lambda_{\max} = 1.053304, h = 0.07492\text{ bits/digit}$), proving an **exception-free Base-10 no-go for all $p \le 10$ and $1 \le k \le 19$**.
-   - **Exact Cross-Base Refutations:** Base 12 consecutive DAG no-go ($p = 2 \dots 13$); **Base 5 ($p = 2 \dots 14$, 16,382 masks, 0 truncation)**: zero symmetric conduits, zero complementary conduits for $p \ne 8$, and all 6 `p=8` complementary conduits exhaustively dead at $P = 16$ (`dead=6, trunc=0`); **Base 18 ($p = 2 \dots 10$)**: all complementary 1-digit conduits exhaustively dead (`p=5: dead=2, trunc=0`); Bases `13, 15, 19, 21, 22, 23` have zero complementary 1-digit conduits for $p \le 10$.
-   - **Z3 Bit-Vector (`QF_BV`) SMT Middle-Block Bounds (`theory/results/z3_smt_results.json`):** Sanity-verified by rediscovering Base-9 $M_9 = \texttt{8783278}$ in `0.63 s`. Proves **100% UNSAT for ALL $1 \le |M| \le 30$** (`0 SAT, 0 UNKNOWN`) on ALL FOUR minimal-period Base-10 1-digit conduits (`p=11 0x470` at $P=22, \Delta=4$ and all 3 `p=12 0x888` conduits at $P=24, \Delta=3$), plus **UNSAT $1 \le |M| \le 25$** on Base-3 `p=8 (0x9b)` and Base-7 `p=12 (0x924)`, **UNSAT $1 \le |M| \le 30$** on Base-7 `p=3 (0x4)`, and **UNSAT $1 \le |M| \le 11$** on Base-7 `p=12 (0xd48)`.
+   - **Exhaustive Odd-Prime $b \in \{3, 5, 7\}$ & Cross-Base Refutations:**
+     - **Base 3 ($p = 2 \dots 22$, all 4,194,302 schedules):** 15 exact finite-DAG periods ($p \in \{2,3,4,6,7,9,11,12,13,14,17,18,19,21,22\}$), **ZERO multi-digit wires ($k \ge 2$)** anywhere in $p \le 22$, and **ALL 6 `p=5` conduits exhaustively dead at $P = 10, \Delta = 3$** (`dead=6, trunc=0`, `495,085` nodes) for arbitrary $|M| \ge 0$;
+     - **Base 5 ($p = 2 \dots 14$, 16,382 masks, 0 truncation):** zero symmetric conduits, zero complementary conduits for $p \ne 8$, all 6 `p=8` conduits exhaustively dead at $P = 16$ (`dead=6, trunc=0`), and `p=5 (0x12)` 42-node SFT decomposed into exactly 3 elementary cycles (two $k=13$ + one $k=36$);
+     - **Base 7 ($p = 2 \dots 14$, 0 truncation):** ALL 1-digit conduits for $p \le 11$ (`p=3, 6, 9`) PLUS `p=12 (0x924)` are **100% exhaustively dead** (`trunc=0`) for arbitrary $|M| \ge 0$;
+     - Plus Base 12 consecutive DAG no-go ($p = 2 \dots 13$), Base 18 `p=5` `dead=2, trunc=0`, and `comp1 = 0` for $p \le 10$ across Bases `13, 15, 19, 21, 22, 23`.
+   - **Z3 Bit-Vector (`QF_BV`) SMT Middle-Block Bounds for $k=1$ and $k \ge 2$ Wires (`theory/results/z3_smt_results.json`):** Sanity-verified by rediscovering Base-9 $M_9 = \texttt{8783278}$ (`0.168 s` / `0.631 s`). Proves **100% UNSAT** (`0 SAT, 0 UNKNOWN`) for:
+     - **Base 10:** ALL FOUR minimal-period 1-digit conduits (`0x470` $P=22$, all 3 `0x888` $P=24$) for **$1 \le |M| \le 30$**, PLUS the isolated **`p=12 (0x888)` $k=9$ pure wire** ($P=72$) for **$0 \le |M| \le 10$**;
+     - **Base 3 & Base 7 ($k=1$):** Base-3 `p=5 (0x13)` double period $P=20$ (both conduits) for $1 \le |M| \le 20$, Base-3 `p=8 (0x9b)` for $1 \le |M| \le 25$, Base-7 `p=3 (0x4)` for $1 \le |M| \le 30$, Base-7 `p=12 (0x924)` for $1 \le |M| \le 25$, and Base-7 `p=12 (0xd48)` for $1 \le |M| \le 12$;
+     - **Multi-Digit Wires ($k \ge 2$):** Base-7 `p=2 (k=6, P=24)` for **$0 \le |M| \le 25$** (and finite-horizon no-closure UNSAT $1 \le |M| \le 10$), Base-5 `p=2 (k=8, P=32)` for **$0 \le |M| \le 15$** (no-closure UNSAT $1 \le |M| \le 10$), **BOTH** Base-5 `p=5 (0x12)` SFT $k=13$ elementary cycles ($P=65$) for **$0 \le |M| \le 15$**, and Base 13 ($k=5$) & Base 19 ($k=4$) for **$0 \le |M| \le 12$**.
 
 4. **Zero-Trust Formal Verification: Real Lean 4 (`v4.14.0`) + Python Kernel (`formal/`)**
    - [`formal/lean4/`](formal/lean4/): Standalone zero-Mathlib **Lean 4 (`v4.14.0`)** package compiled cleanly via `lake build` with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms** (`#print axioms` audited). Kernel-verifies **Theorem 2** (`phiCharge_conserved`, `base10_p12_selection_rule`), universal symbolic reflection soundness (`verifyCertificate_sound`), AND **14 concrete Lychrel bases** (`2, 4, 8, 16, 32` + **100% of our 9 non-power-of-two bases**: `9, 11, 17, 20, 26, 50, 77, 98, 146`) by pure kernel `by decide` for ALL $n \ge n_{\min}$.
@@ -54,10 +61,11 @@ clang -O3 -pthread theory/constructive_prover_c.c -o theory/constructive_prover_
 python3 theory/prove_analytic_theorems.py
 python3 theory/certify_all_theorems.py
 
-# 4. Run Z3 Bit-Vector SMT Middle-Block Sanity Check (Rediscovers Base 9 M_9 in < 1s)
+# 4. Run Z3 Bit-Vector SMT Checks (k=1 Base-9 Sanity + General k-Digit Wire Solver)
 python3 theory/z3_middle_solver.py --sanity
+python3 theory/z3_multidigit_wire_solver.py --base 7 --P 1 --U 436230 --V 502164 --S 4 --full-p 24 --min-m 0 --max-m 5
 
-# 5. Compile 14-Page AMS LaTeX Monograph
+# 5. Compile 15-Page AMS LaTeX Monograph
 pdflatex -output-directory=paper paper/lychrel_carry_automata.tex
 pdflatex -output-directory=paper paper/lychrel_carry_automata.tex
 

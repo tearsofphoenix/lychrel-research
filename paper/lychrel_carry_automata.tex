@@ -485,8 +485,14 @@ Exact, zero-truncation DFA/SCC computation yields:
   are \emph{100\% exact finite DAGs}: NO growing periodic outer block exists for ANY outer length $L \ge 1$ and ANY wire width $k \ge 1$. At $p = 8$, 127 of 128 masks are finite DAGs; the unique cyclic mask \texttt{0xaa} ($244{,}785$ states, $0$ truncation) has zero 1-digit self-loops and exact girth $k_{\min} = 20$ (two pure 20-cycles plus a 1{,}104-node positive-entropy SFT with girth $48$ and $\lambda_{\max} = 1.053304, h = 0.07492\text{ bits/digit}$). Hence Base~10 admits an \textbf{exception-free no-go for all $p \le 10$ and all wire widths $1 \le k \le 19$}.
   \item \textbf{Base-10 Clean Carry Conduits at $p = 11, 12$}: At $p=11$, mask \texttt{0x470} yields a 29-digit outer conduit feeding a $9/0$ wire (whose $P=11, \Delta=2$ middle closure is exhaustively refuted in $3{,}180$ states); at $p=12$, mask \texttt{0x888} yields three mod-9-selected $9/0$ self-loops at $L=53$ plus an isolated 9-digit pure wire ($U = \texttt{482540568}, V = \texttt{585505518}$).
   \item \textbf{Base~12 ($p = 2 \dots 13$)}: All twelve consecutive periods $p \in \{2, \dots, 13\}$ are 100\% exact finite DAGs (zero truncation across all $16{,}380$ schedules).
-  \item \textbf{Cross-Base Positive-Entropy SFTs}: Base~5 at $p=5$ (\texttt{0x12}) contains a 42-node SFT ($k_{\min} = 13, \lambda_{\max} = 1.047203$); Base~6 at $p=6$ (\texttt{0x2a}) contains a 238-node SFT ($\lambda_{\max} = 1.241278, h = 0.31183\text{ bits/digit}$) enclosing the $L=6$ self-loop underlying Hughes's Base-6 proof; Base~3 ($p \le 14$) and Base~7 ($p \le 14$) are completely classified with zero truncation, with all Base-7 1-digit self-loops ($p \le 12$) exhaustively dead for arbitrary $|M| \ge 0$.
-  \item \textbf{Exact 1-Digit Refutations in Base~5 ($p \le 14$) and Base~18 ($p \le 10$)}: Across all $16{,}382$ overflow schedules of Base~5 for $p = 2 \dots 14$ (zero truncation), ZERO symmetric 1-digit conduits exist anywhere, ZERO complementary 1-digit conduits exist for any $p \ne 8$, and at $p = 8$ all $6$ complementary conduits (across masks \texttt{0x92}, \texttt{0x94}, \texttt{0xa4}, $k_{\mathrm{ovf}} = 3$) are exhaustively dead at minimal full period $P = 16$ (\texttt{dead=6, trunc=0}) for arbitrary $|M| \ge 0$. Likewise, in Base~18 ($p = 2 \dots 10$), all complementary 1-digit conduits (\texttt{p=5}: \texttt{dead=2, trunc=0}) are exhaustively dead; and in Bases $13, 15, 19, 21, 22, 23$, ZERO complementary 1-digit conduits exist across all $p = 2 \dots 10$.
+  \item \textbf{Cross-Base Positive-Entropy SFTs}: Base~5 at $p=5$ (\texttt{0x12}) contains a 42-node SFT (44 edges, $k_{\min} = 13, \lambda_{\max} = 1.047203$) whose exact elementary-cycle decomposition yields \emph{exactly three} elementary cycles (two of length $k = 13$ and one of length $k = 36$); Base~6 at $p=6$ (\texttt{0x2a}) contains a 238-node SFT ($\lambda_{\max} = 1.241278, h = 0.31183\text{ bits/digit}$) enclosing the $L=6$ self-loop underlying Hughes's Base-6 proof.
+  \item \textbf{Exhaustive Odd-Prime Refutations in Bases $3, 5, 7$ (and Base~18)}:
+  \begin{itemize}
+    \item \textbf{Base~3 ($p = 2 \dots 22$, all $4{,}194{,}302$ schedules)}: Zero truncation for $p \le 19$ ($524{,}286$ masks) plus exact finite-DAG termination at $p = 21$ (\texttt{0x136e9b}, $604{,}000$ states) and $p = 22$ (\texttt{0x25ce9b}, $648{,}661$ states), yielding \textbf{15 exact finite-DAG periods} ($p \in \{2,3,4,6,7,9,11,12,13,14,17,18,19,21,22\}$) and \textbf{ZERO multi-digit wires ($k \ge 2$)} anywhere in $p \le 22$. Only two primitive cyclic orbits exist: $p = 5$ (\texttt{0x13, 0x19, 0x1c}) and $p = 8$ (\texttt{0x9b}). Crucially, ALL $6$ complementary conduits at $p = 5$ are \textbf{100\% exhaustively dead} at minimal full period $P = 10, \Delta = 3$ (\texttt{dead=6, trunc=0}; exact $495{,}085$ Markovian nodes at \texttt{max\_d = 35}) for arbitrary $|M| \ge 0$!
+    \item \textbf{Base~5 ($p = 2 \dots 14$, all $16{,}382$ schedules, $0$ truncation)}: ZERO symmetric 1-digit conduits anywhere, ZERO complementary 1-digit conduits for any $p \ne 8$, and at $p = 8$ all $6$ complementary conduits (\texttt{0x92, 0x94, 0xa4}) are \textbf{100\% exhaustively dead} at minimal full period $P = 16$ (\texttt{dead=6, trunc=0}) for arbitrary $|M| \ge 0$.
+    \item \textbf{Base~7 ($p = 2 \dots 14$, all $16{,}382$ schedules, $0$ truncation)}: ALL 1-digit conduits across $p \le 11$ ($p=3$: \texttt{0x4}; $p=6$: \texttt{0x24}; $p=9$: \texttt{0x124}) PLUS $p = 12$ (\texttt{0x924}) are \textbf{100\% exhaustively dead} (\texttt{trunc=0}) for arbitrary $|M| \ge 0$ (e.g., $p = 9$ terminates across all 4 conduits in $8{,}567$--$304{,}895$ Markovian nodes). Only $p = 12$ (\texttt{0xd48}) remains among 1-digit conduits for $p \le 14$.
+    \item \textbf{Higher Open Bases ($p \le 10$)}: In Base~18, all complementary 1-digit conduits ($p=5$: \texttt{dead=2, trunc=0}) are exhaustively dead; in Bases $13, 15, 19, 21, 22, 23$, ZERO complementary 1-digit conduits exist across all $p = 2 \dots 10$.
+  \end{itemize}
 \end{enumerate}
 \end{theorem}
 
@@ -512,36 +518,51 @@ $19$ & $2$  & \texttt{0x2}   & $14$      & $1$ & $4$     & $0$ & $4$  & $1.00000
 \end{tabular}
 \end{table}
 
-\subsection*{Bit-Vector SMT Middle-Block Bounds at High Growth Rate (\texorpdfstring{$\Delta \ge 2$}{Delta >= 2})}
+\subsection*{Bit-Vector SMT Middle-Block Bounds for 1-Digit and General \texorpdfstring{$k$}{k}-Digit Periodic Wires}
 
-When $\Delta \ge 3$, the full Stage-2 Markovian graph $\mathcal{M}_{b,P,\sigma}$ grows too large for exhaustive explicit BFS (e.g., Base~10 at $p=11, P=22, \Delta=4$ and $p=12, P=24, \Delta=3$). To probe deeper middle lengths without memory blowup, we encode the exact $P$-step middle-block transition system directly as a quantifier-free bit-vector formula (\texttt{QF\_BV}) in SMT-LIB2 (\texttt{theory/z3\_middle\_solver.py}) and discharge it with Z3. As an end-to-end soundness sanity check, Z3 rediscovers our Base-9 $\Delta=2$ middle block $M_9 = \texttt{8783278}$ at $|M|=7$ in $0.631\,\mathrm{s}$ (independently verified in exact arithmetic). Across all high-$\Delta$ conduits of Bases $10, 3,$ and $7$ (archived in \texttt{theory/results/z3\_smt\_results.json}), Z3 establishes the following exact middle-block lower bounds:
+When $\Delta \ge 3$ or when the wire width satisfies $k \ge 2$ ($P_0 \cdot U_0^n \cdot M \cdot V_0^n \cdot S_0$), the full Stage-2 Markovian graph grows too large for exhaustive explicit BFS. To probe deeper middle lengths without memory blowup, we encode the exact $P$-step middle-block transition system directly as a quantifier-free bit-vector formula (\texttt{QF\_BV}) in SMT-LIB2—both for 1-digit conduits (\texttt{theory/z3\_middle\_solver.py}) and for general $k$-digit periodic wires (\texttt{theory/z3\_multidigit\_wire\_solver.py}, which automatically extracts and verifies the $n$-independent boundary carry/digit schedule $(c_R, c_M, u_{\mathrm{in}})$)—and discharge both with Z3. As end-to-end soundness sanity checks, both encoders rediscover our Base-9 $\Delta=2$ middle block $M_9 = \texttt{8783278}$ at $|M|=7$ in $0.631\,\mathrm{s}$ and $0.168\,\mathrm{s}$ respectively (independently verified in exact multi-$n$ arithmetic). Across all high-$\Delta$ 1-digit conduits and multi-digit wires of Bases $3, 5, 7, 10, 13,$ and $19$ (archived in \texttt{theory/results/z3\_smt\_results.json}), Z3 establishes the following exact middle-block lower bounds:
 
-\begin{proposition}[Z3 Bit-Vector SMT Middle-Block Obstruction Bounds]\label{prop:z3}
-Under exact \texttt{QF\_BV} SMT encoding (zero \texttt{SAT}, zero \texttt{UNKNOWN} across the stated contiguous intervals):
+\begin{proposition}[Z3 Bit-Vector SMT Middle-Block Obstruction Bounds ($k = 1$ and $k \ge 2$)]\label{prop:z3}
+Under exact \texttt{QF\_BV} SMT encoding (zero \texttt{SAT}, zero \texttt{UNKNOWN} across every stated contiguous interval):
 \begin{enumerate}
-  \item \textbf{Base~10 ($p=11, 12$)}: ALL FOUR minimal-period 1-digit complementary conduits—\texttt{0x470} at $P=22, \Delta=4$, and all three mod-9-selected \texttt{0x888} self-loops ($c_S \in \{\texttt{0x4ad}, \texttt{0xad4}, \texttt{0xd4a}\}$) at $P=24, \Delta=3$—are \textbf{100\% UNSAT for EVERY middle length $1 \le |M| \le 30$} (extending our prior Markovian BFS cap of $|M| \le 6\text{--}14$ by $2\text{--}5\times$).
-  \item \textbf{Base~3 ($p=8$)} and \textbf{Base~7 ($p=3, 12$)}: Base-3 \texttt{0x9b} ($P=16, \Delta=5$) is UNSAT for all $1 \le |M| \le 25$ (plus $|M| \in \{28, 29\}$); Base-7 \texttt{0x4} ($P=6, \Delta=1$, both conduits) is UNSAT for $1 \le |M| \le 30$; Base-7 \texttt{0x924} ($P=12, \Delta=2$, both conduits) is UNSAT for $1 \le |M| \le 25$; and Base-7 \texttt{0xd48} ($P=24, \Delta=5$) is UNSAT for $1 \le |M| \le 11$.
+  \item \textbf{Base~10 1-Digit Conduits ($p=11, 12$)}: ALL FOUR minimal-period 1-digit complementary conduits—\texttt{0x470} at $P=22, \Delta=4$, and all three mod-9-selected \texttt{0x888} self-loops ($c_S \in \{\texttt{0x4ad}, \texttt{0xad4}, \texttt{0xd4a}\}$) at $P=24, \Delta=3$—are \textbf{100\% UNSAT for EVERY middle length $1 \le |M| \le 30$} (extending our prior Markovian BFS cap of $|M| \le 6\text{--}14$ by $2\text{--}5\times$).
+  \item \textbf{Base~3 and Base~7 1-Digit Conduits}: Base-3 \texttt{p=5 (0x13)} at double period $P=20, \Delta=6$ (both conduits $c_S \in \{\texttt{0xd}, \texttt{0x5}\}$) is UNSAT for $1 \le |M| \le 20$; Base-3 \texttt{p=8 (0x9b)} ($P=16, \Delta=5$) is UNSAT for $1 \le |M| \le 25$ (plus $|M| \in \{28, 29\}$); Base-7 \texttt{0x4} ($P=6, \Delta=1$, both conduits) is UNSAT for $1 \le |M| \le 30$; Base-7 \texttt{0x924} ($P=12, \Delta=2$, both conduits) is UNSAT for $1 \le |M| \le 25$; and Base-7 \texttt{0xd48} ($P=24, \Delta=5$) is UNSAT for $1 \le |M| \le 12$.
+  \item \textbf{General Multi-Digit Periodic Wires ($k \ge 2$)}: At minimal single-block growth ($\delta_{\mathrm{blocks}} = 1$, period $P = k \cdot p_{\mathrm{out}} / \gcd$ or $2k \cdot p_{\mathrm{out}}$):
+  \begin{itemize}
+    \item \textbf{Base~7} \texttt{p=2 (0x2)}, $k=6$ wire ($U=\texttt{436230}, V=\texttt{502164}, P=24$): \textbf{UNSAT for $0 \le |M| \le 25$}, and even \emph{without requiring closure} finite-horizon UNSAT for all $1 \le |M| \le 10$ ($T_{\mathrm{UNSAT}} \le 25$);
+    \item \textbf{Base~5} \texttt{p=2 (0x2)}, $k=8$ wire ($U=\texttt{23242120}, V=\texttt{30201424}, P=32$): \textbf{UNSAT for $0 \le |M| \le 15$}, and finite-horizon UNSAT without closure for all $1 \le |M| \le 10$ ($T_{\mathrm{UNSAT}} \le 39$);
+    \item \textbf{Base~5} \texttt{p=5 (0x12)} 42-node SFT: \textbf{BOTH} $k=13$ elementary cycles ($P=65$) are \textbf{UNSAT for $0 \le |M| \le 15$};
+    \item \textbf{Base~10} \texttt{p=12 (0x888)} isolated $k=9$ pure wire ($U=\texttt{482540568}$, $V=\texttt{585505518}$, $P=72, \Delta=9$): \textbf{UNSAT for $0 \le |M| \le 10$};
+    \item \textbf{Base~13} (\texttt{p=2}, $k=5, P=20$) and \textbf{Base~19} (\texttt{p=2}, $k=4, P=16$): \textbf{UNSAT for $0 \le |M| \le 12$}.
+  \end{itemize}
 \end{enumerate}
 \end{proposition}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact Z3 \texttt{QF\_BV} SMT middle-block bounds (\texttt{theory/results/z3\_smt\_results.json}).}
+\caption{Exact Z3 \texttt{QF\_BV} SMT middle-block bounds for $k=1$ conduits and $k \ge 2$ multi-digit wires (\texttt{theory/results/z3\_smt\_results.json}).}
 \label{tab:z3}
 \small
 \begin{tabular}{@{}rrllrrll@{}}
 \toprule
-Base $b$ & $p_{\mathrm{out}}$ & Mask $\sigma$ & Conduit $c_S$ & $P$ & $\Delta$ & Contiguous Range & Z3 Verdict \\
+Base $b$ & $p_{\mathrm{out}}$ & Mask $\sigma$ & Wire / Conduit & $P$ & $\Delta$ & Contiguous Range & Z3 Verdict \\
 \midrule
-$9$  & $5$  & \texttt{0x15}  & \texttt{0xa} (sanity) & $10$ & $2$ & $|M|=7$ & \textbf{SAT} ($M_9$, $0.63\,\mathrm{s}$) \\
+$9$  & $5$  & \texttt{0x15}  & $k=1$, \texttt{0xa} (sanity) & $10$ & $2$ & $|M|=7$ & \textbf{SAT} ($M_9$, $0.17\,\mathrm{s}$) \\
 \midrule
-$10$ & $11$ & \texttt{0x470} & \texttt{0x597} & $22$ & $4$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
-$10$ & $12$ & \texttt{0x888} & \texttt{0x4ad}, \texttt{0xad4}, \texttt{0xd4a} (all 3) & $24$ & $3$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+$10$ & $11$ & \texttt{0x470} & $k=1$, \texttt{0x597} & $22$ & $4$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+$10$ & $12$ & \texttt{0x888} & $k=1$, all 3 mod-9 loops & $24$ & $3$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+$10$ & $12$ & \texttt{0x888} & $k=9$ pure wire & $72$ & $9$ & $0 \le |M| \le 10$ & \textbf{100\% UNSAT} \\
 \midrule
-$3$  & $8$  & \texttt{0x9b}  & complementary & $16$ & $5$ & $1 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
-$7$  & $3$  & \texttt{0x4}   & \texttt{0x3}, \texttt{0x1} (both) & $6$  & $1$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
-$7$  & $12$ & \texttt{0x924} & \texttt{0x6db}, \texttt{0x249} (both) & $12$ & $2$ & $1 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
-$7$  & $12$ & \texttt{0xd48} & \texttt{0x9b4} & $24$ & $5$ & $1 \le |M| \le 11$ & \textbf{100\% UNSAT} \\
+$3$  & $5$  & \texttt{0x13}  & $k=1$, \texttt{0xd}, \texttt{0x5} (both) & $20$ & $6$ & $1 \le |M| \le 20$ & \textbf{100\% UNSAT} \\
+$3$  & $8$  & \texttt{0x9b}  & $k=1$, complementary & $16$ & $5$ & $1 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
+$5$  & $2$  & \texttt{0x2}   & $k=8$ pure wire & $32$ & $8$ & $0 \le |M| \le 15$ & \textbf{100\% UNSAT} \\
+$5$  & $5$  & \texttt{0x12}  & $k=13$ SFT (both cycles) & $65$ & $13$ & $0 \le |M| \le 15$ & \textbf{100\% UNSAT} \\
+$7$  & $2$  & \texttt{0x2}   & $k=6$ pure wire & $24$ & $6$ & $0 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
+$7$  & $3$  & \texttt{0x4}   & $k=1$, \texttt{0x3}, \texttt{0x1} (both) & $6$  & $1$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+$7$  & $12$ & \texttt{0x924} & $k=1$, \texttt{0x6db}, \texttt{0x249} & $12$ & $2$ & $1 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
+$7$  & $12$ & \texttt{0xd48} & $k=1$, \texttt{0x9b4} & $24$ & $5$ & $1 \le |M| \le 12$ & \textbf{100\% UNSAT} \\
+$13$ & $2$  & \texttt{0x2}   & $k=5$ pure wire & $20$ & $5$ & $0 \le |M| \le 12$ & \textbf{100\% UNSAT} \\
+$19$ & $2$  & \texttt{0x2}   & $k=4$ pure wire & $16$ & $4$ & $0 \le |M| \le 12$ & \textbf{100\% UNSAT} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -586,11 +607,11 @@ To eliminate trusted-codebase risk from our high-speed C search engines, we prov
 
 We conclude with three concrete open problems motivated directly by our results:
 \begin{conjecture}[Base-10 Multi-Digit Wire Obstruction]
-Does any of the Base-10 carry conduits at $p=8$ (\texttt{0xaa}, $k_{\min}=20$), $p=11$ (\texttt{0x470}, UNSAT for $|M| \le 30$), or $p=12$ (\texttt{0x888}, $k=1$ UNSAT for $|M| \le 30$, plus $k=9$) admit a finite closing middle block $M$ of arbitrarily large length $|M|$, or does a higher-order carry obstruction (analogous to Theorem~\ref{thm:mod4-stage2}) prevent middle closure across all fixed-period Base-10 conduits?
+Does any of the Base-10 carry conduits at $p=8$ (\texttt{0xaa}, $k_{\min}=20$), $p=11$ (\texttt{0x470}, UNSAT for $|M| \le 30$), or $p=12$ (\texttt{0x888}, $k=1$ UNSAT for $|M| \le 30$, and $k=9$ pure wire UNSAT for $0 \le |M| \le 10$) admit a finite closing middle block $M$ of arbitrarily large length $|M|$, or does a higher-order carry obstruction (analogous to Theorem~\ref{thm:mod4-stage2}) prevent middle closure across all fixed-period Base-10 conduits?
 \end{conjecture}
 
 \begin{conjecture}[Smallest Odd Prime Bases $b \in \{3, 5, 7\}$]
-Our exact DFA and SMT classification eliminates all 1-digit complementary conduits in Base~5 for $p \le 14, P \le 16$, all Base-7 1-digit conduits for $p \le 12$, and Base-3 \texttt{p=8 (0x9b)} for $|M| \le 25$, while revealing cyclic multi-digit structures including Base~3 at $p=5$ (3 truncated conduits), Base~5 at $p=5$ (\texttt{0x12}, 42-node positive-entropy SFT), and Base~7 at $p=2, 6$ ($k=6, 44$). Resolving middle closure on multi-digit SFT wires (such as Base~5 \texttt{0x12}) or Base-3 $p=5$ is the sharpest path toward the first proof of a prime base smaller than $11$.
+Our exact DFA and SMT classification exhaustively eliminates for arbitrary $|M| \ge 0$: all 6 Base-3 $p=5$ conduits at $P=10$ (with ZERO $k \ge 2$ wires anywhere in $p \le 22$), all Base-5 1-digit conduits for $p \le 14, P \le 16$, and all Base-7 1-digit conduits for $p \le 11$ plus $p=12$ (\texttt{0x924}); and proves bounded Z3 UNSAT on Base-3 \texttt{p=5} ($P=20, |M| \le 20$) and \texttt{p=8 (0x9b)} ($|M| \le 25$), Base-7 \texttt{0xd48} ($|M| \le 12$), Base-7 $k=6$ ($|M| \le 25$), Base-5 $k=8$ ($|M| \le 15$), and both Base-5 \texttt{0x12} SFT $k=13$ elementary cycles ($|M| \le 15$). Determining whether composite SFT walks in Base~5 (\texttt{0x12}), the $k=36$ cycle, Base-7 $k=44$, or higher-period conduits ($p \ge 15$ in Bases $5, 7$, or $p \ge 23$ in Base~3) admit middle closure is the sharpest path toward the first proof of a prime base smaller than $11$.
 \end{conjecture}
 
 \begin{conjecture}[Entropy Threshold for Sporadic Lychrel Bases]

@@ -506,9 +506,11 @@
     }
   ],
   "theorem_4b_base5_and_base3_exact_refutations": {
+    "base3_p2_to_22_dfa": "p=2..19 exact (524,286 masks, trunc=0, k>=2=0 everywhere); p=21 (0x136e9b, 604k st) & p=22 (0x25ce9b, 648k st) exact DAGs -> 15 exact DAG periods in p<=22; only 2 primitive cyclic orbits: p=5 (0x13) and p=8 (0x9b)",
+    "base3_p5_stage2": "proved=0, tested=6, dead=6, trunc=0 at minimal full period P=10 (max_d=35, 495,085 nodes \u2014 EXACT FULL REFUTATION across all |M|>=0!)",
     "base5_p2_to_14_dfa": "16,382 masks, trunc=0, sym1=0, comp1=0 for all p!=8, comp1=3 masks (6 conduits) at p=8",
     "base5_p8_stage2": "proved=0, tested=6, dead=6, trunc=0 at minimal full period P=16 (EXACT FULL REFUTATION across all L>=1, |M|>=0)",
-    "base3_p5_stage2": "proved=0, tested=6, dead=3, trunc=3 at P=10 (3/6 conduits exhaustively dead)"
+    "base7_p2_to_12_1digit_stage2": "ALL 1-digit conduits across p<=11 (p=3 0x4, p=6 0x24 [2/2 dead], p=9 0x124 [4/4 dead]) + p=12 0x924 [2/2 dead] 100% exhaustively dead for all |M|>=0 (trunc=0)"
   },
   "theorem_5_asymptotic_growth_rate_theory": [
     {

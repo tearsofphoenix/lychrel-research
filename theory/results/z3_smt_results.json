@@ -91,6 +91,37 @@
   ],
   "base3_smt_nogo_bounds": [
     {
+      "label": "B3_p5_0x13_P20_cS0xd",
+      "base": 3,
+      "p_out": 5,
+      "ovf_mask": "0x13",
+      "cS_mask": "0xd",
+      "full_p": 20,
+      "delta": 6,
+      "unsat_contiguous_mlen": [
+        1,
+        20
+      ],
+      "sat_count": 0,
+      "unknown_count": 0,
+      "note": "Minimal P=10 is already 100% exhaustively dead (dead=6, trunc=0) for all |M|>=0"
+    },
+    {
+      "label": "B3_p5_0x13_P20_cS0x5",
+      "base": 3,
+      "p_out": 5,
+      "ovf_mask": "0x13",
+      "cS_mask": "0x5",
+      "full_p": 20,
+      "delta": 6,
+      "unsat_contiguous_mlen": [
+        1,
+        20
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
       "label": "B3_p8_0x9b",
       "base": 3,
       "p_out": 8,
@@ -174,11 +205,118 @@
       "delta": 5,
       "unsat_contiguous_mlen": [
         1,
-        11
+        12
       ],
       "sat_count": 0
     }
   ],
+  "multidigit_wire_smt_bounds": {
+    "script": "theory/z3_multidigit_wire_solver.py",
+    "base9_sanity_k1": {
+      "status": "SAT",
+      "model_M": [8, 7, 8, 3, 2, 7, 8],
+      "time_sec": 0.168,
+      "verified_all_test_n": true
+    },
+    "wires_tested": [
+      {
+        "label": "B7_p2_0x2_k6",
+        "base": 7,
+        "p_out": 2,
+        "ovf_mask": "0x2",
+        "wire_width_k": 6,
+        "U": "436230",
+        "V": "502164",
+        "full_p": 24,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 25],
+        "finite_horizon_no_closure_unsat_mlen_1_to_10": true,
+        "sat_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "label": "B5_p2_0x2_k8",
+        "base": 5,
+        "p_out": 2,
+        "ovf_mask": "0x2",
+        "wire_width_k": 8,
+        "U": "23242120",
+        "V": "30201424",
+        "full_p": 32,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 15],
+        "finite_horizon_no_closure_unsat_mlen_1_to_10": true,
+        "sat_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "label": "B5_p5_0x12_SFT_cycle1_k13",
+        "base": 5,
+        "p_out": 5,
+        "ovf_mask": "0x12",
+        "wire_width_k": 13,
+        "U": "0444410010334",
+        "V": "0434011003444",
+        "full_p": 65,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 15],
+        "sat_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "label": "B5_p5_0x12_SFT_cycle2_k13",
+        "base": 5,
+        "p_out": 5,
+        "ovf_mask": "0x12",
+        "wire_width_k": 13,
+        "U": "3443411040000",
+        "V": "4100040104334",
+        "full_p": 65,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 15],
+        "sat_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "label": "B10_p12_0x888_k9",
+        "base": 10,
+        "p_out": 12,
+        "ovf_mask": "0x888",
+        "wire_width_k": 9,
+        "U": "482540568",
+        "V": "585505518",
+        "full_p": 72,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 10],
+        "sat_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "label": "B13_p2_0x2_k5",
+        "base": 13,
+        "p_out": 2,
+        "ovf_mask": "0x2",
+        "wire_width_k": 5,
+        "full_p": 20,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 12],
+        "sat_count": 0,
+        "unknown_count": 0
+      },
+      {
+        "label": "B19_p2_0x2_k4",
+        "base": 19,
+        "p_out": 2,
+        "ovf_mask": "0x2",
+        "wire_width_k": 4,
+        "full_p": 16,
+        "delta_blocks": 1,
+        "unsat_contiguous_mlen": [0, 12],
+        "sat_count": 0,
+        "unknown_count": 0
+      }
+    ]
+  },
   "mod4_stage2_z3_spot_checks": {
     "bases": [
       8,
