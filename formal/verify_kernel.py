@@ -244,7 +244,7 @@ def parse_alnum_digits(s):
 # =============================================================================
 
 def audit_all_certificates():
-    print("[1/4] Auditing all 19 constructive Lychrel certificates symbolically for ALL n >= 1...")
+    print("[1/4] Auditing all 20 constructive Lychrel certificates symbolically for ALL n >= 1...")
     with open(CERTS_PATH) as f:
         certs = json.load(f)["verified_certificates"]
 
@@ -307,7 +307,7 @@ def audit_all_certificates():
         verified_bases.append(b)
         print(f"  PASS  Base {b:4d} | P={P_steps:2d}, delta={delta}, L={len(P0):2d}, |M|={len(M0):2d} | ALL n >= {n_min} PROVED")
 
-    assert len(verified_bases) == 19
+    assert len(verified_bases) == 20
     print(f"  => ALL {len(verified_bases)} CONSTRUCTIVE CERTIFICATES VERIFIED ZERO-TRUST!\n")
     return verified_bases
 

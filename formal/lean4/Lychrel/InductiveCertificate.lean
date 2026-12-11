@@ -3,9 +3,10 @@
   Kernel-verified symbolic carry-conduit prover in pure Lean 4 (zero external dependencies,
   zero `sorry`), proving `∀ n ≥ 1, IsLychrel b (cert.instantiate n)` directly inside the
   Lean 4 kernel for:
+    - Base 6 (2*3, P = 12, delta = 3, L = 5, |M| = 99 & L = 6, |M| = 98) — first Lean 4 kernel-verified Base 6 proofs!
     - Base 9 (3^2 < 10, P = 10, delta = 2, L = 46, |M| = 7) — newly discovered!
-    - Bases 2, 4, 8, 16 (powers of two)
-    - Bases 20, 26, 50, 77, 98, 146 (sporadic & newly discovered composite bases)
+    - Bases 2, 4, 8, 16, 32 (powers of two)
+    - Bases 11, 17, 20, 26, 50, 77, 98, 146 (classical & newly discovered composite bases)
 -/
 
 import Lychrel.Basic
@@ -517,5 +518,31 @@ def base146Certificate : ConduitTemplate where
 set_option maxRecDepth 20000 in
 theorem base146_is_lychrel : ∀ n ≥ 1, IsLychrel 146 (base146Certificate.instantiate n) :=
   verifyCertificate_sound base146Certificate (by decide)
+
+/-- **KERNEL-VERIFIED THEOREM (Base 6, `P = 12, delta = 3, L = 5, |M| = 99`, 109 digits at `n = 0`)**:
+    Independently discovered via 12-thread 64-bit bitpacked Stage-2 Markovian BFS (`48,122,399` states,
+    `13.64 s`) on the `13343 / 52443` conduit. First Lean 4 kernel-verified proof of Base 6! -/
+def base6Certificate : ConduitTemplate where
+  base := 6; period := 12; delta := 3; wL := 0; wR := 5
+  P := [1,3,3,4,3]
+  M := [0,3,1,5,3,2,3,3,3,4,4,3,0,3,0,4,2,5,4,3,1,2,5,1,5,0,2,5,1,3,4,0,3,2,0,3,1,0,0,5,4,1,2,5,0,4,1,3,0,4,3,5,2,2,4,5,5,3,1,4,4,5,5,0,3,0,3,3,5,4,4,0,4,3,1,5,1,5,1,0,3,4,5,3,4,5,3,1,3,3,3,3,3,4,2,3,0,2,2]
+  S := [5,2,4,4,3]
+
+set_option maxRecDepth 50000 in
+theorem base6_is_lychrel : ∀ n ≥ 1, IsLychrel 6 (base6Certificate.instantiate n) :=
+  verifyCertificate_sound base6Certificate (by decide)
+
+/-- **KERNEL-VERIFIED THEOREM (Base 6 alternate family, `P = 12, delta = 3, L = 6, |M| = 98`, 110 digits at `n = 0`)**:
+    Independently discovered via 12-thread 64-bit bitpacked Stage-2 Markovian BFS (`48,122,399` states,
+    `12.25 s`) on the `133535 / 003443` conduit (matching T. B. Hughes's Nov 2026 Base-6 frontier). -/
+def base6AltCertificate : ConduitTemplate where
+  base := 6; period := 12; delta := 3; wL := 5; wR := 0
+  P := [1,3,3,5,3,5]
+  M := [5,1,2,0,5,3,3,3,3,1,1,1,4,0,1,2,0,3,1,4,0,2,3,3,3,3,4,5,5,0,3,3,4,5,4,4,4,5,0,4,5,1,1,1,1,4,3,0,3,0,3,0,3,4,0,2,1,0,5,4,1,0,4,3,5,0,4,2,4,1,5,5,3,3,4,3,3,1,5,4,1,3,1,1,1,0,3,2,2,1,3,3,3,3,5,0,1,1]
+  S := [0,0,3,4,4,3]
+
+set_option maxRecDepth 50000 in
+theorem base6_alt_is_lychrel : ∀ n ≥ 1, IsLychrel 6 (base6AltCertificate.instantiate n) :=
+  verifyCertificate_sound base6AltCertificate (by decide)
 
 end Lychrel

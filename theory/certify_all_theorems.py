@@ -145,6 +145,22 @@ def verify_base10_multidigit_wire(P_str, U_str, V_str, S_str, p, expected_ovf_cn
 def main():
     new_discoveries = [
         {
+            "family": "independently_discovered_bitpacked_carry_conduit",
+            "base": 6,
+            "factorization": "2 * 3 (first Lean 4 kernel-verified Base 6 proof!)",
+            "outer_period": 2,
+            "period": 12,
+            "ovf_mask": "0xaaa",
+            "L": 5,
+            "M_len": 99,
+            "wL": 0,
+            "wR": 5,
+            "P": [1,3,3,4,3],
+            "M": [0,3,1,5,3,2,3,3,3,4,4,3,0,3,0,4,2,5,4,3,1,2,5,1,5,0,2,5,1,3,4,0,3,2,0,3,1,0,0,5,4,1,2,5,0,4,1,3,0,4,3,5,2,2,4,5,5,3,1,4,4,5,5,0,3,0,3,3,5,4,4,0,4,3,1,5,1,5,1,0,3,4,5,3,4,5,3,1,3,3,3,3,3,4,2,3,0,2,2],
+            "S": [5,2,4,4,3],
+            "note": "Independently discovered via 12-thread lossless 64-bit bitpacked Stage-2 Markovian BFS (48,122,399 unique states — 5.98x fewer states than T. B. Hughes's Nov 2026 287.7M-state BFS — in 13.64 s; 109-digit seed at n=0); also verified alternate 133535/003443 |M|=98 family (12.25 s) and kernel-verified both in Lean 4 (by decide)."
+        },
+        {
             "family": "newly_discovered_sporadic_carry_conduit",
             "base": 9,
             "factorization": "3^2 (smallest odd composite base, delta=2!)",

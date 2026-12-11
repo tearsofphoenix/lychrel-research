@@ -22,6 +22,9 @@ theory/constructive_prover_c
 theory/dfa_scc_prover
 theory/dfa_full_prover
 theory/mitm_middle_prover
+theory/orbit_lock_scanner
+theory/bidir_stage2_prover
+theory/bitpacked_stage2_prover
 colab/*.out
 colab/lychrel_196_cuda
 colab/lychrel_batch_cuda

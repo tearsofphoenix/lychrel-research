@@ -557,6 +557,12 @@ static int bfs_middle_markov(
     root.cR_m = cR0_m;
     root.cL_m = cL0_m;
 
+    uint32_t pre_ovf_mask = 0;
+    for (int t = 0; t < full_p; t++) {
+        pre_ovf_mask |= (1U << t);
+        if (ovf[t] == 1) break;
+    }
+
     int qh = 0, qt = 0;
     queue[qt++] = root;
     int visited = 0;
@@ -573,8 +579,10 @@ static int bfs_middle_markov(
         int i = cur.depth;
         if (i > max_d) max_d = i;
 
-        /* Reconstruct L_d[0..i-1], R_d[0..i-1] only when checking closure */
-        bool can_even = (cur.cR_m == cur.cL_m);
+        /* Reconstruct L_d[0..i-1], R_d[0..i-1] only when checking closure:
+         * Before the first overflow, length is even (2*i), so cL[t] == cR[t] is exact;
+         * after the first overflow, shifted digits sit in the center so cL[t] and cR[t] decouple. */
+        bool can_even = ((cur.cR_m & pre_ovf_mask) == (cur.cL_m & pre_ovf_mask));
         uint8_t L_d[MAX_MID_HALF], R_d[MAX_MID_HALF];
         bool recon = false;
 
@@ -799,6 +807,12 @@ static int beam_middle_markov(
     int result = 0;
     bool pruned = false;
 
+    uint32_t pre_ovf_mask = 0;
+    for (int t = 0; t < full_p; t++) {
+        pre_ovf_mask |= (1U << t);
+        if (ovf[t] == 1) break;
+    }
+
     for (int depth = 0; depth <= max_half && cur_cnt > 0; depth++) {
         max_d = depth;
         /* 1. Check even and odd closure for all states in cur_layer */
@@ -809,7 +823,7 @@ static int beam_middle_markov(
             uint8_t L_d[MAX_MID_HALF], R_d[MAX_MID_HALF];
             bool recon = false;
 
-            if (cur.cR_m == cur.cL_m) {
+            if ((cur.cR_m & pre_ovf_mask) == (cur.cL_m & pre_ovf_mask)) {
                 int p_idx = cur_idx;
                 for (int q = depth - 1; q >= 0; q--) {
                     L_d[q] = arena[p_idx].x0_in;

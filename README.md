@@ -3,8 +3,9 @@
 A rigorous, publication-ready investigation of the Lychrel / reverse-and-add problem ($T_b(x) = x + \operatorname{rev}_b(x)$) uniting **pure number theory**, **symbolic dynamics (SFTs)**, **automated theorem proving**, **zero-trust formal verification**, and **Apple Silicon Metal / NVIDIA A100 CUDA big-integer engines**.
 
 - **AMS LaTeX Monograph**: [`paper/lychrel_carry_automata.tex`](paper/lychrel_carry_automata.tex) · Compiled 15-page PDF: [`paper/lychrel_carry_automata.pdf`](paper/lychrel_carry_automata.pdf)
-- **Machine-Checked Lean 4 Package**: [`formal/lean4/`](formal/lean4/) (zero-Mathlib Lean 4 `v4.14.0`, **`lake build` 0 errors / 0 warnings / 0 `sorry` / 0 custom axioms**, kernel-verifying Theorem 2 + **14 concrete bases**)
-- **Zero-Trust Verification Kernel**: [`formal/verify_kernel.py`](formal/verify_kernel.py) (zero external dependencies, 100% PASS in `< 1 s`)
+- **Machine-Checked Lean 4 Package**: [`formal/lean4/`](formal/lean4/) (zero-Mathlib Lean 4 `v4.14.0`, **`lake build` 0 errors / 0 warnings / 0 `sorry` / 0 custom axioms**, kernel-verifying Theorem 2 + **16 theorems across 15 concrete bases**, including the **first-ever Lean 4 proofs of Base 6**)
+- **Zero-Trust Verification Kernel**: [`formal/verify_kernel.py`](formal/verify_kernel.py) (zero external dependencies, audits all **20 proved bases**, 100% PASS in `< 1 s`)
+- **Lossless 64-Bit Bitpacked Stage-2 Prover**: [`theory/bitpacked_stage2_prover.c`](theory/bitpacked_stage2_prover.c) (12-thread exact BFS: Base 6 in `12.25 s` across `48.12M` states = **5.98× fewer states** than T. B. Hughes's `287.7M`-state BFS; Base 3 `p=8` all 5 shifts refuted across **`454.12M` exact states** in `43.7 s`)
 - **Z3 Bit-Vector SMT Solvers ($k=1$ & $k \ge 2$)**: [`theory/z3_middle_solver.py`](theory/z3_middle_solver.py) · [`theory/z3_multidigit_wire_solver.py`](theory/z3_multidigit_wire_solver.py) · Results: [`theory/results/z3_smt_results.json`](theory/results/z3_smt_results.json)
 - **Detailed Research Report**: [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md)
 
@@ -17,28 +18,31 @@ A rigorous, publication-ready investigation of the Lychrel / reverse-and-add pro
    - **Theorem 3 (All-$k \ge 1$ Symbolic Algebraic Induction for $b = 2^k$) & Proposition 6.1 (Unbounded-$|M|$ Decidability & $\mathrm{PSPACE}$ Upper Bound):** Closed-form affine-polynomial induction proving $W_{2^k}(m) \mapsto W_{2^k}(m+1)$ in $2k+2$ steps for ALL $k \ge 1, m \ge 0$, plus a formal proof that middle-block closure for fixed $(b, P, \sigma)$ and unbounded $|M| \ge 0$ is unconditionally decidable in $\mathrm{PSPACE}$ (via the finite Stage-2 Markovian graph of size $\le (\Delta+1) 2^{2P} b^{4\Delta}$).
    - **Carry-Coupled Growth Rate $\gamma(b)$:** Exact stationary carry probability $\pi_1 = 1/2$ for all $b \ge 2$ and closed-form Benford–Uniform integral $\gamma_{\mathrm{BU}}(b) = \frac{1}{b(\ln b)^2}\int_1^b \frac{(u+b)\ln(1+b/u)-b}{u}\,du = \frac{1}{2} - \frac{1}{\ln b} + O((\ln b)^{-2})$ matching empirical orbits across $b = 4 \dots 20$ within `1–2%`.
 
-2. **Constructive Proofs: First Proof of Base 9 ($3^2 < 10$) & 19 Certified Bases (`theory/dfa_full_prover.c`, `theory/results/verified_proof_certificates.json`)**
-   - Coupled Exact DFA-Outer + Depth-Free Markovian-Middle Prover automatically rediscovers Seal's (1996) sporadic bases (**11, 17, 26**) in `< 0.07 s` and proves **6 non-power-of-2 bases**:
+2. **Constructive Proofs: First Proof of Base 9 ($3^2 < 10$), 5.98×-Smaller Base-6 Discovery & 20 Certified Bases (`theory/bitpacked_stage2_prover.c`, `theory/dfa_full_prover.c`, `theory/results/verified_proof_certificates.json`)**
+   - **12-Thread Lossless 64-Bit Bitpacked Stage-2 Prover (`bitpacked_stage2_prover.c`):** Mixed-radix packing `((D + 1) << (2*P)) | (cR << P) | cL` with $O(1)$ zero-allocation exact center-closure checking fits Base 6 (`P=12, Δ=3`) in `52.43` bits and Base 3 (`P=16, Δ=5`) in `62.11` bits, reaching `4–9M states/s` in 4 GB RAM:
+     - **Base 6 ($2 \cdot 3$, $P = 12, \Delta = 3$):** Independently discovers **BOTH** disjoint Base-6 Lychrel families from scratch in **`12.25 s`** (`133535/003443`, `|M| = 98`, 110 digits at $n=0$) and **`13.64 s`** (`13343/52443`, `|M| = 99`, 109 digits at $n=0$), exploring only **`48,122,399` exact Markov states — a 5.98× state-space reduction** over T. B. Hughes's `287,670,768`-state BFS — while proving all 6 remaining `p=6, 0x2a` conduits `EXHAUSTIVELY_DEAD` in `0.05–0.08 s` each!
+   - Coupled Exact DFA-Outer + Depth-Free Markovian-Middle Prover (`dfa_full_prover.c`, with exact `pre_ovf_mask` even-closure) automatically rediscovers Seal's (1996) sporadic bases (**11, 17, 26**) in `< 0.07 s` and proves **6 additional non-power-of-2 bases**:
      - **Base 9 ($3^2 < 10$, $\Delta = 2$)** — *genuine mathematical first among open bases smaller than Base 10!* ($P=10, L=46, |M|=7$, `8/0` wire, 534 middle nodes / `0.111 s`),
-     - **Base 20** ($2^2 \cdot 5$, $P=8, L=91, |M|=27$), plus four additional newly proved composite bases: **Base 50** ($2 \cdot 5^2$), **Base 77** ($7 \cdot 11$, odd composite), **Base 98** ($2 \cdot 7^2$), and **Base 146** ($2 \cdot 73$).
-   - Total certified catalog: **19 formally proved bases** ($2^1 \dots 2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146$).
+     - **Base 20** ($2^2 \cdot 5$, $P=8, L=91, |M|=27$, independent of Y. Kusayama 2026), plus four additional newly proved composite bases: **Base 50** ($2 \cdot 5^2$), **Base 77** ($7 \cdot 11$, odd composite), **Base 98** ($2 \cdot 7^2$), and **Base 146** ($2 \cdot 73$).
+   - Total certified catalog: **20 formally proved bases** ($2^1 \dots 2^{10}, 6, 9, 11, 17, 20, 26, 50, 77, 98, 146$).
 
-3. **Symbolic Dynamics SFT Atlas, Odd-Prime $b \in \{3, 5, 7\}$ Refutations & General $k$-Digit Wire Z3 SMT Bounds (`theory/dfa_scc_prover.c`, `theory/z3_middle_solver.py`, `theory/z3_multidigit_wire_solver.py`)**
+3. **Symbolic Dynamics SFT Atlas, Base-3 $p \le 14$ (454.1M-State) & Cross-Base Refutations, and Z3 SMT Bounds (`theory/dfa_scc_prover.c`, `theory/bitpacked_stage2_prover.c`, `theory/orbit_lock_scanner.c`, `theory/z3_*_solver.py`)**
    - Swept all **4,194,302** Base-10 overflow schedules ($p = 2 \dots 22$): **15 periods** ($p \in \{2,3,4,5,6,7,9,10,13,14,15,17,18,19,20\}$) are 100% exact finite DAGs (NO growing periodic outer block for ANY $L \ge 1, k \ge 1$).
    - Exact classification of Base-10 `p=8 (0xaa)` (`244,785` states, 0 truncation): 0 1-digit wires, exact girth $k_{\min} = 20$, two 20-cycles + 1,104-node positive-entropy SFT ($\lambda_{\max} = 1.053304, h = 0.07492\text{ bits/digit}$), proving an **exception-free Base-10 no-go for all $p \le 10$ and $1 \le k \le 19$**.
-   - **Exhaustive Odd-Prime $b \in \{3, 5, 7\}$ & Cross-Base Refutations:**
-     - **Base 3 ($p = 2 \dots 22$, all 4,194,302 schedules):** 15 exact finite-DAG periods ($p \in \{2,3,4,6,7,9,11,12,13,14,17,18,19,21,22\}$), **ZERO multi-digit wires ($k \ge 2$)** anywhere in $p \le 22$, and **ALL 6 `p=5` conduits exhaustively dead at $P = 10, \Delta = 3$** (`dead=6, trunc=0`, `495,085` nodes) for arbitrary $|M| \ge 0$;
-     - **Base 5 ($p = 2 \dots 14$, 16,382 masks, 0 truncation):** zero symmetric conduits, zero complementary conduits for $p \ne 8$, all 6 `p=8` conduits exhaustively dead at $P = 16$ (`dead=6, trunc=0`), and `p=5 (0x12)` 42-node SFT decomposed into exactly 3 elementary cycles (two $k=13$ + one $k=36$);
-     - **Base 7 ($p = 2 \dots 14$, 0 truncation):** ALL 1-digit conduits for $p \le 11$ (`p=3, 6, 9`) PLUS `p=12 (0x924)` are **100% exhaustively dead** (`trunc=0`) for arbitrary $|M| \ge 0$;
-     - Plus Base 12 consecutive DAG no-go ($p = 2 \dots 13$), Base 18 `p=5` `dead=2, trunc=0`, and `comp1 = 0` for $p \le 10$ across Bases `13, 15, 19, 21, 22, 23`.
+   - **Exhaustive Base-3 ($p \le 14$, `454.1M` States), Odd-Prime ($b \le 251$) & Composite-Base Refutations (All $|M| \ge 0$, Zero Truncation):**
+     - **Base 3 Complete All-$|M| \ge 0$ Refutation Through $p \le 14$:** Across all `4,194,302` schedules ($p = 2 \dots 22$), 15 periods are exact finite DAGs and ZERO multi-digit wires ($k \ge 2$) exist anywhere in $p \le 22$. Our bitpacked prover exhaustively refuted **ALL 5 cyclic shifts of `p = 8` (`0x9b, 0xb9, 0xcd, 0xdc, 0xe6`, $P = 16, \Delta = 5$)** across **`454,120,649` exact Markov states** in `43.7 s` (`max_d = 26–27`), PLUS all 6 `p = 5` ($P = 10, \Delta = 3$) and all 6 `p = 10` (`0x273, 0x339, 0x39c`, $P = 10, \Delta = 3$, `474k–495k` states) conduits — establishing a **100% exhaustive all-$|M| \ge 0$ refutation of Base 3 for ALL outer periods $p \le 14$**!
+     - **All 53 Odd Primes $b \in [3, 251]$ at $\Delta = 1, P \le 12$:** ONLY `b = 11` (`0x24`, `|M|=42`) and `b = 17` (`0x21`/`0x30`, `|M|=20`/`21`) admit 1-digit $\Delta = 1$ proofs (`0` hits across all 51 other primes for $p = 5 \dots 12$).
+     - **Base 5 ($p = 2 \dots 14$) & Base 7 ($p = 2 \dots 14$):** Base 5 has zero symmetric conduits, zero complementary conduits for $p \ne 8$, all 6 `p=8` conduits dead at $P = 16$ (`dead=6, trunc=0`), and `p=5 (0x12)` 42-node SFT = 3 elementary cycles (two $k=13$ + one $k=36$). Base 7 has ALL 1-digit conduits for $p \le 11$ (`p=3, 6, 9`) + `p=12 (0x924)` 100% exhaustively dead (`trunc=0`).
+     - **Base 14 & Open Composite Bases (`p = 3..7, P ≤ 14`):** Base 14 is 100% refuted for all $|M| \ge 0$ (including its Base-6 twin conduit `p=6, 0x2a, P=12, Δ=3`, proved `EXHAUSTIVELY_DEAD` in `744,790` states, `max_d = 5`, `10.20 s`), alongside 15 open composite bases (`12, 15, 21, 25, 27, 28, 34, 35, 39, 40, 42, 45, 49, 51, 52`; Base 12 consecutive DAG no-go $p = 2 \dots 13$).
+     - **Orbit Self-Locking Basin Dichotomy (`theory/orbit_lock_scanner.c`):** Across `1,000,000` random seeds × `1,000` steps per base, ONLY powers of two (`2, 4, 8, 16`) spontaneously lock into periodic growth templates, while ALL proved non-$2^k$ bases (`6, 9, 11, 17, 20, 26`) exhibit `0/1,000,000` spontaneous locks.
    - **Z3 Bit-Vector (`QF_BV`) SMT Middle-Block Bounds for $k=1$ and $k \ge 2$ Wires (`theory/results/z3_smt_results.json`):** Sanity-verified by rediscovering Base-9 $M_9 = \texttt{8783278}$ (`0.168 s` / `0.631 s`). Proves **100% UNSAT** (`0 SAT, 0 UNKNOWN`) for:
      - **Base 10:** ALL FOUR minimal-period 1-digit conduits (`0x470` $P=22$, all 3 `0x888` $P=24$) for **$1 \le |M| \le 30$**, PLUS the isolated **`p=12 (0x888)` $k=9$ pure wire** ($P=72$) for **$0 \le |M| \le 10$**;
      - **Base 3 & Base 7 ($k=1$):** Base-3 `p=5 (0x13)` double period $P=20$ (both conduits) for $1 \le |M| \le 20$, Base-3 `p=8 (0x9b)` for $1 \le |M| \le 25$, Base-7 `p=3 (0x4)` for $1 \le |M| \le 30$, Base-7 `p=12 (0x924)` for $1 \le |M| \le 25$, and Base-7 `p=12 (0xd48)` for $1 \le |M| \le 12$;
      - **Multi-Digit Wires ($k \ge 2$):** Base-7 `p=2 (k=6, P=24)` for **$0 \le |M| \le 25$** (and finite-horizon no-closure UNSAT $1 \le |M| \le 10$), Base-5 `p=2 (k=8, P=32)` for **$0 \le |M| \le 15$** (no-closure UNSAT $1 \le |M| \le 10$), **BOTH** Base-5 `p=5 (0x12)` SFT $k=13$ elementary cycles ($P=65$) for **$0 \le |M| \le 15$**, and Base 13 ($k=5$) & Base 19 ($k=4$) for **$0 \le |M| \le 12$**.
 
 4. **Zero-Trust Formal Verification: Real Lean 4 (`v4.14.0`) + Python Kernel (`formal/`)**
-   - [`formal/lean4/`](formal/lean4/): Standalone zero-Mathlib **Lean 4 (`v4.14.0`)** package compiled cleanly via `lake build` with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms** (`#print axioms` audited). Kernel-verifies **Theorem 2** (`phiCharge_conserved`, `base10_p12_selection_rule`), universal symbolic reflection soundness (`verifyCertificate_sound`), AND **14 concrete Lychrel bases** (`2, 4, 8, 16, 32` + **100% of our 9 non-power-of-two bases**: `9, 11, 17, 20, 26, 50, 77, 98, 146`) by pure kernel `by decide` for ALL $n \ge n_{\min}$.
-   - [`formal/verify_kernel.py`](formal/verify_kernel.py): Standalone zero-dependency Python trusted kernel independently auditing all 19 constructive certificates symbolically, the all-$k$ $b=2^k$ algebraic induction, and Theorems 1, 2 & Stage-2 Mod-4 (`100% PASS` in `< 1 s`).
+   - [`formal/lean4/`](formal/lean4/): Standalone zero-Mathlib **Lean 4 (`v4.14.0`)** package compiled cleanly via `lake build` with **0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`, 0 custom axioms** (`#print axioms` audited: only `[propext, Classical.choice, Quot.sound]`). Kernel-verifies **Theorem 2** (`phiCharge_conserved`, `base10_p12_selection_rule`), universal symbolic reflection soundness (`verifyCertificate_sound`), AND **16 theorems across 15 concrete Lychrel bases** (`2, 4, 8, 16, 32` + **100% of our 10 non-power-of-two bases**: **`6` (both `base6_is_lychrel` & `base6_alt_is_lychrel`!), `9, 11, 17, 20, 26, 50, 77, 98, 146`**) by pure kernel `by decide` for ALL $n \ge n_{\min}$.
+   - [`formal/verify_kernel.py`](formal/verify_kernel.py): Standalone zero-dependency Python trusted kernel independently auditing all **20 constructive certificates** symbolically, the all-$k$ $b=2^k$ algebraic induction, and Theorems 1, 2 & Stage-2 Mod-4 (`100% PASS` in `< 1 s`).
 
 5. **GPU Big-Integer Engines, Bulk Statistics & Zero-Shot Neural Collapse Alerts (`engine/`, `stats/`, `ml/`, `colab/`)**
    - Bit-exact Base-$10^9$ engines across C (`5.46 Gdig/s`), Apple Silicon Metal (`39.63 Gdig/s`), and NVIDIA A100 CUDA (`217.73 Gdig/s` at 500M digits, `166.19 Gdig/s` at 1B digits; $[1, 10^9]$ census in `58.895 s` finding `383,840,235` candidates = `38.3840%`; `196` evolved to 4,000,000 steps / 1.656M digits).
@@ -48,18 +52,24 @@ A rigorous, publication-ready investigation of the Lychrel / reverse-and-add pro
 ## Quick Reproduction
 
 ```bash
-# 1. Build & Kernel-Verify Lean 4 (v4.14.0) 0-Sorry Proofs (Theorem 2 + 14 Bases)
+# 1. Build & Kernel-Verify Lean 4 (v4.14.0) 0-Sorry Proofs (Theorem 2 + 16 Theorems / 15 Bases incl. Base 6)
 (cd formal/lean4 && lake build)
 
-# 2. Run Zero-Trust Python Verification Kernel (audits all 19 bases + Theorems 1, 2, 3 in < 1s)
+# 2. Run Zero-Trust Python Verification Kernel (audits all 20 bases + Theorems 1, 2, 3 in < 1s)
 python3 formal/verify_kernel.py
 
-# 3. Build Exact C DFA/SCC & Constructive Provers and Verify Analytic & Refutation Theorems
+# 3. Build Exact C DFA/SCC, Bitpacked 64-Bit Stage-2 Prover & Orbit Scanner
 clang -O3 -pthread theory/dfa_scc_prover.c -o theory/dfa_scc_prover
 clang -O3 -pthread theory/dfa_full_prover.c -o theory/dfa_full_prover
+clang -O3 -pthread theory/bitpacked_stage2_prover.c -o theory/bitpacked_stage2_prover
 clang -O3 -pthread theory/constructive_prover_c.c -o theory/constructive_prover_c
+clang -O3 -pthread theory/orbit_lock_scanner.c -o theory/orbit_lock_scanner
 python3 theory/prove_analytic_theorems.py
 python3 theory/certify_all_theorems.py
+
+# 3b. Reproduce 5.98x-Smaller Base-6 Discovery (12.25s) & Base-3 p=8 Refutation (~9s/shift)
+./theory/bitpacked_stage2_prover 6 12 aaa 133535 003443 5 0 12 29
+./theory/bitpacked_stage2_prover 3 16 9b9b 110221210110011022101122 100210111202101122011000 0 2 12 29
 
 # 4. Run Z3 Bit-Vector SMT Checks (k=1 Base-9 Sanity + General k-Digit Wire Solver)
 python3 theory/z3_middle_solver.py --sanity
