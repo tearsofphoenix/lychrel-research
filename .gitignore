@@ -20,6 +20,7 @@ engine/lychrel_metal
 theory/base10_conduit_c
 theory/constructive_prover_c
 theory/dfa_scc_prover
+theory/dfa_full_prover
 theory/mitm_middle_prover
 colab/*.out
 colab/lychrel_196_cuda

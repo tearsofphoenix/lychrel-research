@@ -29,19 +29,28 @@ We executed a comprehensive, four-pillar computational, statistical, machine-lea
    - Trained `FoldedConvTransformer` (PyTorch BF16, 64,000 strictly orbit-deduplicated sequences, $L = 5 \dots 12$) on A100 in `50.8 s`, achieving **`0.8003` ROC-AUC** in-distribution (and `0.5935 / 0.5880 / 0.5521` OOD on unseen $L = 13, 14, 15$).
    - **Zero-Shot 10×-OOD Collapse Alert:** Despite seeing only $L \le 12$ during training, the model emits a sharp vertical spike from `~0.40` to **`1.000`** at $t-1$ across ALL delayed-palindrome records tested — including `89` (13 digits), `10911` (28 digits), `9008299` (48 digits), our 1B-scan record `143966090` (98 steps, 52 digits), AND the **261-step, 119-digit world record `1186060307891929990`** (`[0.440, 0.384, 0.424, 0.433, 1.000]`).
 
-4. **Pillar 4 — Automated Constructive Lychrel Prover, 3 Newly Proved Bases & Base-10 Universal No-Go (`theory/`, `colab/`):**
-   - **Algorithmic Breakthrough ($O(1)$-Branching Outside-In Outer + Middle Unzipper):** Invented a step-pruned outside-in middle-block unzipper ([constructive_prover_c.c](file:///Users/isaac/workspace/AI/lychrel/theory/constructive_prover_c.c)) with net branching factor $1.0$ per digit pair, collapsing 43-digit middle-block spaces ($6 \times 10^{44}$) to **1,087 BFS nodes (`0.066 s`)**. Rediscovered all 3 of David Seal's (1996) sporadic bases (**11, 17, 26**) in **`< 0.07 s` total**.
-   - **3 Brand-New Non-Power-of-2 Lychrel Bases Automatically Discovered & Symbolically Proved for ALL $n \ge 1$** ([certify_all_theorems.py](file:///Users/isaac/workspace/AI/lychrel/theory/certify_all_theorems.py), [verified_proof_certificates.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/verified_proof_certificates.json)):
-     - **Base 50** ($2 \cdot 5^2$, $p_{\text{out}}=2, P_{\text{full}}=4, \Delta=1, L=36, |M|=9$, `49/0` carry conduit, 83 middle nodes / `4 ms`)
-     - **Base 77** ($7 \cdot 11$ — **odd composite base!**, $p_{\text{out}}=3, P_{\text{full}}=6, \Delta=1, L=4, |M|=51$, `76/0` carry conduit, 3,682 middle nodes / `0.74 s`)
-     - **Base 98** ($2 \cdot 7^2$, $p_{\text{out}}=2, P_{\text{full}}=4, \Delta=1, L=37, |M|=15$, `97/0` carry conduit, 265 middle nodes / `61 ms`)
-     - Total certified database: **16 formally symbolically proved bases** ($b = 2^1 \dots 2^{10}, 11, 17, 26, 50, 77, 98$).
-   - **Theorem (Complete Classification of 1-Digit Uniform Periodic Carry Wires):** Proved that in ANY base $b \ge 2$, every periodic carry-stable uniform 1-digit wire is strictly either **Pure Complementary** ($w_L + w_R = b - 1$) or **Pure Symmetric** ($w_L = w_R = d_t$ cycling under $d \mapsto 2d \bmod (b-1)$); mixed cycles are impossible because $(0,0)$ and $(b-1,b-1)$ are absorbing traps.
-   - **Theorem (Base-10 Universal Finite-Tree Outer-Block No-Go across $p = 2 \dots 22$):** Swept ALL **4,194,302** overflow schedules across $p = 2 \dots 22$ in Base 10 ([base10_nogo_and_conduits.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/base10_nogo_and_conduits.json)), proving **exact universal finite-tree refutation** (NO growing periodic outer block of **ANY** length $L \ge 1$ and **ANY** wire width $k \ge 1$) for **12 periods**:
-     $$p \in \{2, 3, 4, 5, 6, 7, 9, 10, 13, 14, 15, 17\}.$$
-   - **Discovery of the First Two Clean Base-10 Carry-Conduit Outer Blocks:**
-     1. **$p = 11, L = 29, \text{ovf} = \texttt{0x470}$** (4 overflows/11 steps, 4 cyclic shifts): `P0 = 10261416392033952074833150004`, `S0 = 04999512384702603212936141530` (`9^n ... 0^n`). Exhaustively proved via BFS middle-block unzipper that NO $P_{\text{full}}=11\ (\Delta=2)$ middle block of ANY length exists (tree died completely in **3,180 nodes, `max_depth = 6`**; $P_{\text{full}}=22, \Delta=4$ remains open).
-     2. **$p = 12, L = 53, \text{ovf} = \texttt{0x888}$** (3 overflows/12 steps): `P0 = 10554180228187074120302242701590805746369322948887886`, `S0 = 07788788393229636485971050072522021205797819219715550` (`9^n ... 0^n`, requires $P_{\text{full}} \ge 24, \Delta \ge 3$).
+4. **Pillar 4 — Exact DFA/SCC Classification, 6 Newly Proved Bases (19 Total) & Base-10 Exception-Free No-Go (`theory/`, `colab/`):**
+   - **Algorithmic Breakthroughs (`dfa_scc_prover.c` + `dfa_full_prover.c`):**
+     1. **Exact Finite-State Automaton (DFA) + Tarjan SCC Prover:** Reformulates outside-in outer-block search as an exact finite-state transition graph over $(a_{\text{sh}}, c_S, c_P)$, eliminating tree-search truncation and discovering deep 1-digit self-loops (e.g., Base 20 at $L=91$) that were previously hidden behind shallow multi-digit SCCs.
+     2. **Depth-Free Markovian Middle-Block BFS ($O(1)$-branching):** Drops depth from the middle-block hash key for $i \ge \Delta$ (with 128-bit double-FNV hashing), collapsing 43-digit middle-block spaces ($6 \times 10^{44}$) to **1,087 BFS nodes (`0.066 s`)** and rediscovering all 3 of David Seal's (1996) sporadic bases (**11, 17, 26**) in **`< 0.07 s` total**.
+   - **6 Brand-New Non-Power-of-2 Lychrel Bases Automatically Discovered & Symbolically Proved for ALL $n \ge 1$** ([certify_all_theorems.py](file:///Users/isaac/workspace/AI/lychrel/theory/certify_all_theorems.py), [verified_proof_certificates.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/verified_proof_certificates.json)):
+     - **Base 9** ($3^2$ — **smaller than Base 10, first $\Delta = 2$ (+4 digits/period) auto-proved base!**, $p_{\text{out}}=P_{\text{full}}=10, \text{ovf}=\texttt{0x318}, L=46, |M|=7$, `8/0` wire, 534 middle nodes / `0.111 s`)
+     - **Base 20** ($2^2 \cdot 5$ — **multiple of 10!**, $p_{\text{out}}=P_{\text{full}}=8, \text{ovf}=\texttt{0x88}, \Delta=1, L=91, |M|=27$, `0/19` wire, 2,318 middle nodes / `0.141 s`)
+     - **Base 50** ($2 \cdot 5^2$, $p_{\text{out}}=2, P_{\text{full}}=4, \Delta=1, L=36, |M|=9$, `49/0` wire, 83 middle nodes / `4 ms`)
+     - **Base 77** ($7 \cdot 11$ — **odd composite base**, $p_{\text{out}}=3, P_{\text{full}}=6, \Delta=1, L=4, |M|=51$, `76/0` wire, 3,682 middle nodes / `0.74 s`)
+     - **Base 98** ($2 \cdot 7^2$, $p_{\text{out}}=2, P_{\text{full}}=4, \Delta=1, L=37, |M|=15$, `97/0` wire, 265 middle nodes / `61 ms`)
+     - **Base 146** ($2 \cdot 73$, $p_{\text{out}}=2, P_{\text{full}}=4, \Delta=1, L=80, |M|=7$, `145/0` wire, 43 middle nodes / `19 ms`)
+     - Total certified database: **19 formally symbolically proved bases** ($b = 2^1 \dots 2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146$).
+   - **Theorem (Complete Classification of 1-Digit Uniform Periodic Carry Wires):** In ANY base $b \ge 2$, every periodic carry-stable uniform 1-digit wire is strictly either **Pure Complementary** ($w_L + w_R = b - 1$) or **Pure Symmetric** ($w_L = w_R = d_t$ cycling under $d \mapsto 2d \bmod (b-1)$); mixed cycles are impossible because $(0,0)$ and $(b-1,b-1)$ are absorbing traps.
+   - **Theorem (Exception-Free Base-10 Automaton No-Go for $p \le 10$ & 15 Universally Refuted Periods up to $p = 22$):** Swept ALL **4,194,302** overflow schedules across $p = 2 \dots 22$ in Base 10 ([base10_nogo_and_conduits.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/base10_nogo_and_conduits.json)):
+     - **15 periods 100% EXACTLY FINITE-DAG REFUTED** (NO growing periodic outer block of **ANY** length $L \ge 1$ and **ANY** wire width $k \ge 1$):
+       $$p \in \{2, 3, 4, 5, 6, 7, 9, 10, 13, 14, 15, 17, 18, 19, 20\}.$$
+     - **Exact Classification of `p = 8, ovf = 0xaa` (`244,785` states, `263,584` edges, `trunc = 0`):** Contains **ZERO** 1-digit wires and **EXACTLY THREE** non-trivial SCCs — two isolated pure 20-cycles (**exact girth $k_{\min} = 20$**) plus one **1,104-node positive-entropy Subshift of Finite Type** ($1{,}168$ edges, **exact girth $k_{\min} = 48$**, Perron-Frobenius $\lambda_{\max} = 1.053304$, $h = 0.07492\text{ bits/digit}$). Hence **NO Base-10 growing periodic outer block of period $p \le 10$ exists for ANY length $L \ge 1$ and ANY wire width $1 \le k \le 19$!**
+     - **Base-12 Consecutive No-Go Bonus:** All 8,190 overflow schedules for **$p = 2, 3, \dots, 13$** in Base 12 are 100% finite-DAG refuted (zero exceptions!).
+   - **First Clean Base-10 1-Digit & Multi-Digit Carry Conduits Discovered & Verified:**
+     1. **$p = 11, L = 29, \text{ovf} = \texttt{0x470}$** (exact DFA: `18,061` states, unique 1-digit `9/0` self-loop): `P_full=11 (Δ=2)` middle block exhaustively refuted in **3,180 nodes**; `P_full=22 (Δ=4)` checked to `2,000,000` Markovian states (`max_d = 3`).
+     2. **$p = 12, L = 53, \text{ovf} = \texttt{0x888}$** (exact DFA: `136,653` states, 4 non-trivial SCCs): 3 complementary 1-digit `9/0` self-loops (`L=53`; `P_full=24, Δ=3` checked to `2,000,000` Markovian states each, `max_d = 5..7`, no closure for $|M| \le 10\text{--}14$) + 1 isolated 9-digit periodic wire (`k=9`, `U=482540568, V=585505518`, `L=34`).
+     3. **$p = 8, \text{ovf} = \texttt{0xaa}$ multi-digit periodic wires:** Two verified $k=20$ wires (`L=39`) and a $k=48$ wire (`L=11`) inside the 1,104-node SFT.
 
 *Master 4-Panel Synthesis Figure:* [lychrel_master_results.png](file:///Users/isaac/workspace/AI/lychrel/colab/lychrel_master_results.png)
 
@@ -117,37 +126,42 @@ Using measured $\alpha = 0.41430$ digits/step ($W(N) \approx 0.2072 N^2$ digit o
 
 ## Pillar 4: Formal Constructive Proofs & Base-10 Universal Obstruction
 
-*Certificates & Code:* [constructive_prover_c.c](file:///Users/isaac/workspace/AI/lychrel/theory/constructive_prover_c.c), [certify_all_theorems.py](file:///Users/isaac/workspace/AI/lychrel/theory/certify_all_theorems.py), [verified_proof_certificates.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/verified_proof_certificates.json), [base10_nogo_and_conduits.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/base10_nogo_and_conduits.json)
+*Certificates & Code:* [dfa_scc_prover.c](file:///Users/isaac/workspace/AI/lychrel/theory/dfa_scc_prover.c), [dfa_full_prover.c](file:///Users/isaac/workspace/AI/lychrel/theory/dfa_full_prover.c), [constructive_prover_c.c](file:///Users/isaac/workspace/AI/lychrel/theory/constructive_prover_c.c), [certify_all_theorems.py](file:///Users/isaac/workspace/AI/lychrel/theory/certify_all_theorems.py), [verified_proof_certificates.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/verified_proof_certificates.json), [base10_nogo_and_conduits.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/base10_nogo_and_conduits.json)
 
-### 4.1 Complete Table of 16 Machine-Verified Symbolically Proved Lychrel Bases (ALL $n \ge 1$)
-| Base $b$ | Factorization / Class | Outer $p$ / Full $P$ | Outer $L$ / Mid $|M|$ | Wire $(w_L, w_R)$ | Discovery / Certification |
+### 4.1 Complete Table of 19 Machine-Verified Symbolically Proved Lychrel Bases (ALL $n \ge 1$)
+| Base $b$ | Factorization / Class | Outer $p$ / Full $P$ ($\Delta$) | Outer $L$ / Mid $|M|$ | Wire $(w_L, w_R)$ | Discovery / Certification |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| $b = 2$ | $2^1$ (Power of 2) | $2 / 4$ | $2 / 2$ | $(1, 0)$ | **PROVED** (`symbolic_prover.py`) |
-| $b = 4 \dots 1024$ (9 bases) | $2^k$ ($k=2\dots 10$) | $k+1 / 2(k+1)$ | $2 / 3$ | $(0, b-1)$ | **PROVED** (`symbolic_prover.py`) |
-| $b = 11$ | Prime (Seal 1996) | $3 / 6$ | $7 / 43$ | $(10, 0)$ | **AUTO-REDISCOVERED** (`0.066 s`) & **PROVED** |
-| $b = 17$ | Prime (Seal 1996) | $6 / 6$ | $29 / 20$ | $(0, 16)$ | **AUTO-REDISCOVERED** (`0.009 s`) & **PROVED** |
-| $b = 26$ | $2 \cdot 13$ (Seal 1996) | $2 / 4$ | $8 / 4$ | $(25, 0)$ | **AUTO-REDISCOVERED** (`0.000 s`) & **PROVED** |
-| **$b = 50$** | **$2 \cdot 5^2$ (NEW!)** | **$2 / 4$** | **$36 / 9$** | **$(49, 0)$** | **NEWLY DISCOVERED (`4 ms`) & SYMBOLICALLY PROVED ALL $n \ge 1$** |
-| **$b = 77$** | **$7 \cdot 11$ Odd Composite (NEW!)** | **$3 / 6$** | **$4 / 51$** | **$(76, 0)$** | **NEWLY DISCOVERED (`0.74 s`) & SYMBOLICALLY PROVED ALL $n \ge 1$** |
-| **$b = 98$** | **$2 \cdot 7^2$ (NEW!)** | **$2 / 4$** | **$37 / 15$** | **$(97, 0)$** | **NEWLY DISCOVERED (`61 ms`) & SYMBOLICALLY PROVED ALL $n \ge 1$** |
+| $b = 2$ | $2^1$ (Power of 2) | $2 / 4\ (\Delta=1)$ | $2 / 2$ | $(1, 0)$ | **PROVED** (`symbolic_prover.py`) |
+| $b = 4 \dots 1024$ (9 bases) | $2^k$ ($k=2\dots 10$) | $k+1 / 2(k+1)\ (\Delta=1)$ | $2 / 3$ | $(0, b-1)$ | **PROVED** (`symbolic_prover.py`) |
+| **$b = 9$** | **$3^2$ (NEW! $< 10$, $\Delta=2$!)** | **$10 / 10\ (\Delta=2)$** | **$46 / 7$** | **$(8, 0)$** | **NEWLY DISCOVERED (`0.111 s`, 534 nodes) & PROVED ALL $n \ge 1$** |
+| $b = 11$ | Prime (Seal 1996) | $3 / 6\ (\Delta=1)$ | $7 / 43$ | $(10, 0)$ | **AUTO-REDISCOVERED** (`0.066 s`) & **PROVED** |
+| $b = 17$ | Prime (Seal 1996) | $6 / 6\ (\Delta=1)$ | $29 / 20$ | $(0, 16)$ | **AUTO-REDISCOVERED** (`0.009 s`) & **PROVED** |
+| **$b = 20$** | **$2^2 \cdot 5$ (NEW! Multiple of 10)** | **$8 / 8\ (\Delta=1)$** | **$91 / 27$** | **$(0, 19)$** | **NEWLY DISCOVERED (`0.141 s`, 2,318 nodes) & PROVED ALL $n \ge 1$** |
+| $b = 26$ | $2 \cdot 13$ (Seal 1996) | $2 / 4\ (\Delta=1)$ | $8 / 4$ | $(25, 0)$ | **AUTO-REDISCOVERED** (`0.000 s`) & **PROVED** |
+| **$b = 50$** | **$2 \cdot 5^2$ (NEW!)** | **$2 / 4\ (\Delta=1)$** | **$36 / 9$** | **$(49, 0)$** | **NEWLY DISCOVERED (`4 ms`, 83 nodes) & PROVED ALL $n \ge 1$** |
+| **$b = 77$** | **$7 \cdot 11$ Odd Composite (NEW!)** | **$3 / 6\ (\Delta=1)$** | **$4 / 51$** | **$(76, 0)$** | **NEWLY DISCOVERED (`0.74 s`, 3,682 nodes) & PROVED ALL $n \ge 1$** |
+| **$b = 98$** | **$2 \cdot 7^2$ (NEW!)** | **$2 / 4\ (\Delta=1)$** | **$37 / 15$** | **$(97, 0)$** | **NEWLY DISCOVERED (`61 ms`, 265 nodes) & PROVED ALL $n \ge 1$** |
+| **$b = 146$** | **$2 \cdot 73$ (NEW! $b \equiv 2 \pmod{24}$)** | **$2 / 4\ (\Delta=1)$** | **$80 / 7$** | **$(145, 0)$** | **NEWLY DISCOVERED (`19 ms`, 43 nodes) & PROVED ALL $n \ge 1$** |
 
-*(Additional clean outer conduits discovered on A100/M4 Pro in open bases $b \in \{6, 10, 14, 18, 20, 24\}$ are archived in [a100_experimental_results.json](file:///Users/isaac/workspace/AI/lychrel/colab/a100_experimental_results.json) and [base10_nogo_and_conduits.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/base10_nogo_and_conduits.json).)*
+*(Additional exhaustively analyzed small-base outer conduits in open bases $b \in \{3, 6, 10, 12, 14, 18, 24\}$ are archived in [a100_experimental_results.json](file:///Users/isaac/workspace/AI/lychrel/colab/a100_experimental_results.json) and [base10_nogo_and_conduits.json](file:///Users/isaac/workspace/AI/lychrel/theory/results/base10_nogo_and_conduits.json). In particular, for **Base 12**, our exact DFA/SCC prover certified that ALL 8,190 overflow schedules across consecutive periods $p = 2, 3, \dots, 13$ are 100% finite-DAG refuted with zero exceptions!)*
 
-### 4.2 Base-10 Universal Finite-Tree No-Go Frontier ($p = 2 \dots 22$, All 4,194,302 Overflow Schedules)
-Because ANY growing periodic Lychrel template $P \cdot U^n \cdot M \cdot V^n \cdot S$ (for ANY wire width $|U| = |V| \ge 1$, ANY wire digits, or nested wires) induces an infinite path in the outside-in outer-block constraint tree, finite termination of the entire tree with zero surviving branches rigorously refutes ALL such templates of ANY length $L \ge 1$:
+### 4.2 Base-10 Exact DFA/SCC Classification & No-Go Frontier ($p = 2 \dots 22$, All 4,194,302 Schedules)
+By deduplicating the finite automaton state $s = (a_{\text{sh}}, c_S, c_P)$ and running Tarjan's Strongly Connected Component (SCC) algorithm ([dfa_scc_prover.c](file:///Users/isaac/workspace/AI/lychrel/theory/dfa_scc_prover.c)), **every** growing periodic outer block $P \cdot U^n \dots V^n \cdot S$ of ANY wire width $k = |U| = |V| \ge 1$ corresponds to a directed cycle reachable from $s_{\text{root}}$. Finite-DAG termination (zero non-trivial SCCs) yields a zero-truncation, zero-depth-limit refutation across ALL $L \ge 1$ and ALL $k \ge 1$:
 
-| Period $p$ | Overflow Masks | Tree Nodes | Max Depth | Comp / Sym Hits | Certified Verdict |
-| :---: | ---: | ---: | :---: | :---: | :--- |
-| $2, 3, 4, 5, 6, 7$ | $2 \dots 64$ | $10 \dots 594$ | $2 \dots 8$ | `0 / 0` | **UNIVERSALLY FINITE-TREE REFUTED (ALL $L$, ALL WIRES)** |
-| $8$ | $128$ | $2{,}000{,}606$ | $120$ | `0 / 0` | $127/128$ refuted; only `0xaa` survives (0 uniform hits) |
-| $9, 10$ | $256, 512$ | $10{,}891 / 1{,}952$ | $16 / 5$ | `0 / 0` | **UNIVERSALLY FINITE-TREE REFUTED (ALL $L$, ALL WIRES)** |
-| **$11$** | **$1{,}024$** | **$228{,}336$** | **$120$** | **`368 / 0`** | **CLEAN BASE-10 CONDUIT #1 ($L=29, \texttt{0x470}$); Mid($\Delta=2$) refuted (3,180 nodes)** |
-| **$12$** | **$2{,}048$** | **$294{,}429$** | **$120$** | **`204 / 0`** | **CLEAN BASE-10 CONDUIT #2 ($L=53, \texttt{0x888}$, requires $P_{\text{full}} \ge 24$)** |
-| $13, 14, 15, 17$ | $4{,}096 \dots 65{,}536$ | $20{,}364 \dots 1{,}394{,}470$ | $8 \dots 54$ | `0 / 0` | **UNIVERSALLY FINITE-TREE REFUTED (ALL $L$, ALL WIRES)** |
-| $16, 18..22$ | $32{,}768 \dots 2{,}097{,}152$ | $2.2\text{M} \dots 12.3\text{M}$ | $19 \dots 44$ | `0 / 0` | **0 Uniform-Wire Hits ($L \le 80$)** |
+| Period $p$ | Overflow Masks | Exact DAG / Total | Max DFA Depth | Certified Exact DFA/SCC Verdict |
+| :---: | ---: | :---: | :---: | :--- |
+| $2, 3, 4, 5, 6, 7$ | $2 \dots 64$ | **100% DAG** | $2 \dots 8$ | **EXACT DFA FINITE-DAG REFUTED (ALL $L \ge 1$, ALL $k \ge 1$)** |
+| **$8$** | **$128$** | **$127/128$ DAG** | **$87$** | **EXACTLY CLASSIFIED: `0xaa` (`244,785` states) has 0 1-digit wires, exact girth $k_{\min}=20$ (two 20-cycles + 1,104-node SFT, $k_{\min}=48, \lambda_{\max}=1.0533$) $\implies$ NO $k \le 19$ wire!** |
+| $9, 10$ | $256, 512$ | **100% DAG** | $16 / 5$ | **EXACT DFA FINITE-DAG REFUTED (ALL $L \ge 1$, ALL $k \ge 1$)** |
+| **$11$** | **$1{,}024$** | **$1{,}020/1{,}024$ DAG** | **$58$** | **CONDUIT #1: 4 shifts of `0x470` (`18,061` states, unique `9/0` self-loop at $L=29$); Mid($\Delta=2$) refuted (3,180 nodes); Mid($\Delta=4$) checked 2M states** |
+| **$12$** | **$2{,}048$** | **$2{,}047/2{,}048$ DAG** | **$70$** | **CONDUIT #2: `0x888` (`136,653` states): 3 `9/0` self-loops ($L=53$, Mid($\Delta=3$) checked 2M states each) + 1 pure 9-cycle ($k=9, L=34$)** |
+| $13, 14, 15$ | $4{,}096 \dots 16{,}384$ | **100% DAG** | $8 \dots 54$ | **EXACT DFA FINITE-DAG REFUTED (ALL $L \ge 1$, ALL $k \ge 1$)** |
+| $16$ | $32{,}768$ | $32{,}767/32{,}768$ DAG | $42$ | Only `0xaaaa` ($2\times$ repeat of `p=8, 0xaa`) remains |
+| **$17, 18, 19, 20$** | **$65{,}536 \dots 524{,}288$** | **100% DAG** | **$22 \dots 56$** | **EXACT DFA FINITE-DAG REFUTED (ALL $L \ge 1$, ALL $k \ge 1$; `p=18` `0x2552a` orbit exact at `7,599,801` states!)** |
+| $21, 22$ | $1{,}048{,}576 / 2{,}097{,}152$ | **$>99.998\%$ DAG** | $39 / 40$ | Only 2 high-$k$ orbits remain per period (`p=22` `0x22314a` 8-mask orbit exact DAG at `3.28M` states) |
 
 ### 4.3 Structural Conclusion: Why Base 10 Remains Open
-Our results sharpen the exact structural barrier separating Base 10 from proved bases:
-1. **Short-period outer blocks ($p \le 10$) are obstructed:** Every period $p \in \{2..7, 9, 10\}$ is completely refuted for ALL lengths and ALL wire structures (only `p=8, ovf=0xaa` avoids finite-tree death without yielding any uniform wire).
-2. **Outer conduits DO exist in Base 10 starting at $p = 11$ ($L = 29$) and $p = 12$ ($L = 53$)** — disproving any naive conjecture that Base 10 admits no clean `9^n / 0^n` outer carry conduit!
-3. **The remaining barrier is Stage 2 middle-block closure at high growth rate $\Delta \ge 3$:** Unlike Base 26, 50, 77, 98, 11, 17 (all $\Delta = 1$), Base 10's first outer conduit (`p=11, ovf=0x470`) has 4 overflows ($\Delta = 2$ at $P_{\text{full}}=11$, exhaustively refuted in 3,180 BFS nodes), pushing any potential constructive Base-10 proof to $P_{\text{full}} \ge 22\ (\Delta \ge 4)$ for `p=11`, $P_{\text{full}} \ge 24\ (\Delta \ge 3)$ for `p=12`, or outer periods $p \ge 23$.
+Our exact automaton theorems sharply delineate the structural barrier separating Base 10 from all 19 proved bases:
+1. **Exception-Free Short-Period Obstruction ($p \le 10$):** Across ALL periods $p \le 10$ (all 2,046 schedules), ZERO growing periodic outer block exists with ANY outer length $L \ge 1$ and ANY wire width $1 \le k \le 19$ (only `p=8, 0xaa` admits cycles, starting at girth $k_{\min} = 20$).
+2. **Outer Conduits DO Exist in Base 10 Starting at $p = 11$ ($L = 29$) and $p = 12$ ($L = 53$) — Plus Multi-Digit Wires ($k=9$ at $p=12$, $k=20, 48$ at $p=8$):** This disproves any naive conjecture that Base 10 lacks carry-stable outer conduits.
+3. **The Exact Remaining Barrier is Stage 2 Middle-Block Closure at High Growth Rate $\Delta \ge 3$:** While our DFA + Markovian prover broke the $\Delta = 2$ barrier in **Base 9** (`P=10, ovf=0x318, L=46, |M|=7`) and the deep-$L$ barrier in **Base 20** (`L=91, |M|=27`) and **Base 146** (`L=80, |M|=7`), Base 10's `p=11 (0x470)` middle block is exhaustively refuted at $\Delta = 2$, forcing any constructive Base-10 closure onto $P_{\text{full}} \ge 22\ (\Delta \ge 4)$ for `p=11`, $P_{\text{full}} \ge 24\ (\Delta \ge 3)$ for `p=12`, multi-digit wire middle closure ($k=9$ or $k=20$), or outer periods $p \ge 23$.

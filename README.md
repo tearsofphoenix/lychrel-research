@@ -15,22 +15,26 @@ A rigorous, reproducible four-pillar investigation of the Lychrel problem ($T_b(
 3. **Pillar 3 (`ml/` + `colab/`) — ML Convergence Probability Prediction & Zero-Shot 119-Digit Collapse Alert**
    - `ml/train_lychrel_ml.py` & `colab/Lychrel_Colab_G4_Pro6000.ipynb`: Step-1 orbit-deduplicated dataset ($L=5..12$, 64k samples on A100 BF16 `FoldedConvTransformer`), achieving **`0.8003` ROC-AUC** in-distribution and **100% zero-shot `1.000` collapse alerts** one step before palindrome formation up to the **119-digit, 261-step world record `1186060307891929990`** (10× longer than training!).
 
-4. **Pillar 4 (`theory/` + `colab/base10_conduit_cuda.cu`) — Automated Constructive Lychrel Prover & Base-10 Universal No-Go**
-   - `theory/constructive_prover_c.c` + `theory/certify_all_theorems.py`:
-     - **O(1)-Branching Outside-In Outer + Middle Unzipper:** Automatically rediscovered all 3 of David Seal's (1996) sporadic bases (**11, 17, 26**) in `< 0.07 s` AND **discovered & symbolically proved 3 brand-new non-power-of-2 Lychrel bases for ALL $n \ge 1$**: **Base 50** ($2\cdot 5^2$, $P=4, L=36, |M|=9$), **Base 77** ($7\cdot 11$ odd composite, $P=6, L=4, |M|=51$), and **Base 98** ($2\cdot 7^2$, $P=4, L=37, |M|=15$) — bringing our certified database (`theory/results/verified_proof_certificates.json`) to **16 formally proved bases** ($2^1..2^{10}, 11, 17, 26, 50, 77, 98$).
-     - **Complete 1-Digit Uniform Wire Classification & Base-10 Universal Finite-Tree No-Go Theorem:** Swept ALL **4,194,302** overflow schedules for $p = 2 \dots 22$ in Base 10 (`theory/results/base10_nogo_and_conduits.json`), proving **exact universal finite-tree refutation** (NO growing periodic outer block of ANY length $L \ge 1$ and ANY wire width $k \ge 1$) for **12 periods**: $p \in \{2, 3, 4, 5, 6, 7, 9, 10, 13, 14, 15, 17\}$.
-     - **First Two Clean Base-10 Carry-Conduit Outer Blocks Discovered:** `p = 11, L = 29, ovf = 0x470` (`10261416392033952074833150004 · 9^n ... 0^n · 04999512384702603212936141530`, whose `P_full=11, Δ=2` middle-block tree is exhaustively refuted in 3,180 nodes) and `p = 12, L = 53, ovf = 0x888`.
+4. **Pillar 4 (`theory/` + `colab/base10_conduit_cuda.cu`) — Exact DFA/SCC Prover, 19 Formally Proved Bases & Base-10 Exception-Free No-Go**
+   - `theory/dfa_scc_prover.c` + `theory/dfa_full_prover.c` + `theory/constructive_prover_c.c` + `theory/certify_all_theorems.py`:
+     - **Exact DFA-Outer + Depth-Free Markovian Middle Prover:** Automatically rediscovered all 3 of David Seal's (1996) sporadic bases (**11, 17, 26**) in `< 0.07 s` AND **discovered & symbolically proved 6 brand-new non-power-of-2 Lychrel bases for ALL $n \ge 1$**: **Base 9** ($3^2$, **smaller than Base 10, $\Delta=2$**, $P=10, L=46, |M|=7$), **Base 20** ($2^2\cdot 5$, $P=8, L=91, |M|=27$), **Base 50** ($2\cdot 5^2$, $P=4, L=36, |M|=9$), **Base 77** ($7\cdot 11$ odd composite, $P=6, L=4, |M|=51$), **Base 98** ($2\cdot 7^2$, $P=4, L=37, |M|=15$), and **Base 146** ($2\cdot 73$, $P=4, L=80, |M|=7$) — bringing our certified database (`theory/results/verified_proof_certificates.json`) to **19 formally proved bases** ($2^1..2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146$).
+     - **Exact DFA/SCC Base-10 No-Go & Multi-Digit Wire Classification ($p = 2 \dots 22$, all 4,194,302 overflow schedules):** (`theory/results/base10_nogo_and_conduits.json`) Proves **100% exact finite-DAG refutation** (NO growing periodic outer block of ANY $L \ge 1$ and ANY wire width $k \ge 1$) for **15 periods**: $p \in \{2, 3, 4, 5, 6, 7, 9, 10, 13, 14, 15, 17, 18, 19, 20\}$. Exactly classifies `p = 8, ovf = 0xaa` (`244,785` states, 0 1-digit wires, exact girth $k_{\min} = 20$ with two 20-cycles + 1,104-node SFT of girth $48$ and $\lambda_{\max}=1.0533$), establishing an **exception-free Base-10 no-go for ALL $p \le 10$ and ALL wire widths $1 \le k \le 19$** (plus consecutive $p = 2 \dots 13$ finite-DAG refutation for Base 12).
+     - **First Clean Base-10 1-Digit & Multi-Digit Carry Conduits Discovered:** `p = 11, L = 29, ovf = 0x470` (`9^n ... 0^n`, `P_full=11 Δ=2` exhaustively refuted in 3,180 nodes; `P_full=22 Δ=4` checked to 2M states), `p = 12, L = 53, ovf = 0x888` (3 `9/0` self-loops checked to 2M states each at `P_full=24 Δ=3` + 1 verified 9-digit periodic wire `U=482540568, V=585505518`), and `p = 8, ovf = 0xaa` ($k=20, 48$ wires).
 
 ## Quick Reproduction
 
 ```bash
-# Build local C + Metal GPU engines and Constructive Prover
+# Build local C + Metal GPU engines and Exact DFA/SCC Constructive Provers
 make -C engine
+clang -O3 -pthread theory/dfa_scc_prover.c -o theory/dfa_scc_prover
+clang -O3 -pthread theory/dfa_full_prover.c -o theory/dfa_full_prover
 clang -O3 -pthread theory/constructive_prover_c.c -o theory/constructive_prover_c
 
-# Run Base-10 Universal Finite-Tree No-Go (p=2..22) & Multi-Base Auto-Prover
-./theory/constructive_prover_c nogo 10 2 22 80 300000 14
-./theory/constructive_prover_c discover 3 100 2 6 40 55 40000 60000 14
+# Run Base-10 Exact DFA/SCC Sweep (p=2..22), p=8 Girth/Entropy Inspection & Base 9/20/146 Auto-Proofs
+./theory/dfa_scc_prover sweep 10 2 22 500000 14
+./theory/dfa_scc_prover inspect 10 8 aa 2000000
+./theory/dfa_full_prover discover_base 9 2 10 14 100000 50 50000 14
+./theory/dfa_full_prover discover_base 20 2 10 12 100000 50 100000 14
 python3 theory/certify_all_theorems.py
 
 # Run Pillar 1–3 local pipelines & generate master 4-panel figure

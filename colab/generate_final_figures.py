@@ -128,7 +128,7 @@ def main():
     ax.set_title("C. Zero-Shot Collapse Alert up to 119 Digits (10× OOD)")
 
     # ------------------------------------------------------------------
-    # Panel D: Base-10 Universal Finite-Tree No-Go Frontier (p=2..22)
+    # Panel D: Base-10 Exact DFA/SCC No-Go Frontier (p=2..22) & 19 Proved Bases
     # ------------------------------------------------------------------
     ax = axes[1, 1]
     rows = b10_nogo["sweep_table"]
@@ -136,46 +136,50 @@ def main():
     depths = np.array([r["max_depth"] for r in rows])
     bar_cols = []
     for r in rows:
-        if r["verdict"] == "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES":
-            bar_cols.append("#16a34a")  # Exact universal refutation
-        elif "OUTER_CONDUIT_DISCOVERED" in r["verdict"]:
-            bar_cols.append("#dc2626")  # Discovered Base-10 outer conduit!
+        v = r["verdict"]
+        if v == "EXACT_DFA_DAG_REFUTED_ALL_L_ALL_K_WIRES":
+            bar_cols.append("#16a34a")  # Exact DFA finite-DAG refutation (ALL L, ALL k)
+        elif "OUTER_CONDUIT_DISCOVERED" in v:
+            bar_cols.append("#dc2626")  # Discovered Base-10 1-digit outer conduit
+        elif "GIRTH_20" in v:
+            bar_cols.append("#7c3aed")  # Exact DFA classified: multi-digit wires only (k_min=20)
         else:
-            bar_cols.append("#f59e0b")  # 0 uniform hits (1+ surviving non-uniform mask)
+            bar_cols.append("#f59e0b")  # 99.99%+ exact DAG (1-2 orbits remain)
 
     ax.bar(ps, depths, color=bar_cols, edgecolor="#1e293b", linewidth=0.7, width=0.72)
-    ax.annotate("Base-10 Conduit #1\np=11, L=29 (0x470)\nMid(Δ=2) dead in 3,180",
-                xy=(11, 120), xytext=(2.0, 127),
+    ax.annotate("p=8 (0xaa) Exact DFA:\n0 1-dig wires; k_min=20\n+ 1104-node SFT (λ=1.053)",
+                xy=(7.7, 86), xytext=(1.55, 62),
+                arrowprops=dict(arrowstyle="->", color="#6d28d9", lw=1.3),
+                fontsize=7.1, fontweight="bold", color="#5b21b6",
+                bbox=dict(boxstyle="round,pad=0.24", fc="#f5f3ff", ec="#c4b5fd"))
+    ax.annotate("Base-10 Conduits #1 & #2:\np=11 L=29 (0x470)\np=12 L=53 (0x888 + k=9)",
+                xy=(12.0, 71), xytext=(13.6, 86),
                 arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.3),
-                fontsize=7.8, fontweight="bold", color="#991b1b",
-                bbox=dict(boxstyle="round,pad=0.25", fc="#fef2f2", ec="#fca5a5"))
-    ax.annotate("Base-10 Conduit #2\np=12, L=53 (0x888)",
-                xy=(12, 120), xytext=(14.5, 134),
-                arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.3),
-                fontsize=7.8, fontweight="bold", color="#991b1b",
-                bbox=dict(boxstyle="round,pad=0.25", fc="#fef2f2", ec="#fca5a5"))
+                fontsize=7.2, fontweight="bold", color="#991b1b",
+                bbox=dict(boxstyle="round,pad=0.24", fc="#fef2f2", ec="#fca5a5"))
 
     # Legend patches
     from matplotlib.patches import Patch
     legend_handles = [
-        Patch(facecolor="#16a34a", edgecolor="#1e293b", label="Universally Finite-Tree Refuted (12 periods: ALL L, ALL wires)"),
-        Patch(facecolor="#dc2626", edgecolor="#1e293b", label="Clean Base-10 Outer Conduit Found (p=11 L=29, p=12 L=53)"),
-        Patch(facecolor="#f59e0b", edgecolor="#1e293b", label="0 Uniform-Wire Hits (p=8,16,18..22; 4.19M schedules)"),
+        Patch(facecolor="#16a34a", edgecolor="#1e293b", label="Exact DFA Finite-DAG Refuted (15 periods: ALL L, ALL k ≥ 1)"),
+        Patch(facecolor="#7c3aed", edgecolor="#1e293b", label="Exact DFA Multi-Digit Wires Only (p=8: girth k_min=20, NO k≤19)"),
+        Patch(facecolor="#dc2626", edgecolor="#1e293b", label="Base-10 1-Digit Conduit Found (p=11 L=29, p=12 L=53)"),
+        Patch(facecolor="#f59e0b", edgecolor="#1e293b", label=">99.99% Exact DAG (p=16,21,22; 1–2 high-k orbits remain)"),
     ]
-    ax.legend(handles=legend_handles, loc="upper right", fontsize=6.9, framealpha=0.95,
-              bbox_to_anchor=(0.998, 0.78))
-    ax.text(0.555, 0.565,
-            "16 Symbolically Proved Bases (ALL n ≥ 1):\n"
-            "• Powers of 2: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024\n"
+    ax.legend(handles=legend_handles, loc="upper right", fontsize=6.4, framealpha=0.95,
+              bbox_to_anchor=(0.998, 0.995))
+    ax.text(0.012, 0.985,
+            "19 Symbolically Proved Bases (ALL n ≥ 1):\n"
+            "• 2^k: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024\n"
             "• Seal (1996): 11, 17, 26\n"
-            "• NEW Auto-Proved: 50 (L=36), 77 (odd, L=4), 98 (L=37)",
-            transform=ax.transAxes, fontsize=7.0, verticalalignment="top",
-            bbox=dict(boxstyle="round,pad=0.28", fc="#f8fafc", ec="#94a3b8"))
-    ax.set_xlabel("Outer Block Period $p$ (Sweeping ALL $2^{p-1}$ Overflow Schedules)")
-    ax.set_ylabel("Max Surviving Outer-Tree Depth (Digits)")
+            "• NEW: 9 (Δ=2!), 20 (L=91), 50, 77, 98, 146",
+            transform=ax.transAxes, fontsize=6.6, verticalalignment="top",
+            bbox=dict(boxstyle="round,pad=0.25", fc="#f8fafc", ec="#94a3b8"))
+    ax.set_xlabel("Outer Block Period $p$ (Sweeping ALL 4,194,302 Overflow Schedules)")
+    ax.set_ylabel("Max DFA Depth Reached (Digits)")
     ax.set_xticks(ps)
-    ax.set_ylim(0, 162)
-    ax.set_title("D. Base-10 Universal No-Go Frontier & Proved Lychrel Bases")
+    ax.set_ylim(0, 152)
+    ax.set_title("D. Base-10 Exact DFA/SCC Frontier & 19 Proved Lychrel Bases")
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     out_path = COLAB_DIR / "lychrel_master_results.png"
