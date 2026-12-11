@@ -1,0 +1,30 @@
+# macOS / OS clutter
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Compiled binaries & build artifacts
+*.o
+*.so
+*.dylib
+*.out
+*.a
+engine/lychrel_engine
+engine/lychrel_metal
+theory/base10_conduit_c
+theory/constructive_prover_c
+theory/dfa_scc_prover
+theory/mitm_middle_prover
+colab/*.out
+colab/lychrel_196_cuda
+colab/lychrel_batch_cuda
+colab/base10_conduit_cuda
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

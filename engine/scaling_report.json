@@ -1,0 +1,164 @@
+{
+  "alpha_digits_per_step": 0.4143,
+  "measured_cpu_196": {
+    "steps": 1000000,
+    "digits": 414302,
+    "elapsed_sec": 41.1027,
+    "gdig_s": 5.039
+  },
+  "measured_gpu_single": [
+    {
+      "digits_M": 1.0,
+      "gdig_s": 1.379,
+      "block_size": 64
+    },
+    {
+      "digits_M": 10.0,
+      "gdig_s": 8.353,
+      "block_size": 128
+    },
+    {
+      "digits_M": 50.0,
+      "gdig_s": 22.739,
+      "block_size": 256
+    },
+    {
+      "digits_M": 100.0,
+      "gdig_s": 38.231,
+      "block_size": 512
+    },
+    {
+      "digits_M": 500.0,
+      "gdig_s": 39.633,
+      "block_size": 1024
+    }
+  ],
+  "scaling_table": [
+    {
+      "N": 1000000,
+      "digits": 414300,
+      "ram_bytes_double_buf": 368267,
+      "total_digit_ops": 207150000000.0,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 41.109,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 5.227,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 0.01,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 0.0
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "41.1 s",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "5.2 s",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "0.0 s",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "0.0 s"
+      }
+    },
+    {
+      "N": 10000000,
+      "digits": 4143000,
+      "ram_bytes_double_buf": 3682667,
+      "total_digit_ops": 20715000000000.0,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 4110.935,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 522.671,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 1.036,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 0.001
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "1.1 hr",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "8.7 min",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "1.0 s",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "0.0 s"
+      }
+    },
+    {
+      "N": 100000000,
+      "digits": 41430000,
+      "ram_bytes_double_buf": 36826667,
+      "total_digit_ops": 2071500000000000.0,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 411093.471,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 52267.05,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 103.575,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 0.119
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "4.8 days",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "14.5 hr",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "1.7 min",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "0.1 s"
+      }
+    },
+    {
+      "N": 1000000000,
+      "digits": 414300000,
+      "ram_bytes_double_buf": 368266667,
+      "total_digit_ops": 2.0715e+17,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 41109347.093,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 5226705.019,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 10357.5,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 11.905
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "1.30 years",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "60.5 days",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "2.9 hr",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "11.9 s"
+      }
+    },
+    {
+      "N": 10000000000,
+      "digits": 4143000000,
+      "ram_bytes_double_buf": 3682666667,
+      "total_digit_ops": 2.0715e+19,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 4110934709.268,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 522670501.855,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 1035750.0,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 1190.517
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "130.27 years",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "16.56 years",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "12.0 days",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "19.8 min"
+      }
+    },
+    {
+      "N": 100000000000,
+      "digits": 41430000000,
+      "ram_bytes_double_buf": 36826666667,
+      "total_digit_ops": 2.0715e+21,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 411093470926.771,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 52267050185.452,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 103575000.0,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 119051.724
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "13026.77 years",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "1656.24 years",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "3.28 years",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "1.4 days"
+      }
+    },
+    {
+      "N": 1000000000000,
+      "digits": 414300000000,
+      "ram_bytes_double_buf": 368266666667,
+      "total_digit_ops": 2.0715e+23,
+      "wall_time_sec": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": 41109347092677.12,
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": 5226705018545.151,
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": 10357500000.0,
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": 11905172.414
+      },
+      "wall_time_human": {
+        "M4_Pro_CPU_1core (5.04 Gdig/s, measured)": "1302676.60 years",
+        "M4_Pro_Metal_GPU (39.63 Gdig/s, measured)": "165624.29 years",
+        "1x_B200_Folded_Wavefront (20 Tdig/s, est)": "328.21 years",
+        "1024x_B200_Cluster (17.4 Pdig/s, est)": "137.8 days"
+      }
+    }
+  ]
+}

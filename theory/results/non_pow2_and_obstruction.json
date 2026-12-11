@@ -1,0 +1,51 @@
+{
+  "elapsed_sec": 7.43,
+  "proved_bases": {
+    "2": {
+      "base": 2,
+      "method": "wire(0,1)_1M1",
+      "period": 4,
+      "delta": 1,
+      "template": "11 0^(m+34) 10 1^(m+33) 01",
+      "tested": 4
+    },
+    "4": {
+      "base": 4,
+      "method": "wire(0,3)_1M2",
+      "period": 6,
+      "delta": 1,
+      "template": "22 0^(m+24) 131 3^(m+24) 12",
+      "tested": 30
+    },
+    "8": {
+      "base": 8,
+      "method": "wire(0,7)_1M2",
+      "period": 8,
+      "delta": 1,
+      "template": "22 0^(m+19) 6555 7^(m+19) 12",
+      "tested": 70
+    },
+    "16": {
+      "base": 16,
+      "method": "wire(0,15)_1M2",
+      "period": 10,
+      "delta": 1,
+      "template": "10 F^(m+18) EF 0^(m+19)",
+      "tested": 110
+    },
+    "32": {
+      "base": 32,
+      "method": "wire(0,31)_1M2",
+      "period": 12,
+      "delta": 1,
+      "template": "22 0^(m+15) URT V^(m+15) 12",
+      "tested": 110
+    }
+  },
+  "base10_obstruction": {
+    "total_tested": 9000,
+    "converged_palindromes": 7360,
+    "chaotic_at_step_80": 1640,
+    "low_rle_candidates": []
+  }
+}

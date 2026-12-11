@@ -1,0 +1,288 @@
+{
+  "theorem": "Universal Finite-Tree Outer-Block Obstruction in Base 10",
+  "uniform_wire_classification": "Every periodic carry-stable 1-digit uniform wire in any base b >= 2 is strictly either Pure Complementary (wL + wR = b - 1) or Pure Symmetric (wL = wR = d_t cycling under d -> 2d mod (b-1)); mixed cycles are impossible because (0,0) and (b-1,b-1) are absorbing traps.",
+  "universally_refuted_periods_all_L_all_wires": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    13,
+    14,
+    15,
+    17
+  ],
+  "total_overflow_schedules_swept_p2_to_p22": 4194302,
+  "sweep_table": [
+    {
+      "p": 2,
+      "masks": 2,
+      "nodes": 10,
+      "max_depth": 2,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 3,
+      "masks": 4,
+      "nodes": 9,
+      "max_depth": 2,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 4,
+      "masks": 8,
+      "nodes": 53,
+      "max_depth": 5,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 5,
+      "masks": 16,
+      "nodes": 68,
+      "max_depth": 4,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 6,
+      "masks": 32,
+      "nodes": 81,
+      "max_depth": 2,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 7,
+      "masks": 64,
+      "nodes": 594,
+      "max_depth": 8,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 8,
+      "masks": 128,
+      "nodes": 2000606,
+      "max_depth": 120,
+      "dlim": 1,
+      "trunc": 1,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "127/128_REFUTED_0xaa_NONUNIFORM_0_UNIFORM_HITS"
+    },
+    {
+      "p": 9,
+      "masks": 256,
+      "nodes": 10891,
+      "max_depth": 16,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 10,
+      "masks": 512,
+      "nodes": 1952,
+      "max_depth": 5,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 11,
+      "masks": 1024,
+      "nodes": 228336,
+      "max_depth": 120,
+      "dlim": 4,
+      "trunc": 0,
+      "comp_hits": 368,
+      "sym_hits": 0,
+      "verdict": "OUTER_CONDUIT_DISCOVERED_L29_OVF_0x470"
+    },
+    {
+      "p": 12,
+      "masks": 2048,
+      "nodes": 294429,
+      "max_depth": 120,
+      "dlim": 1,
+      "trunc": 0,
+      "comp_hits": 204,
+      "sym_hits": 0,
+      "verdict": "OUTER_CONDUIT_DISCOVERED_L53_OVF_0x888"
+    },
+    {
+      "p": 13,
+      "masks": 4096,
+      "nodes": 20364,
+      "max_depth": 8,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 14,
+      "masks": 8192,
+      "nodes": 657676,
+      "max_depth": 54,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 15,
+      "masks": 16384,
+      "nodes": 274545,
+      "max_depth": 17,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 16,
+      "masks": 32768,
+      "nodes": 2232268,
+      "max_depth": 42,
+      "dlim": 0,
+      "trunc": 1,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "32767/32768_REFUTED_0_UNIFORM_HITS_L<=80"
+    },
+    {
+      "p": 17,
+      "masks": 65536,
+      "nodes": 1394470,
+      "max_depth": 22,
+      "dlim": 0,
+      "trunc": 0,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "FINITE_TREE_REFUTED_ALL_L_ALL_WIRES"
+    },
+    {
+      "p": 18,
+      "masks": 131072,
+      "nodes": 5010354,
+      "max_depth": 44,
+      "dlim": 0,
+      "trunc": 15,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "0_UNIFORM_HITS_L<=80"
+    },
+    {
+      "p": 19,
+      "masks": 262144,
+      "nodes": 3888920,
+      "max_depth": 30,
+      "dlim": 0,
+      "trunc": 8,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "0_UNIFORM_HITS_L<=80"
+    },
+    {
+      "p": 20,
+      "masks": 524288,
+      "nodes": 7511835,
+      "max_depth": 28,
+      "dlim": 0,
+      "trunc": 8,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "0_UNIFORM_HITS_L<=80"
+    },
+    {
+      "p": 21,
+      "masks": 1048576,
+      "nodes": 7282816,
+      "max_depth": 19,
+      "dlim": 0,
+      "trunc": 37,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "0_UNIFORM_HITS_L<=80"
+    },
+    {
+      "p": 22,
+      "masks": 2097152,
+      "nodes": 12303956,
+      "max_depth": 30,
+      "dlim": 0,
+      "trunc": 36,
+      "comp_hits": 0,
+      "sym_hits": 0,
+      "verdict": "0_UNIFORM_HITS_L<=80"
+    }
+  ],
+  "discovered_base10_outer_conduits": [
+    {
+      "period": 11,
+      "L": 29,
+      "ovf_mask": "0x470",
+      "ovf_binary": "10001110000",
+      "overflows_per_period": 4,
+      "c_right_mask": "0x65c",
+      "c_mid_mask": "0x1a3",
+      "wL0": 9,
+      "wR0": 0,
+      "P0": "10261416392033952074833150004",
+      "S0": "04999512384702603212936141530",
+      "cyclic_shift_masks": [
+        "0x470",
+        "0x423",
+        "0x611",
+        "0x708"
+      ],
+      "middle_block_status": "EXHAUSTIVELY_REFUTED_FOR_FULL_P_11_DELTA_2 (BFS middle tree died completely in 3,180 nodes, max_depth=6, queue_rem=0; full_p=22 delta=4 remains open)"
+    },
+    {
+      "period": 12,
+      "L": 53,
+      "ovf_mask": "0x888",
+      "ovf_binary": "100010001000",
+      "overflows_per_period": 3,
+      "c_right_mask": "0xd4a",
+      "c_mid_mask": "0x2b5",
+      "wL0": 9,
+      "wR0": 0,
+      "P0": "10554180228187074120302242701590805746369322948887886",
+      "S0": "07788788393229636485971050072522021205797819219715550",
+      "middle_block_status": "OPEN (requires full_p >= 24, delta >= 3)"
+    }
+  ]
+}

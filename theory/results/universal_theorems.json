@@ -1,0 +1,200 @@
+{
+  "small_bases": {
+    "2": {
+      "base": 2,
+      "limit": 50000,
+      "first_cand": 22,
+      "cand_count": 19509,
+      "proved": {
+        "seed_dec": 22,
+        "seed_base": "10110",
+        "entry_step": 161,
+        "period": 4,
+        "template": "11 0^(m+39) 1000 1^(m+39) 01"
+      }
+    },
+    "3": {
+      "base": 3,
+      "limit": 50000,
+      "first_cand": 100,
+      "cand_count": 15977,
+      "proved": null
+    },
+    "4": {
+      "base": 4,
+      "limit": 50000,
+      "first_cand": 255,
+      "cand_count": 10900,
+      "proved": {
+        "seed_dec": 255,
+        "seed_base": "3333",
+        "entry_step": 161,
+        "period": 6,
+        "template": "22 0^(m+26) 2111 3^(m+26) 12"
+      }
+    },
+    "5": {
+      "base": 5,
+      "limit": 20000,
+      "first_cand": 708,
+      "cand_count": 1909,
+      "proved": null
+    },
+    "6": {
+      "base": 6,
+      "limit": 20000,
+      "first_cand": 1079,
+      "cand_count": 1388,
+      "proved": null
+    },
+    "7": {
+      "base": 7,
+      "limit": 20000,
+      "first_cand": 2656,
+      "cand_count": 453,
+      "proved": null
+    },
+    "8": {
+      "base": 8,
+      "limit": 20000,
+      "first_cand": 1021,
+      "cand_count": 1011,
+      "proved": {
+        "seed_dec": 4095,
+        "seed_base": "7777",
+        "entry_step": 161,
+        "period": 8,
+        "template": "22 0^(m+20) 635 7^(m+20) 12"
+      }
+    },
+    "9": {
+      "base": 9,
+      "limit": 10000,
+      "first_cand": 593,
+      "cand_count": 364,
+      "proved": null
+    },
+    "10": {
+      "base": 10,
+      "limit": 10000,
+      "first_cand": 196,
+      "cand_count": 249,
+      "proved": null
+    },
+    "11": {
+      "base": 11,
+      "limit": 10000,
+      "first_cand": 1011,
+      "cand_count": 114,
+      "proved": null
+    },
+    "12": {
+      "base": 12,
+      "limit": 10000,
+      "first_cand": 237,
+      "cand_count": 138,
+      "proved": null
+    },
+    "16": {
+      "base": 16,
+      "limit": 10000,
+      "first_cand": 413,
+      "cand_count": 198,
+      "proved": null
+    }
+  },
+  "power_of_2_certs": [
+    {
+      "base": 2,
+      "k": 1,
+      "period": 4,
+      "delta": 1,
+      "template": "10 1^(m+3) 01 0^(m+4)",
+      "status": "PROVED"
+    },
+    {
+      "base": 4,
+      "k": 2,
+      "family": "FamA: [h,h] 0^m [h-1,b-1,h-1] (b-1)^m [h-1,h]",
+      "period": 6,
+      "delta": 1,
+      "template": "22 0^(m+2) 131 3^(m+2) 12",
+      "status": "PROVED"
+    },
+    {
+      "base": 8,
+      "k": 3,
+      "family": "FamA: [h,h] 0^m [h-1,b-1,h-1] (b-1)^m [h-1,h]",
+      "period": 8,
+      "delta": 1,
+      "template": "44 0^(m+2) 373 7^(m+2) 34",
+      "status": "PROVED"
+    },
+    {
+      "base": 16,
+      "k": 4,
+      "family": "FamA: [h,h] 0^m [h-1,b-1,h-1] (b-1)^m [h-1,h]",
+      "period": 10,
+      "delta": 1,
+      "template": "88 0^(m+2) 7F7 F^(m+2) 78",
+      "status": "PROVED"
+    },
+    {
+      "base": 32,
+      "k": 5,
+      "family": "FamA: [h,h] 0^m [h-1,b-1,h-1] (b-1)^m [h-1,h]",
+      "period": 12,
+      "delta": 1,
+      "template": "GG 0^(m+2) FVF V^(m+2) FG",
+      "status": "PROVED"
+    },
+    {
+      "base": 64,
+      "k": 6,
+      "family": "FamA: [h,h] 0^m [h-1,b-1,h-1] (b-1)^m [h-1,h]",
+      "period": 14,
+      "delta": 1,
+      "template": "(32)(32) (0)^(m+2) (31)(63)(31) (63)^(m+2) (31)(32)",
+      "status": "PROVED"
+    },
+    {
+      "base": 128,
+      "k": 7,
+      "period": 16,
+      "delta": 1,
+      "template": "(1)(0) (127)^(m+10) (126)(127) (0)^(m+10)",
+      "status": "PROVED"
+    },
+    {
+      "base": 256,
+      "k": 8,
+      "period": 18,
+      "delta": 1,
+      "template": "(2)(2) (0)^(m+7) (254)(253)(253)(253) (255)^(m+7) (1)(2)",
+      "status": "PROVED"
+    }
+  ],
+  "general_bases_2_30": {
+    "2": {
+      "method": "carry_wire_probe",
+      "period": 4,
+      "delta": 1,
+      "template": "10 1^(m+24) 01 0^(m+24)"
+    },
+    "4": {
+      "method": "even_carry_wire",
+      "period": 6,
+      "template": "22 0^(m+3) 131 3^(m+3) 12"
+    },
+    "8": {
+      "method": "even_carry_wire",
+      "period": 8,
+      "template": "44 0^(m+3) 373 7^(m+3) 34"
+    },
+    "16": {
+      "method": "even_carry_wire",
+      "period": 10,
+      "template": "88 0^(m+3) 7F7 F^(m+3) 78"
+    }
+  }
+}
