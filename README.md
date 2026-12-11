@@ -1,9 +1,14 @@
 # Lychrel Problem (196-Algorithm) — Carry Transducers, Mersenne Conservation Laws, Formal Proofs & GPU Research Suite
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25089638.svg)](https://doi.org/10.5281/zenodo.25089638)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7255--9217-A6CE39.svg)](https://orcid.org/0009-0003-7255-9217)
+
 A rigorous, publication-ready investigation of the Lychrel / reverse-and-add problem ($T_b(x) = x + \operatorname{rev}_b(x)$) uniting **pure number theory**, **symbolic dynamics (SFTs)**, **automated theorem proving**, **zero-trust formal verification**, and **Apple Silicon Metal / NVIDIA A100 CUDA big-integer engines**.
 
-- **AMS LaTeX Monograph**: [`paper/lychrel_carry_automata.tex`](paper/lychrel_carry_automata.tex) · Compiled 15-page PDF: [`paper/lychrel_carry_automata.pdf`](paper/lychrel_carry_automata.pdf)
-- **Machine-Checked Lean 4 Package**: [`formal/lean4/`](formal/lean4/) (zero-Mathlib Lean 4 `v4.14.0`, **`lake build` 0 errors / 0 warnings / 0 `sorry` / 0 custom axioms**, kernel-verifying Theorem 2 + **16 theorems across 15 concrete bases**, including the **first-ever Lean 4 proofs of Base 6**)
+- **Permanent Zenodo Archive**: [DOI: 10.5281/zenodo.25089638](https://doi.org/10.5281/zenodo.25089638) (`v1.0.0`) · Concept DOI: [10.5281/zenodo.25089637](https://doi.org/10.5281/zenodo.25089637)
+- **AMS LaTeX Monograph**: [`paper/lychrel_carry_automata.tex`](paper/lychrel_carry_automata.tex) · Compiled 16-page PDF: [`paper/lychrel_carry_automata.pdf`](paper/lychrel_carry_automata.pdf) · Self-contained tarball: [`paper/arxiv_submission.tar.gz`](paper/arxiv_submission.tar.gz)
+- **Machine-Checked Lean 4 Package**: [`formal/lean4/`](formal/lean4/) (zero-Mathlib Lean 4 `v4.14.0`, **`lake build` 0 errors / 0 warnings / 0 `sorry` / 0 custom axioms**, kernel-verifying Theorem 2 + **16 theorems across 15 concrete bases**, including independent zero-Mathlib Lean 4 proofs of both Base-6 families)
 - **Zero-Trust Verification Kernel**: [`formal/verify_kernel.py`](formal/verify_kernel.py) (zero external dependencies, audits all **20 proved bases**, 100% PASS in `< 1 s`)
 - **Lossless 64-Bit Bitpacked Stage-2 Prover**: [`theory/bitpacked_stage2_prover.c`](theory/bitpacked_stage2_prover.c) (12-thread exact BFS: Base 6 in `12.25 s` across `48.12M` states = **5.98× fewer states** than T. B. Hughes's `287.7M`-state BFS; Base 3 `p=8` all 5 shifts refuted across **`454.12M` exact states** in `43.7 s`)
 - **Z3 Bit-Vector SMT Solvers ($k=1$ & $k \ge 2$)**: [`theory/z3_middle_solver.py`](theory/z3_middle_solver.py) · [`theory/z3_multidigit_wire_solver.py`](theory/z3_multidigit_wire_solver.py) · Results: [`theory/results/z3_smt_results.json`](theory/results/z3_smt_results.json)

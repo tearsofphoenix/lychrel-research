@@ -10,6 +10,14 @@ authors:
     orcid: "https://orcid.org/0009-0003-7255-9217"
 repository-code: "https://github.com/tearsofphoenix/lychrel-research"
 url: "https://github.com/tearsofphoenix/lychrel-research"
+doi: "10.5281/zenodo.25089638"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25089638"
+    description: "Zenodo permanent software archive (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25089637"
+    description: "Zenodo concept DOI (all versions)"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-11"
