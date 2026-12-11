@@ -128,7 +128,7 @@ def main():
     ax.set_title("C. Zero-Shot Collapse Alert up to 119 Digits (10× OOD)")
 
     # ------------------------------------------------------------------
-    # Panel D: Base-10 Exact DFA/SCC No-Go Frontier (p=2..22) & 19 Proved Bases
+    # Panel D: Base-10 Exact DFA/SCC No-Go Frontier (p=2..22) & 20 Proved Bases
     # ------------------------------------------------------------------
     ax = axes[1, 1]
     rows = b10_nogo["sweep_table"]
@@ -148,14 +148,14 @@ def main():
 
     ax.bar(ps, depths, color=bar_cols, edgecolor="#1e293b", linewidth=0.7, width=0.72)
     ax.annotate("p=8 (0xaa) Exact DFA:\n0 1-dig wires; k_min=20\n+ 1104-node SFT (λ=1.053)",
-                xy=(7.7, 86), xytext=(1.55, 62),
+                xy=(7.7, 86), xytext=(1.55, 58),
                 arrowprops=dict(arrowstyle="->", color="#6d28d9", lw=1.3),
-                fontsize=7.1, fontweight="bold", color="#5b21b6",
+                fontsize=7.0, fontweight="bold", color="#5b21b6",
                 bbox=dict(boxstyle="round,pad=0.24", fc="#f5f3ff", ec="#c4b5fd"))
-    ax.annotate("Base-10 Conduits #1 & #2:\np=11 L=29 (0x470)\np=12 L=53 (0x888 + k=9)",
-                xy=(12.0, 71), xytext=(13.6, 86),
+    ax.annotate("Base-10 Conduits #1 & #2:\np=11 L=29 (0x470)\np=12 L=53 (0x888 + k=9)\nZ3 UNSAT |M| ≤ 30",
+                xy=(12.0, 71), xytext=(13.6, 82),
                 arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.3),
-                fontsize=7.2, fontweight="bold", color="#991b1b",
+                fontsize=7.0, fontweight="bold", color="#991b1b",
                 bbox=dict(boxstyle="round,pad=0.24", fc="#fef2f2", ec="#fca5a5"))
 
     # Legend patches
@@ -166,25 +166,31 @@ def main():
         Patch(facecolor="#dc2626", edgecolor="#1e293b", label="Base-10 1-Digit Conduit Found (p=11 L=29, p=12 L=53)"),
         Patch(facecolor="#f59e0b", edgecolor="#1e293b", label=">99.99% Exact DAG (p=16,21,22; 1–2 high-k orbits remain)"),
     ]
-    ax.legend(handles=legend_handles, loc="upper right", fontsize=6.4, framealpha=0.95,
+    ax.legend(handles=legend_handles, loc="upper right", fontsize=6.3, framealpha=0.95,
               bbox_to_anchor=(0.998, 0.995))
     ax.text(0.012, 0.985,
-            "19 Symbolically Proved Bases (ALL n ≥ 1):\n"
-            "• 2^k: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024\n"
-            "• Seal (1996): 11, 17, 26\n"
-            "• NEW: 9 (Δ=2!), 20 (L=91), 50, 77, 98, 146",
-            transform=ax.transAxes, fontsize=6.6, verticalalignment="top",
+            "20 Certified Bases (15 Lean 4 / 16 zero-Mathlib thms):\n"
+            "• 2^k: 2, 4, 8, 16, 32, ..., 1024 (all-k Thm. 3)\n"
+            "• Seal (1996): 11, 17, 20 (explicit), 26\n"
+            "• Base 6: 5.98× fewer states (48.1M) + Lean 4\n"
+            "• NEW: 9 (Δ=2, <10!), 50, 77, 98, 146\n"
+            "• Base 3 p≤14 refuted (454.1M exact states)",
+            transform=ax.transAxes, fontsize=6.2, verticalalignment="top",
             bbox=dict(boxstyle="round,pad=0.25", fc="#f8fafc", ec="#94a3b8"))
     ax.set_xlabel("Outer Block Period $p$ (Sweeping ALL 4,194,302 Overflow Schedules)")
     ax.set_ylabel("Max DFA Depth Reached (Digits)")
     ax.set_xticks(ps)
-    ax.set_ylim(0, 152)
-    ax.set_title("D. Base-10 Exact DFA/SCC Frontier & 19 Proved Lychrel Bases")
+    ax.set_ylim(0, 162)
+    ax.set_title("D. Base-10 Exact DFA/SCC Frontier & 20 Certified Lychrel Bases")
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    out_path = COLAB_DIR / "lychrel_master_results.png"
-    plt.savefig(out_path, dpi=180)
-    print(f"Saved master figure to {out_path}")
+    out_png = COLAB_DIR / "lychrel_master_results.png"
+    paper_png = ROOT / "paper" / "lychrel_master_results.png"
+    paper_pdf = ROOT / "paper" / "lychrel_master_results.pdf"
+    plt.savefig(out_png, dpi=220)
+    plt.savefig(paper_png, dpi=220)
+    plt.savefig(paper_pdf)
+    print(f"Saved master figures to {out_png}, {paper_png}, and {paper_pdf}")
 
 
 if __name__ == "__main__":

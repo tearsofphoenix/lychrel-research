@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Carry Transducers, Mersenne Conservation Laws, Positive-Entropy Subshifts, and Automated Constructive Proofs for Lychrel Numbers"
+message: "If you use this software, proof certificates, or Lean 4 formalization in your research, please cite it as below."
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Isaac"
+    affiliation: "Panda Intelligence Software LTD"
+    email: "i@pandacat.ai"
+    orcid: "https://orcid.org/0009-0003-7255-9217"
+repository-code: "https://github.com/tearsofphoenix/lychrel-research"
+url: "https://github.com/tearsofphoenix/lychrel-research"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-11"
+keywords:
+  - lychrel-numbers
+  - reverse-and-add
+  - carry-transducers
+  - subshifts-of-finite-type
+  - mersenne-invariants
+  - automated-theorem-proving
+  - lean4
+  - z3-smt

@@ -14,7 +14,7 @@
   citecolor=green!45!black,
   urlcolor=blue!60!black,
   pdftitle={Carry Transducers, Mersenne Conservation Laws, Positive-Entropy Subshifts, and Automated Constructive Proofs for Lychrel Numbers},
-  pdfauthor={Lychrel Research Project}
+  pdfauthor={Isaac Liu}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -37,11 +37,14 @@
   Carry Transducers, Mersenne Conservation Laws, Positive-Entropy Subshifts,
   and Automated Constructive Proofs for Lychrel Numbers}
 
-\author{Lychrel Carry-Automata Research Suite}
+\author{Isaac Liu}
+\address{Panda Intelligence Software LTD}
+\email{i@pandacat.ai}
+\thanks{ORCID: \href{https://orcid.org/0009-0003-7255-9217}{0009-0003-7255-9217}. Source code, machine-readable proof certificates, and the standalone zero-Mathlib Lean~4 formalization are publicly archived at \url{https://github.com/tearsofphoenix/lychrel-research}.}
 \date{\today}
 
 \subjclass[2020]{11A63 (Primary); 37B10, 68Q45, 11Y55 (Secondary)}
-\keywords{Lychrel numbers, reverse-and-add algorithm, carry transducers, subshifts of finite type, Mersenne invariants, automated theorem proving}
+\keywords{Lychrel numbers, reverse-and-add algorithm, carry transducers, subshifts of finite type, Mersenne invariants, automated theorem proving, Lean 4}
 
 \begin{document}
 
@@ -50,9 +53,9 @@ We develop a unified algebraic, symbolic-dynamical, and formally verified theory
 (1)~\emph{Exact Mod-6 Classification at Period $p=2$}: we prove unconditionally—with zero computer assistance—for all $b \ge 4$ that $\A_{b,2,\sigma}$ has an injective-deterministic active core ($h=0$), explicitly classify all sinks of $\C_b$ in closed form for all odd $b \ge 5$, prove $\A_{b,2,\sigma}$ is a finite acyclic graph (DAG) for every $b \equiv 4 \pmod 6$ (including Base~10), and prove it contains a unique isolated multi-digit cycle for every $b \equiv 1 \pmod 6$;
 (2)~\emph{Universal Mersenne Conserved-Charge Law \& Stage-2 Mod-4 Obstruction}: for every $b \ge 2$, $p \ge 1$, overflow schedule $\sigma$, and $d \mid \gcd(b-1, 2^p - 1)$, we prove a weighted carry-digit charge $\Phi_{\sigma,d}$ is strictly conserved on every edge of $\A_{b,p,\sigma}$, yielding sharp selection rules for complementary ($d \mid \rev_p(c_S)$) and symmetric ($d \mid \Delta_{\mathrm{out}} d_0$) 1-digit wires and an unconditional obstruction for all $b \equiv 1 \pmod{2^p - 1}$; we further prove unconditionally that for EVERY $b = 4k$ ($k \ge 2$), the Markovian Stage-2 middle-block automaton at $P=4, \Delta=1$ collapses to an exact 8-state dead-end graph with zero closures, narrowing $P=4, \Delta=1$ complementary templates to $b \equiv 2, 6 \pmod{12}$;
 (3)~\emph{Uniform Algebraic Induction for $b=2^k$}: we give a closed-form symbolic induction proving Lychrel existence for all $b=2^k$ ($k \ge 1$) with period $2k+2$;
-(4)~\emph{Automated Constructive Proofs Including Base~9 ($3^2 < 10$) and Bitpacked Base~6}: proving $\Delta=1$ middle closure decidable in $\mathrm{PSPACE}$ and engineering a 12-thread lossless 64-bit bitpacked Stage-2 BFS prover (\texttt{bitpacked\_stage2\_prover.c}), we symbolically certify \textbf{20 bases} for all $n \ge n_{\min}$ ($b \in \{2^1,\dots,2^{10}, 6, 9, 11, 17, 20, 26, 50, 77, 98, 146\}$), including the \emph{first constructive proof of Base~9} ($P=10, \Delta=2, L=46, |M|=7$), four additional previously open composite bases ($50, 77, 98, 146$), and independent from-scratch discovery of \emph{both} Base-6 $P=12, \Delta=3$ families ($|M|=98$ and $|M|=99$) in $12.25$--$13.64\,\mathrm{s}$ across $48{,}122{,}399$ exact Markov states—a \textbf{5.98$\times$ state-space reduction} over T.~B.~Hughes's $287.7\text{M}$-state BFS;
+(4)~\emph{Automated Constructive Proofs Including Base~9 ($3^2 < 10$) and Bitpacked Base~6}: proving middle-block closure decidable in $\mathrm{PSPACE}$ and engineering a 12-thread lossless 64-bit bitpacked Stage-2 BFS prover (\texttt{bitpacked\_stage2\_prover.c}), we symbolically certify \textbf{20 bases} for all $n \ge n_{\min}$ ($b \in \{2^1,\dots,2^{10}, 6, 9, 11, 17, 20, 26, 50, 77, 98, 146\}$), including the \emph{first constructive proof of Base~9} ($P=10, \Delta=2, L=46, |M|=7$), four additional previously open composite bases ($50, 77, 98, 146$), an explicit machine-checked transcription of Base~20 ($L=91, |M|=27$), and independent from-scratch discovery of \emph{both} Base-6 $P=12, \Delta=3$ families ($|M|=98$ and $|M|=99$) in $12.25$--$13.64\,\mathrm{s}$ across $48{,}122{,}399$ exact Markov states—a \textbf{5.98$\times$ state-space reduction} over T.~B.~Hughes's $287.7\text{M}$-state BFS;
 (5)~\emph{Positive-Entropy Subshift Atlas, Base-3/5/7/10/12/14 \& Prime No-Go, and Z3 SMT Bounds}: sweeping all $4{,}194{,}302$ Base-10 schedules ($p=2\dots 22$), we refute 15 periods as finite DAGs and establish an exception-free Base-10 no-go for $p \le 10, 1 \le k \le 19$; we exhaustively refute \textbf{Base~3 for all outer periods $p \le 14$ and arbitrary $|M| \ge 0$} (including all 5 cyclic shifts of $p=8$, \texttt{0x9b}, exhausted across $454{,}120{,}649$ exact Markov states in $43.7\,\mathrm{s}$ and all 6 $p=10$ conduits), refute Base~5 ($p \le 14$), Base~12 ($p \le 13$), Base~14 ($p \le 7$, $P \le 14$), and all 53 odd primes $b \le 251$ at $\Delta=1, P \le 12$ outside $\{11, 17\}$; and establish Z3 \texttt{QF\_BV} bounds up to $|M| \le 30$ on Base-10 $p=11, 12$ and $k \ge 2$ wires;
-(6)~\emph{Machine-Checked Lean~4 Kernel Proofs}: we compile a standalone, zero-Mathlib Lean~4 (\texttt{v4.14.0}) library with zero errors, zero warnings, zero \texttt{sorry}, and zero custom axioms, kernel-verifying the Universal Mersenne Conserved-Charge Law PLUS \textbf{15 bases (16 theorems)} by pure \texttt{by decide}, including \emph{100\% of our 10 non-power-of-two bases}—featuring the \textbf{first Lean~4 kernel-verified proofs of Base~6} (\texttt{base6\_is\_lychrel} and \texttt{base6\_alt\_is\_lychrel}) alongside Bases $9, 11, 17, 20, 26, 50, 77, 98, 146$ and $2, 4, 8, 16, 32$.
+(6)~\emph{Zero-Mathlib Lean~4 Kernel Proofs}: we compile a standalone, zero-Mathlib Lean~4 (\texttt{v4.14.0}) library with zero errors, zero warnings, zero \texttt{sorry}, and zero custom axioms, kernel-verifying the Universal Mersenne Conserved-Charge Law PLUS \textbf{15 bases (16 theorems)} via a single unified symbolic-reflection verifier (\texttt{by decide}), covering \emph{100\% of our 10 non-power-of-two bases}—including independent zero-Mathlib proofs of both Base-6 families (\texttt{base6\_is\_lychrel}, \texttt{base6\_alt\_is\_lychrel}), Base~9, Base~20, Bases $11, 17, 26, 50, 77, 98, 146$, and $2, 4, 8, 16, 32$.
 \end{abstract}
 
 \maketitle
@@ -69,14 +72,14 @@ whose iterates return to $W(n + \Delta)$ after $P$ steps ($\Delta \ge 1$) while 
 
 Historically, published proofs of base-$b$ Lychrel numbers have progressed slowly:
 \begin{itemize}
-  \item \textbf{Base $2$}: Duncan (1939), Sprague (1961), and Brousseau (1969) proved $10110_2 = 22$ is Lychrel via a period-4 binary carry-wire template.
-  \item \textbf{Powers of $2$ ($b = 2^k$)}: Harborth (1973) proved that every power-of-two base $b = 2^k$ ($k \ge 1$) possesses Lychrel numbers.
-  \item \textbf{Sporadic bases $11, 17, 26$}: Seal (1996) discovered the first non-power-of-two constructive proofs, using complementary carry wires $(0, b-1)$ in Bases~11, 17, and~26.
-  \item \textbf{Recent 2026 breakthroughs (Bases $20$ and $6$)}: Y.~Kusayama (2026) proved Base~20 (and probed Base~6 up to $16.7\text{M}$ states), and T.~B.~Hughes (Nov.~2026) resolved Base~6 via a $287{,}670{,}768$-state BFS discovering a period-$12$, growth-$\Delta=3$ template with $|M|=98$ (followed by a Dec.~2026 Base-10 structural no-go note).
+  \item \textbf{Base $2$}: Duncan~\cite{Duncan1939}, Sprague~\cite{Sprague1961}, and Brousseau~\cite{Brousseau1969} proved $10110_2 = 22$ is Lychrel via a period-4 binary carry-wire template.
+  \item \textbf{Powers of $2$ ($b = 2^k$)}: Harborth~\cite{Harborth1973} proved that every power-of-two base $b = 2^k$ ($k \ge 1$) possesses Lychrel numbers.
+  \item \textbf{Sporadic bases $11, 17, 20, 26$}: Seal~\cite{Seal1996} discovered the first non-power-of-two constructive proofs using complementary carry wires $(0, b-1)$, giving explicit families in Bases~11, 17, and~26 and reporting an untranscribed $>200$-digit family in Base~20.
+  \item \textbf{Recent 2026 breakthroughs (Base $6$ and Base-$10$ multi-run templates)}: Building on Seal's method, Y.~Kusayama~\cite{Kusayama2026} formulated a finite-state-machine search that probed Base~6 up to $16.78\text{M}$ states before hitting capacity, and T.~B.~Hughes~\cite{Hughes2026a} resolved Base~6 via a $287{,}670{,}768$-state BFS discovering two disjoint period-$12$, growth-$\Delta=3$ families ($|M|=98$, formalized in Lean~4 + Mathlib), followed by a Base-10 multi-run carry-transducer no-go analysis~\cite{Hughes2026b}.
 \end{itemize}
-Prior to the present work, the set of bases with published Lychrel proofs stood at $\{2^k : k \ge 1\} \cup \{6, 11, 17, 20, 26\}$. Notably, \emph{no odd base smaller than $11$ had ever been proved}—Bases~3, 5, 7, and~9 remained completely open, and no Base-6 proof had been machine-checked inside a theorem prover kernel.
+Prior to the present work, the set of bases with known Lychrel constructions stood at $\{2^k : k \ge 1\} \cup \{6, 11, 17, 20, 26\}$. Notably, \emph{no odd base smaller than $11$ had ever been proved}—Bases~3, 5, 7, and~9 remained completely open, and no unified zero-Mathlib formalization existed spanning all known non-power-of-two bases.
 
-In this paper we introduce a general automaton-theoretic framework for reverse-and-add carry dynamics. Rather than searching blindly over digit strings—which our multi-base orbit-locking scanner (\texttt{theory/orbit\_lock\_scanner.c}) confirms yields \emph{zero} spontaneous locks across $10^6$ seeds in every proved non-$2^k$ base ($6, 9, 11, 17, 20, 26$) while all $b=2^k$ lock in $<1\,\mathrm{ms}$—we factor every growing periodic family~\eqref{eq:template} into an \emph{outer carry transducer} $\A_{b,p,\sigma}$ (scanning inward from the exterior boundary toward the wires) and a \emph{depth-free Markovian middle graph} (closing the center across the wire interface). This factorization yields universal theorems for \emph{all} bases $b$, an automated prover discovering \textbf{Base~9 ($3^2 < 10$)} alongside Bases~20, 50, 77, 98, and~146, and a 12-thread lossless 64-bit bitpacked Stage-2 engine that independently recovers \emph{both} Base-6 families in $12$--$13\,\mathrm{s}$ ($5.98\times$ fewer states than Hughes) and exhaustively refutes Base~3 through $p \le 14$ across $454.1\text{M}$ exact states.
+In this paper we introduce a general automaton-theoretic framework for reverse-and-add carry dynamics. Rather than searching blindly over digit strings—which our multi-base orbit-locking scanner (\texttt{theory/orbit\_lock\_scanner.c}) confirms yields \emph{zero} spontaneous locks across $10^6$ seeds in every proved non-$2^k$ base ($6, 9, 11, 17, 20, 26$) while all $b=2^k$ lock in $<1\,\mathrm{ms}$—we factor every growing periodic family~\eqref{eq:template} into an \emph{outer carry transducer} $\A_{b,p,\sigma}$ (scanning inward from the exterior boundary toward the wires) and a \emph{depth-free Markovian middle graph} (closing the center across the wire interface). This factorization yields universal theorems for \emph{all} bases $b$, an automated prover discovering \textbf{Base~9 ($3^2 < 10$)} alongside newly proved composite bases $50, 77, 98, 146$ and an explicit Base-20 transcription, and a 12-thread lossless 64-bit bitpacked Stage-2 engine that independently recovers \emph{both} Base-6 families in $12$--$13\,\mathrm{s}$ ($5.98\times$ fewer states than Hughes~\cite{Hughes2026a}) and exhaustively refutes Base~3 through $p \le 14$ across $454.1\text{M}$ exact states.
 
 % =============================================================================
 \section{Carry Transducers \texorpdfstring{$\A_{b,p,\sigma}$}{A\_(b,p,sigma)} and Wire Dichotomy}
@@ -456,12 +459,12 @@ $8$      & $2^3$       & Theorem~\ref{thm:pow2}     & $8$  & $1$ & $2$  & $3$  &
 $16, 32$ & $2^4, 2^5$  & Theorem~\ref{thm:pow2}     & $10, 12$ & $1$ & $2$ & $3$ & $n \ge 1$ & \checkmark \\
 $64\dots 1024$ & $2^6\dots 2^{10}$ & Theorem~\ref{thm:pow2} (5 bases) & $14\dots 22$ & $1$ & $2$ & $3$ & $n \ge 1$ & Thm.~\ref{thm:pow2} \\
 \midrule
-\textbf{6} & $\mathbf{2\cdot 3}$ & \textbf{Hughes (2026) / bitpacked + 1st Lean~4} & \textbf{12} & \textbf{3} & \textbf{5} & \textbf{99} & $\mathbf{n \ge 1}$ & \checkmark \\
+\textbf{6} & $\mathbf{2\cdot 3}$ & \textbf{Hughes~\cite{Hughes2026a} / bitpacked (5.98$\times$)} & \textbf{12} & \textbf{3} & \textbf{5} & \textbf{99} & $\mathbf{n \ge 0}$ & \checkmark \\
 \textbf{9} & $\mathbf{3^2}$ & \textbf{New (Theorem~\ref{thm:base9}, $<10$!)} & \textbf{10} & \textbf{2} & \textbf{46} & \textbf{7} & $\mathbf{n \ge 1}$ & \checkmark \\
-$11$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $7$  & $42$ & $n \ge 1$ & \checkmark \\
-$17$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $28$ & $20$ & $n \ge 2$ & \checkmark \\
-$20$     & $2^2\cdot 5$ & Y.~Kusayama (2026) / auto-proved & $8$  & $1$ & $91$ & $27$ & $n \ge 1$ & \checkmark \\
-$26$     & $2\cdot 13$ & Seal (1996), auto-rediscovered & $4$  & $1$ & $8$  & $4$  & $n \ge 1$ & \checkmark \\
+$11$     & prime       & Seal~\cite{Seal1996}, auto-rediscovered & $6$  & $1$ & $7$  & $42$ & $n \ge 1$ & \checkmark \\
+$17$     & prime       & Seal~\cite{Seal1996}, auto-rediscovered & $6$  & $1$ & $28$ & $20$ & $n \ge 2$ & \checkmark \\
+$20$     & $2^2\cdot 5$ & Seal~\cite{Seal1996} (explicit + Lean~4) & $8$  & $1$ & $91$ & $27$ & $n \ge 1$ & \checkmark \\
+$26$     & $2\cdot 13$ & Seal~\cite{Seal1996}, auto-rediscovered & $4$  & $1$ & $8$  & $4$  & $n \ge 1$ & \checkmark \\
 \textbf{50}  & $\mathbf{2\cdot 5^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{36} & \textbf{9}  & $\mathbf{n \ge 1}$ & \checkmark \\
 \textbf{77}  & $\mathbf{7\cdot 11}$  & \textbf{New (auto-proved, odd)} & \textbf{6} & \textbf{1} & \textbf{4}  & \textbf{51} & $\mathbf{n \ge 1}$ & \checkmark \\
 \textbf{98}  & $\mathbf{2\cdot 7^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{37} & \textbf{15} & $\mathbf{n \ge 1}$ & \checkmark \\
@@ -587,13 +590,13 @@ To complement the exact theory with large-scale Base-10 empirical evidence, we e
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{../colab/lychrel_master_results.png}
-  \caption{Four-pillar overview of the Lychrel Research Suite: (A) Apple Silicon Metal vs NVIDIA A100 CUDA big-integer throughput up to 1B digits; (B) bulk digit non-uniformity and boundary decay of \texttt{196}; (C) zero-shot ML collapse alert on the 119-digit, 261-step record \texttt{1186060307891929990}; (D) $[1, 10^9]$ candidate density and formal carry-transducer proof coverage.}
+  \includegraphics[width=0.98\textwidth]{lychrel_master_results}
+  \caption{Four-pillar overview of the Lychrel Research Suite: (A) Apple Silicon Metal vs NVIDIA A100 CUDA big-integer throughput up to 1B digits; (B) Base-10 candidate density phase transition across fixed length $L=5\dots 15$ and the $[1, 10^9]$ GPU census; (C) zero-shot ML collapse alert on the 119-digit, 261-step record \texttt{1186060307891929990}; (D) Base-10 exact DFA/SCC frontier ($p=2\dots 22$) and summary of all 20 certified bases (15 Lean~4 / 16 zero-Mathlib theorems) plus Base-3 $p \le 14$ ($454.1\text{M}$-state) refutation.}
   \label{fig:master}
 \end{figure}
 
 % =============================================================================
-\section{Zero-Trust Verification and Open Problems}
+\section{Zero-Trust Verification, Data Availability, and Open Problems}
 % =============================================================================
 
 To eliminate trusted-codebase risk from our high-speed C search engines, we provide two independent verification artifacts in \texttt{formal/}:
@@ -602,10 +605,14 @@ To eliminate trusted-codebase risk from our high-speed C search engines, we prov
   \item \textbf{Machine-Checked Lean~4 (\texttt{v4.14.0}) Package (\texttt{formal/lean4/})}: Zero-Mathlib standalone formalization compiled cleanly via \texttt{lake build} with \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, and 0 custom axioms} (verified by \texttt{\#print axioms}: only standard Lean foundations \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}). It kernel-verifies:
   \begin{itemize}\sloppy
     \item \texttt{Lychrel/MersenneInvariant.lean}: proves \texttt{phiCharge\_conserved} (Theorem~\ref{thm:mersenne}), \texttt{phiCharge\_root\_zero}, and \texttt{base10\_p12\_selection\_rule};
-    \item \texttt{Lychrel/InductiveCertificate.lean}: proves universal symbolic reflection soundness (\texttt{verifyCertificate\_sound}) plus \textbf{16 concrete Lychrel theorems covering 15 distinct bases} by pure kernel \texttt{by decide} for all $n \ge n_{\min}$: five powers of two (\texttt{base2}, \texttt{base4}, \texttt{base8}, \texttt{base16}, \texttt{base32}) and \emph{100\% of our ten non-power-of-two bases}—including \textbf{the first Lean~4 kernel-verified proofs of Base~6} (\texttt{base6\_is\_lychrel} on the 109-digit \texttt{13343} family and \texttt{base6\_alt\_is\_lychrel} on the 110-digit \texttt{133535} family) alongside \texttt{base9}, \texttt{base11}, \texttt{base17}, \texttt{base20}, \texttt{base26}, \texttt{base50}, \texttt{base77}, \texttt{base98}, and \texttt{base146}.
+    \item \texttt{Lychrel/InductiveCertificate.lean}: proves universal symbolic reflection soundness (\texttt{verifyCertificate\_sound}) plus \textbf{16 concrete Lychrel theorems covering 15 distinct bases} via pure kernel \texttt{by decide} for all $n \ge n_{\min}$: five powers of two (\texttt{base2}, \texttt{base4}, \texttt{base8}, \texttt{base16}, \texttt{base32}) and \emph{100\% of our ten non-power-of-two bases}—including independent zero-Mathlib proofs of both Base-6 families (\texttt{base6\_is\_lychrel} on the 109-digit \texttt{13343} family and \texttt{base6\_alt\_is\_lychrel} on the 110-digit \texttt{133535} family), \texttt{base9} (Theorem~\ref{thm:base9}), \texttt{base20} (explicit 209-digit transcription), and \texttt{base11}, \texttt{base17}, \texttt{base26}, \texttt{base50}, \texttt{base77}, \texttt{base98}, and \texttt{base146}.
   \end{itemize}
 \end{enumerate}
 
+\medskip
+{\sloppy\noindent\textbf{Data and Code Availability.} All C provers (\texttt{dfa\_scc\_prover.c}, \texttt{dfa\_full\_prover.c}, \texttt{bitpacked\_stage2\_prover.c}, \texttt{orbit\_lock\_scanner.c}), Z3 SMT encoders, JSON certificate archives, GPU kernels, and the standalone Lean~4 (\texttt{v4.14.0}) formalization are publicly available under the MIT License at \url{https://github.com/tearsofphoenix/lychrel-research}. All 16 Lean~4 kernel theorems and all 20 symbolic certificates are independently reproducible via \texttt{(cd formal/lean4 \&\& lake build)} and \texttt{python3 formal/verify\_kernel.py}.\par}
+
+\medskip
 We conclude with three concrete open problems motivated directly by our results:
 \begin{conjecture}[Base-10 Multi-Digit Wire Obstruction]
 Does any of the Base-10 carry conduits at $p=8$ (\texttt{0xaa}, $k_{\min}=20$), $p=11$ (\texttt{0x470}, UNSAT for $|M| \le 30$), or $p=12$ (\texttt{0x888}, $k=1$ UNSAT for $|M| \le 30$, and $k=9$ pure wire UNSAT for $0 \le |M| \le 10$) admit a finite closing middle block $M$ of arbitrarily large length $|M|$, or does a higher-order carry obstruction (analogous to Theorem~\ref{thm:mod4-stage2}) prevent middle closure across all fixed-period Base-10 conduits?
@@ -623,22 +630,25 @@ Does every base $b \ge 2$ possessing an outer carry transducer $\A_{b,p,\sigma}$
 \begin{thebibliography}{99}
 
 \bibitem{Brousseau1969}
-A.~Brousseau, \emph{Palindromes by addition}, Mathematics Magazine \textbf{42} (1969), 192--195.
+Brother~A.~Brousseau, \emph{Palindromes by addition in base two}, Mathematics Magazine \textbf{42} (1969), no.~5, 254--256.
 
 \bibitem{Duncan1939}
-D.~C.~Duncan, \emph{Sufficient conditions for a base-2 reverse-and-add non-palindrome}, Amer. Math. Monthly \textbf{46} (1939), 455.
+D.~C.~Duncan, \emph{Sujet d'\'etude n$^\circ$~74}, Sphinx (Bruxelles) \textbf{9} (1939), 91--92.
 
 \bibitem{Harborth1973}
-H.~Harborth, \emph{On palindromes}, Mathematics Magazine \textbf{46} (1973), 96--99.
+H.~Harborth, \emph{On palindromes}, Mathematics Magazine \textbf{46} (1973), no.~2, 96--99.
 
-\bibitem{Hughes2026}
-T.~B.~Hughes, \emph{Base-6 Lychrel numbers via period-12 carry conduits} (Nov.~2026) and \emph{Base-10 carry-conduit obstructions}, PALOMAR-2026-12-09-000052 (Dec.~2026).
+\bibitem{Hughes2026a}
+T.~B.~Hughes, \emph{Two infinite families of base-6 Lychrel numbers: Carry proofs and six-orbit counts}, Math Discoveries / Zenodo, DOI: \href{https://doi.org/10.5281/zenodo.24706996}{10.5281/zenodo.24706996}, Palomar \texttt{PALOMAR-2026-11-22-000028} (Nov.~2026).
+
+\bibitem{Hughes2026b}
+T.~B.~Hughes, \emph{Carry-transducer no-go theorems for base-10 multi-run Lychrel templates}, Math Discoveries / Palomar \texttt{PALOMAR-2026-12-09-000052} (Dec.~2026).
 
 \bibitem{Kusayama2026}
-Y.~Kusayama, \emph{Constructive Lychrel templates in base~20 and base-6 BFS bounds}, Preprint (2026).
+Y.~Kusayama, \emph{\texttt{lychrel-self-similar}: Finite-state-machine search for self-similar Lychrel families}, GitHub repository \url{https://github.com/dew-web/lychrel-self-similar} (Oct.~2026).
 
 \bibitem{Seal1996}
-D.~Seal, \emph{Palindromic sums in bases $11$, $17$, and $26$}, Technical Note (1996).
+D.~Seal, \emph{Self-similar reverse-and-add sequences in bases $11$, $17$, $20$, and $26$}, Usenet \texttt{rec.puzzles} (Jan.~1996); archived on \texttt{p196.org} and K.~S.~Brown's \emph{MathPages}.
 
 \bibitem{Sprague1961}
 R.~Sprague, \emph{Unterhaltsame Mathematik}, Vieweg, Braunschweig, 1961.
