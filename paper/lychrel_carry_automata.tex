@@ -46,13 +46,13 @@
 \begin{document}
 
 \begin{abstract}
-We develop a unified algebraic, symbolic-dynamical, and automated-verification theory for the base-$b$ reverse-and-add map $T_b(x) = x + \rev_b(x)$ via finite-state \emph{carry transducers} $\A_{b,p,\sigma}$ governing growing periodic outer-block templates. Our principal contributions are fivefold:
-(1)~\emph{Exact Mod-6 Classification at Period $p=2$}: we prove unconditionally for all $b \ge 4$ that $\A_{b,2,\sigma}$ has an injective-deterministic active core ($h=0$), is a finite acyclic graph (DAG) for every $b \equiv 4 \pmod 6$ (including Base~10), contains a unique isolated multi-digit cycle for every $b \equiv 1 \pmod 6$, and obeys an exact parity dichotomy separating even and odd bases;
-(2)~\emph{Universal Mersenne Conserved-Charge Law}: for every base $b \ge 2$, period $p \ge 1$, overflow schedule $\sigma$, and divisor $d \mid \gcd(b-1, 2^p - 1)$, we prove that a weighted carry-digit charge $\Phi_{\sigma,d}$ is strictly conserved on every edge of $\A_{b,p,\sigma}$ and vanishes at the root, yielding a sharp carry-selection rule $d \mid \rev_p(c_S)$ and proving unconditionally that whenever $b \equiv 1 \pmod{2^p - 1}$ no reachable complementary 1-digit carry wire exists across any of the $2^p - 1$ overflow schedules;
-(3)~\emph{Uniform Algebraic Induction for $b=2^k$}: we give a complete closed-form symbolic induction proving Lychrel existence for all $b=2^k$ ($k \ge 1$) with period $2k+2$;
-(4)~\emph{Automated Constructive Proofs Including Base~9 ($3^2 < 10$)}: using a coupled exact DFA-outer and depth-free Markovian-middle prover, we symbolically certify 19 bases for all $n \ge n_{\min}$ ($b \in \{2^1,\dots,2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146\}$), including the \emph{first constructive proof of Base~9} ($P=10, \Delta=2, L=46, |M|=7$), an open base smaller than Base~10, together with four additional previously open composite bases ($50, 77, 98, 146$);
-(5)~\emph{Positive-Entropy Subshift Atlas and Base-10/12 No-Go}: sweeping all $4{,}194{,}302$ Base-10 overflow schedules ($p=2\dots 22$) via exact Tarjan SCC and Perron--Frobenius analysis, we refute 15 periods unconditionally as finite DAGs, establish an exception-free Base-10 no-go for all $p \le 10$ and wire widths $1 \le k \le 19$, classify the Base-10 $p=8$ (\texttt{0xaa}) 1{,}104-node positive-entropy subshift ($\lambda_{\max} = 1.053304, k_{\min} = 20$) alongside positive-entropy subshifts in Base~5 and Base~6, refute Base~12 consecutively for $p=2\dots 13$, and discover the first clean Base-10 1-digit ($p=11, L=29$; $p=12, L=53$) and 9-digit periodic carry conduits.
-All constructive certificates and analytic theorems are independently audited by a zero-dependency trusted verification kernel and accompanied by a standalone Lean~4 formalization package.
+We develop a unified algebraic, symbolic-dynamical, and formally verified theory for the base-$b$ reverse-and-add map $T_b(x) = x + \rev_b(x)$ via finite-state \emph{carry transducers} $\A_{b,p,\sigma}$ governing growing periodic outer-block templates. Our principal contributions are sixfold:
+(1)~\emph{Exact Mod-6 Classification at Period $p=2$}: we prove unconditionally—with zero computer assistance—for all $b \ge 4$ that $\A_{b,2,\sigma}$ has an injective-deterministic active core ($h=0$), explicitly classify all sinks of $\C_b$ in closed form for all odd $b \ge 5$, prove $\A_{b,2,\sigma}$ is a finite acyclic graph (DAG) for every $b \equiv 4 \pmod 6$ (including Base~10), and prove it contains a unique isolated multi-digit cycle for every $b \equiv 1 \pmod 6$;
+(2)~\emph{Universal Mersenne Conserved-Charge Law \& Stage-2 Mod-4 Obstruction}: for every $b \ge 2$, $p \ge 1$, overflow schedule $\sigma$, and $d \mid \gcd(b-1, 2^p - 1)$, we prove a weighted carry-digit charge $\Phi_{\sigma,d}$ is strictly conserved on every edge of $\A_{b,p,\sigma}$, yielding sharp selection rules for complementary ($d \mid \rev_p(c_S)$) and symmetric ($d \mid \Delta_{\mathrm{out}} d_0$) 1-digit wires and an unconditional obstruction for all $b \equiv 1 \pmod{2^p - 1}$; we further prove unconditionally that for EVERY $b = 4k$ ($k \ge 2$), the Markovian Stage-2 middle-block automaton at $P=4, \Delta=1$ collapses to an exact 8-state dead-end graph with zero closures, narrowing $P=4, \Delta=1$ complementary templates to $b \equiv 2, 6 \pmod{12}$;
+(3)~\emph{Uniform Algebraic Induction for $b=2^k$}: we give a closed-form symbolic induction proving Lychrel existence for all $b=2^k$ ($k \ge 1$) with period $2k+2$;
+(4)~\emph{Automated Constructive Proofs Including Base~9 ($3^2 < 10$)}: proving $\Delta=1$ middle closure decidable in $\mathrm{PSPACE}$, we symbolically certify 19 bases for all $n \ge n_{\min}$ ($b \in \{2^1,\dots,2^{10}, 9, 11, 17, 20, 26, 50, 77, 98, 146\}$), including the \emph{first constructive proof of Base~9} ($P=10, \Delta=2, L=46, |M|=7$) and four additional previously open composite bases ($50, 77, 98, 146$);
+(5)~\emph{Positive-Entropy Subshift Atlas, Base-5/10/12 No-Go, and Z3 SMT Bounds}: sweeping all $4{,}194{,}302$ Base-10 schedules ($p=2\dots 22$), we refute 15 periods as finite DAGs, establish an exception-free Base-10 no-go for all $p \le 10$ and $1 \le k \le 19$, refute Base~12 for $p=2\dots 13$, prove an exact Base-5 1-digit no-go for all $p \le 14$ ($P \le 16$), and use bit-vector Z3 SMT to refute middle closures up to $|M| \le 30$ on all Base-10 $p=11, 12$ self-loops and $|M| \le 25$ on Base~3 ($p=8$) and Base~7 ($p=12$);
+(6)~\emph{Machine-Checked Lean~4 Kernel Proofs}: we compile a standalone, zero-Mathlib Lean~4 (\texttt{v4.14.0}) library with zero errors, zero warnings, zero \texttt{sorry}, and zero custom axioms, kernel-verifying BOTH the Universal Mersenne Conserved-Charge Law AND all 9 non-power-of-two proved bases ($9, 11, 17, 20, 26, 50, 77, 98, 146$) plus five powers of two ($2, 4, 8, 16, 32$) for all $n \ge 1$.
 \end{abstract}
 
 \maketitle
@@ -159,16 +159,56 @@ The unique entry from the root $r = (1,0,0,0,1)$ into $\C_b$ passes through $v_0
 To enter $v_0 = (0,0,1,0,1)$ from a state $u = (a, c_{S0}, c_{S1}, c_{P0}, c_{P1}) \in \C_b$, we need $c'_{S0} = 0, c'_{S1} = 1, c'_{P0} = 0, c'_{P1} = 1$, and $a' = 0$. From $a' = a_1 + b_1 + 1 - b c_{P1} = 0$ and $b_0 = a_1 + b_1 + c_{S1} - b$, we obtain $b_0 = 1 - c_{S1} \in \{0, 1\}$. Substituting into $b_0 \equiv -(2a + 1) \pmod b$ gives $2a \equiv -b_0 - 1 \pmod b$. When $b$ is even, $2a$ is even, forcing $b_0 = 1$ ($c_{S1} = 0, c_{S0} = 1$) and $2a \equiv -2 \pmod b$, so $a \in \{b-1, \frac{b}{2}-1\}$; checking the exact floor constraints $\lfloor(a+1)/b\rfloor = c_{P0}$ and $\lfloor(a+2)/b\rfloor = c'_{S0} = 0$ rules out $a = b-1$ (giving $c'_{S0} = 1$) and forces $a = \frac{b}{2}-1$ with $a_1 = \frac{b}{2}, b_1 = \frac{b}{2}+1$, which yields $a_1 + b_1 + 1 = b + 2 \neq b$ ($a' = 2 \neq 0$). Thus $\deg^-_{\C_b}(v_0) = 0$ for all even $b \ge 4$. When $b$ is odd, $2$ is invertible mod $b$, yielding the unique solution $a = (b-1)/2$ (with $b_0 = 0, c_{S1} = 1$), giving $\deg^-_{\C_b}(v_0) = 1$. Conversely, entering $\ell_0 = (0,1,0,0,1)$ from $\C_b$ requires $2a \equiv -b_0 \pmod b$ with $a + b_0 + 1 \ge b$ and $a + b_0 < b$, forcing $a + b_0 = b - 1$ and $2a \equiv a + 1 \pmod b$, hence $a \equiv 1$, $b_0 = b-2$, which only satisfies the $t=1$ carry balance when $b$ is even.
 \end{proof}
 
-\begin{lemma}[Mod-3 Conserved Charge at $p=2$]\label{lem:mod3}
-Whenever $b \equiv 1 \pmod 3$, the quantity
+\begin{lemma}[Mod-3 Conserved Charge and Exact Sink Classification at $p=2$]\label{lem:mod3}
+For every odd base $b \ge 5$, a non-loop vertex $u = (a, c_{S0}, c_{S1}, c_{P0}, c_{P1})$ with $c_{S0}+c_{S1} = c_{P0}+c_{P1} = 1$ is active ($\deg^+_{\A}(u) \ge 1$) if and only if
+\[
+  0 \le a \le \frac{b-1}{2} \quad (\text{when } c_{P0} = 0), \qquad\text{or}\qquad
+  \frac{b-1}{2} \le a \le b - 1 \quad (\text{when } c_{P0} = 1).
+\]
+Consequently, $\C_b$ has \emph{exactly two sinks} (active core vertices whose unique outgoing edge exits $\C_b \cup \mathcal{L}_b$), given in closed form by
+\begin{align*}
+  b \equiv 1 \pmod 4:\quad s_1 &= \Bigl(\tfrac{b-1}{4},\, 1,0,0,1\Bigr), & s_2 &= \Bigl(\tfrac{3b-3}{4},\, 0,1,1,0\Bigr), \\
+  b \equiv 3 \pmod 4:\quad s_1 &= \Bigl(\tfrac{b-3}{4},\, 0,1,0,1\Bigr), & s_2 &= \Bigl(\tfrac{3b-1}{4},\, 1,0,1,0\Bigr).
+\end{align*}
+Moreover, whenever $b \equiv 1 \pmod 3$, the charge
 \[
   \Phi(a, c_{S0}, c_{S1}, c_{P0}, c_{P1}) \;:=\; (a + c_{S0} - c_{P0}) \bmod 3
 \]
-is strictly invariant along every edge of $\A_{b,2,\texttt{0x2}}$. Moreover, $\Phi(v_1) \equiv 0$, $\Phi(\ell_0) \equiv 1$, and $\Phi(\ell_1) \equiv 2 \pmod 3$, while every sink of $\C_b$ for $b \equiv 1 \pmod 6$ carries $\Phi \in \{1, 2\}$.
+is strictly invariant along every edge of $\A_{b,2,\texttt{0x2}}$, satisfies $\Phi(v_1) \equiv 0$, $\Phi(\ell_0) \equiv 1$, $\Phi(\ell_1) \equiv 2 \pmod 3$, and for every $b \equiv 1 \pmod 6$ satisfies $\{\Phi(s_1), \Phi(s_2)\} = \{1, 2\} \pmod 3$.
 \end{lemma}
 
 \begin{proof}
-This is the $p=2, d=3$ specialization of Theorem~\ref{thm:mersenne} below (with $2^1 c_{S0} + c_{S1} - 2^1 c_{P0} - c_{P1} \equiv c_{S0} - c_{P0} \pmod 3$ on $\C_b$ where $c_{S0}+c_{S1} = c_{P0}+c_{P1} = 1$). Evaluating explicitly: $\Phi(v_1) = (b-3) + 0 - 1 \equiv 1 - 1 = 0 \pmod 3$; $\Phi(\ell_0) = 0 + 1 - 0 = 1$; $\Phi(\ell_1) = (b-1) + 0 - 1 \equiv -1 \equiv 2 \pmod 3$.
+Invariance of $\Phi$ is the $p=2, d=3$ specialization of Theorem~\ref{thm:mersenne} below (since $2 c_{S0} + c_{S1} - 2 c_{P0} - c_{P1} \equiv c_{S0} - c_{P0} \pmod 3$ on $\C_b$ where $c_{S0}+c_{S1}=c_{P0}+c_{P1}=1$), and direct substitution gives $\Phi(v_1) = (b-3)+0-1 \equiv 0$, $\Phi(\ell_0) = 1$, and $\Phi(\ell_1) = (b-1)+0-1 \equiv 2 \pmod 3$.
+
+For odd $b \ge 5$, recall from Lemma~\ref{lem:core} that at $u = (a, c_{S0}, c_{S1}, c_{P0}, c_{P1}) \notin \mathcal{L}_b$, the unique candidate $b_0 \in \{0,\dots,b-1\}$ for each $c'_{P0} \in \{0,1\}$ is $b_0 = (-2a - c'_{P0} - 1) \bmod b$, so $a + b_0 + c'_{P0} \equiv -(a+1) \pmod b$. Evaluating the integer sum $S := a + b_0 + c'_{P0} \in [0, 2b-1]$:
+\begin{itemize}
+  \item If $a \le \frac{b-1}{2}$ (and $a + c'_{P0} > 0$, excluding $\ell_0$), then $2a + c'_{P0} + 1 \le b$, so $b_0 = b - 1 - 2a - c'_{P0}$ and $S = b - 1 - a < b$, matching $c_{P0} = 0$ and failing $c_{P0} = 1$ (except at the boundary $a = \frac{b-1}{2}, c'_{P0} = 1$, where $b_0 = b-1$ gives $S = \frac{3b-1}{2} \ge b$, matching $c_{P0} = 1$).
+  \item If $a \ge \frac{b+1}{2}$, then $b < 2a + c'_{P0} + 1 \le 2b$, so $b_0 = 2b - 1 - 2a - c'_{P0}$ and $S = 2b - 1 - a \ge b$, matching $c_{P0} = 1$ and failing $c_{P0} = 0$.
+\end{itemize}
+Checking the $t=1$ carry balance confirms every vertex in those two intervals has an outgoing edge with $c'_{P0} + c'_{P1} = c'_{S0} + c'_{S1} = 1$, proving the exact alive intervals.
+
+A core vertex $u \in \C_b$ is a sink iff $\deg^+_{\C_b}(u) = 0$ (and $u$ has no edge into $\mathcal{L}_b$). By the exact digit-complement symmetry $(a, c_{S0}, c_{P0}) \mapsto (b-1-a, 1-c_{S0}, 1-c_{P0})$ of $\A_{b,2,\texttt{0x2}}$, it suffices to classify sinks with $c_{P0} = 0, c_{P1} = 1$ (so $0 \le a \le \frac{b-1}{2}$). For any outgoing edge to land in $\C_b$, its target must satisfy $c'_{P0} + c'_{P1} = 1$, leaving exactly two branches. For $0 \le a < \frac{b-1}{2}$ (excluding $\ell_0$), these two branches yield:
+\begin{enumerate}
+  \item \emph{Branch $c'_{P0} = 1, c'_{P1} = 0$}: $b_0 = b - 2 - 2a$, $a_1 = b - 1 - a$, $b_1 = b - 2 - a + c_{S0}$, giving $a' = b_0 - c_{S1} = b - 3 - 2a + c_{S0}$. By the alive interval for $c'_{P0} = 1$, this target lies in $\C_b$ iff $a' \ge \frac{b-1}{2}$, i.e., $4a \le b - 5 + 2 c_{S0}$.
+  \item \emph{Branch $c'_{P0} = 0, c'_{P1} = 1$}: $b_0 = b - 1 - 2a$, $a_1 = b - 1 - a$, $b_1 = b - 1 - a + c_{S0}$, giving $a' = b_0 - c_{S1} + 1 = b - 1 - 2a + c_{S0}$. By the alive interval for $c'_{P0} = 0$, this target lies in $\C_b$ iff $a' \le \frac{b-1}{2}$, i.e., $4a \ge b - 1 + 2 c_{S0}$.
+\end{enumerate}
+At the boundary $a = \frac{b-1}{2}$, Branch~2 yields $b_0 = 0$, $a_1 = \frac{b-1}{2}$, $b_1 = \frac{b-1}{2} + c_{S0}$, and $a' = c_{S0} \in \{0, 1\} \le \frac{b-1}{2}$ (alive in $\C_b$ for all odd $b \ge 5$).
+Thus the two live regions $4a \le b - 5 + 2c_{S0}$ and $4a \ge b - 1 + 2c_{S0}$ are disjoint, and both branches fail simultaneously if and only if $4a$ falls strictly inside the width-$3$ integer gap
+\[
+  b - 5 + 2 c_{S0} \;<\; 4a \;<\; b - 1 + 2 c_{S0}.
+\]
+Because $b$ is odd, the only even integer in this open interval is $b - 3 + 2 c_{S0}$, forcing $4a = b - 3 + 2 c_{S0}$:
+\begin{itemize}
+  \item If $b \equiv 1 \pmod 4$, divisibility by $4$ uniquely forces $c_{S0} = 1$ and $a = \frac{b-1}{4}$, yielding $s_1 = (\frac{b-1}{4}, 1,0,0,1)$ and its complement $s_2 = (\frac{3b-3}{4}, 0,1,1,0)$.
+  \item If $b \equiv 3 \pmod 4$, divisibility by $4$ uniquely forces $c_{S0} = 0$ and $a = \frac{b-3}{4}$, yielding $s_1 = (\frac{b-3}{4}, 0,1,0,1)$ and its complement $s_2 = (\frac{3b-1}{4}, 1,0,1,0)$.
+\end{itemize}
+
+Finally, evaluate $\Phi(s_1)$ and $\Phi(s_2)$ modulo $3$ for all $b \equiv 1 \pmod 6$:
+\begin{itemize}
+  \item If $b = 12m + 1$ ($b \equiv 1 \pmod 4$): $\Phi(s_1) = 3m + 1 - 0 \equiv 1 \pmod 3$ and $\Phi(s_2) = 9m + 0 - 1 \equiv 2 \pmod 3$.
+  \item If $b = 12m + 7$ ($b \equiv 3 \pmod 4$): $\Phi(s_1) = (3m+1) + 0 - 0 \equiv 1 \pmod 3$ and $\Phi(s_2) = (9m+5) + 1 - 1 \equiv 2 \pmod 3$.
+\end{itemize}
+In EVERY case $b \equiv 1 \pmod 6$, $\{\Phi(s_1), \Phi(s_2)\} = \{1, 2\} \pmod 3$, strictly disjoint from $\Phi(v_1) \equiv 0 \pmod 3$.
 \end{proof}
 
 \begin{theorem}[Exact Mod-6 Period-2 Classification]\label{thm:mod6}
@@ -265,6 +305,61 @@ Set $d = 2^p - 1 = \gcd(b-1, 2^p - 1)$ in Corollary~\ref{cor:selection}. There i
 In base $b = 2^k$, no reachable complementary 1-digit carry wire exists at any outer period $p$ dividing $k$ (since $2^p - 1 \mid 2^k - 1 = b - 1$).
 \end{corollary}
 
+\begin{corollary}[Symmetric 1-Digit Wire Selection Rule]\label{cor:sym-wire}
+Every reachable symmetric 1-digit self-loop ($w_{L,t} = w_{R,t} = d_t$ with $c_{S,t} = c_{P,t}$ and $d_{t+1} \equiv 2 d_t \pmod{b-1}$) of $\A_{b,p,\sigma}$ satisfies
+\[
+  d \;\Big|\; \Delta_{\mathrm{out}} \cdot d_0, \qquad \text{for every } d \mid \gcd(b - 1,\, 2^p - 1),
+\]
+where $\Delta_{\mathrm{out}} = |\sigma|$ and $d_0$ is the wire digit at phase $0$. In particular, whenever $\gcd(d, \Delta_{\mathrm{out}}) = 1$, every reachable symmetric 1-digit wire digit must satisfy $d \mid d_0$.
+\end{corollary}
+
+\begin{proof}
+At a symmetric 1-digit self-loop, $c_{S,t} - c_{P,t} = 0$ identically for all $t$, and the digit emitted into slot $s(t)$ at overflow phase $t \in \sigma$ is $d_{t+1 \bmod p} \equiv 2^{t+1} d_0 \pmod d$ (since $d \mid b - 1$). Multiplying by $2^{p-1-t}$ gives $2^{p-1-t} \cdot 2^{t+1} d_0 = 2^p d_0 \equiv d_0 \pmod d$ at EVERY overflow phase $t \in \sigma$. Summing over the $\Delta_{\mathrm{out}} = |\sigma|$ overflow phases in~\eqref{eq:phi} yields $\Phi_{\sigma,d} \equiv \Delta_{\mathrm{out}} d_0 \equiv 0 \pmod d$.
+\end{proof}
+
+\subsection*{Stage-2 Obstruction: The Mod-4 Eight-State Theorem at \texorpdfstring{$P = 4, \Delta = 1$}{P = 4, Delta = 1}}
+
+Theorem~\ref{thm:mod6} shows that 1-digit complementary outer conduits at period $p=2$ exist only when $b \equiv 0, 2 \pmod 6$. Remarkably, a second pure-algebraic obstruction acts directly on the \emph{Stage-2 middle-block automaton} for every base divisible by~$4$.
+
+\begin{theorem}[Stage-2 Mod-4 Eight-State Obstruction]\label{thm:mod4-stage2}
+For EVERY base $b = 4k$ ($k \ge 2$) and either complementary 1-digit carry wire at $p = 2, P = 4, \Delta = 1$ ($\sigma = \{1, 3\}$), the inward Markovian Stage-2 middle-block automaton has \textbf{exact size $8$} (maximum depth $2$ modulo the trivial wire-padding self-loop at the root), zero outgoing edges from depth $2$, and zero even or odd center closures across all $8$ states. Consequently, NO complementary 1-digit carry-conduit Lychrel template of period $P = 4$ and growth $\Delta = 1$ exists in ANY base $b \equiv 0 \pmod 4$ ($b \ge 8$) for ANY middle length $|M| \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Under the exact digit-complement involution $x \mapsto b-1-x$, $c \mapsto 1-c$, the two complementary wire phases $c_R = (1,0,1,0), c_L = (0,1,0,1)$ (Case~A) and $c_R = (0,1,0,1), c_L = (1,0,1,0)$ (Case~B) are isomorphic; we prove Case~A. Scanning a candidate middle block $M_0$ inward from the outermost pair, a Stage-2 Markovian state is $s = (c_L, c_R; a_{\mathrm{in}}, b_{\mathrm{req}}) \in \{0,1\}^4 \times \{0,1\}^4 \times \{0,\dots,b-1\}^2$, where $a_{\mathrm{in}}$ is the shifted digit from phase $t=1$ entering phase $t=2$, and $b_{\mathrm{req}}$ is the right digit required to exit phase $t=3$ (matching $b_0$ of the outer pair, or $w_{R,0} = b-1$ at depth $0$). Choosing an inward pair $(a_0, b_0)$ and inner carries $c'_L \in \{0,1\}^4$ propagates through $S_0 = a_0 + b_0$, $b_1 = (S_0 + c_{R,0}) \bmod b$, $a_1 = S_0 + c'_{L,0} - c_{L,0} b$, $S_1 = a_1 + b_1$, $b'_1 = (S_1 + c_{R,1}) \bmod b$, $a'_1 = S_1 + c'_{L,1} - c_{L,1} b$, $S_2 = a_{\mathrm{in}} + b'_1$, $b'_2 = (S_2 + c_{R,2}) \bmod b$, $a'_2 = S_2 + c'_{L,2} - c_{L,2} b$, and $S_3 = a'_2 + b'_2$, requiring $(S_3 + c_{R,3}) \bmod b = b_{\mathrm{req}}$ and $S_3 + c'_{L,3} - c_{L,3} b = a_0$.
+
+\smallskip
+\noindent\emph{Step 1 (Depth $0 \to 1$ from root $s_0 = ((0,1,0,1),(1,0,1,0);\, 0, 4k-1)$).}
+At $t=3$ ($c_{R,3}=0, c_{L,3}=1$), $S_3 \equiv 4k-1 \pmod{4k}$ with $S_3 \le 8k-2$ forces $S_3 = 4k-1$, $c'_{L,3} = 1$, and $a_0 = 0$. At $t=2$ ($a_{\mathrm{in}}=0, c_{L,2}=0, c_{R,2}=1$), either:
+\begin{itemize}
+  \item $b'_1 = 4k-1$ (giving $b'_2 = 0, a'_2 = 4k-1, c'_{L,2}=0$): at $t=1$, $S_1 = 4k-1$ arises either from $b_0 = 4k-1$ (producing the trivial wire-padding self-loop $s_0 \to s_0$) or from $b_0 = 2k-1$ (forcing $c'_{L,0}=0, c'_{L,1}=1$, giving the single live child $s_{1B} = ((0,1,0,1),(0,0,1,0);\, 0, 2k-1)$); or
+  \item $b'_1 \le 4k-2$ (giving $b'_2 = b'_1 + 1, a'_2 = b'_1 + c'_{L,2}$): then $2b'_1 + 1 + c'_{L,2} = 4k-1$ forces $c'_{L,2}=0, b'_1 = 2k-1$. Since $c_{L,1}=1$, $S_1 = 6k-1$ is forced, whence $2b_0 + 1 + c'_{L,0} = 6k-1$ forces $c'_{L,0}=0$ and $b_0 = 3k-1$, yielding two children $s_{1A}, s_{1C}$ with $c_L = (0, c'_{L,1}, 0, 1)$, $c_R = (0,1,0,0)$, $a_{\mathrm{in}} = 2k-1+c'_{L,1}$, $b_{\mathrm{req}} = 3k-1$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Step 2 ($s_{1A}, s_{1C}$ are dead ends).}
+From $s_{1A}, s_{1C}$, phase $t=3$ ($c_{R,3}=0, c_{L,3}=1, b_{\mathrm{req}}=3k-1$) forces $S_3 = 7k-1$ (as $S_3 = 3k-1$ fails $S_3 + c'_{L,3} \ge 4k$), so $a_0 \ge 3k-1$. At $t=2$ ($c_{L,2}=c_{R,2}=0$), $2S_2 + c'_{L,2} = 7k-1$ forces $c'_{L,2}=1$ and $2S_2 = 7k-2$, which is immediately impossible for odd $k$. For even $k$, $S_2 = \frac{7}{2}k - 1$ gives $b'_1 = S_2 - a_{\mathrm{in}} \le \frac{3}{2}k$, whereas $t=0$ ($c_{L,0}=c_{R,0}=0$) gives $S_0 \ge a_0 \ge 3k-1$ so $S_1 = 2S_0 + c'_{L,0} \ge 6k-2$ and $b'_1 = S_1 + 1 - 4k \ge 2k-1$; this contradicts $b'_1 \le \frac{3}{2}k$ for all $k \ge 4$ (and at $k=2$, $b'_1 = 3$ forces $S_1 = 10 \ge 8$, contradicting $c_{L,1}=0$ on $s_{1A}$, while $s_{1C}$ has $b'_1 = 2 < 3$).
+
+\smallskip
+\noindent\emph{Step 3 (Depth $1 \to 2$ from $s_{1B}$ and universal depth-$2$ collapse).}
+From $s_{1B}$, $t=3$ ($b_{\mathrm{req}}=2k-1, c_{L,3}=1$) forces $S_3 = 6k-1$ and $a_0 = 2k-1+c'_{L,3}$. Then $t=2$ forces $c'_{L,2}=0, b'_1 = 3k-1$; $t=1$ forces $S_1 = 7k-1$ and $a'_1 = 3k-1+c'_{L,1}$; and $t=0$ gives $2S_0 + c'_{L,0} = 7k-1$, uniquely determining $c'_{L,0} = 1 - (k \bmod 2)$, $S_0 = \lfloor \frac{7k-1}{2}\rfloor$, and $b_0 = \lfloor\frac{3k+1}{2}\rfloor - c'_{L,3}$. This yields exactly $4$ depth-$2$ states (indexed by $(c'_{L,1}, c'_{L,3}) \in \{0,1\}^2$) with $c_{L,2}=c_{R,2}=0$, $c_{R,3}=1$, $a_{\mathrm{in}} \in \{3k-1, 3k\}$, and $b_{\mathrm{req}} = \lfloor\frac{3k+1}{2}\rfloor - c_{L,3}$.
+
+From ANY of these $4$ depth-$2$ states, phase $t=2$ ($c_{L,2}=c_{R,2}=0$) forces $S_2 = a_{\mathrm{in}} + b'_1 \ge 3k-1$ and $S_2 < 4k$, so $a'_2, b'_2 \ge 3k-1$ and hence $S_3 = a'_2 + b'_2 \ge 6k-2$.
+\begin{itemize}
+  \item If $c_{L,3} = 0$: we require $S_3 + c'_{L,3} < 4k$, immediately contradicting $S_3 \ge 6k-2 > 4k$.
+  \item If $c_{L,3} = 1$: since $S_3 + 1 \ge 6k-1 > 4k$ and $(S_3+1) \bmod 4k = b_{\mathrm{req}} = \lfloor\frac{3k+1}{2}\rfloor - 1$, we must have $S_3 + 1 = 4k + b_{\mathrm{req}} \le 4k + \frac{3k-1}{2} = \frac{11k-1}{2}$. Comparing lower and upper bounds gives $6k - 1 \le \frac{11k-1}{2} \iff k \le 1$, a contradiction for EVERY $k \ge 2$!
+\end{itemize}
+Thus all $4$ depth-$2$ states have zero outgoing edges, establishing the exact $8$-state graph $\{s_0, s_{1A}, s_{1B}, s_{1C}\} \cup S_2$.
+
+\smallskip
+\noindent\emph{Step 4 (Zero even or odd center closures across all $8$ states).}
+Even closure requires $c_{L,0}=c_{R,0}$, $c_{L,1}=c_{R,1}$, and $2 a_{\mathrm{in}} + c_{R,2} < 4k$ (when $c_{L,2}=0$): $s_0, s_{1A}, s_{1B}$ fail $c_{L,t}=c_{R,t}$ ($t \in \{0,1\}$), while $s_{1C}$ ($a_{\mathrm{in}}=2k$) and the surviving depth-$2$ state ($a_{\mathrm{in}}=3k$) satisfy $2a_{\mathrm{in}} \ge 4k$, contradicting $c_{L,2}=0$. Odd closure (center digit $m_0$) fails identically: on $s_0$, $m_1 = 2m_0 + 1$ is odd, $m'_1 = 2m_1 - 4k$ is even, and $t=3$ forces $2m'_1 + 1 = 4k-1 \implies m'_1 = 2k-1$ (odd), contradiction; on $s_{1A}, s_{1C}$, $c_{L,0}=0 \implies m_0 < 2k$ contradicts $m_0 = a'_3 \ge 3k-1$; on $s_{1B}$, $m_0 < 2k$ forces $m_0 = 2k-1$, giving $m'_1 = 4k-4, S_3 = 8k-7$ whose inner carry $c_{3m}=1$ forces $a'_3 = 2k \neq m_0$; and on all $4$ depth-$2$ states, $S_2 = a_{\mathrm{in}} + m'_1 \ge 3k-1$ triggers the exact same $S_3 \ge 6k-2$ contradiction as Step~3.
+\end{proof}
+
+\begin{corollary}[Exact Mod-12 Selection Law for $P = 4, \Delta = 1$]\label{cor:mod12}
+Combining Theorems~\ref{thm:mod6} and~\ref{thm:mod4-stage2}, a complementary 1-digit carry-conduit Lychrel template of period $P = 4$ and growth $\Delta = 1$ in base $b \ge 4$ can exist ONLY when $b \equiv 2 \text{ or } 6 \pmod{12}$. (Empirically across $b \le 254$, all four discovered $P=4$ templates lie in the sub-class $b \equiv 2 \pmod{24}$: $b = 26, 50, 98, 146$.)
+\end{corollary}
+
 % =============================================================================
 \section{Theorem 3: Uniform Symbolic Induction for All \texorpdfstring{$b = 2^k$}{b = 2\textasciicircum k}}
 % =============================================================================
@@ -310,11 +405,25 @@ We track all $2k+2$ steps uniformly via affine-linear digit expressions in $(h, 
 
 Given a reachable 1-digit complementary wire self-loop in $\A_{b, p_{\mathrm{out}}, \sigma}$ with outer block $(P_0, S_0)$ of length $L$, finding a closing middle block $M$ of period $P = m \cdot p_{\mathrm{out}}$ reduces to a finite-state search in the \emph{Markovian middle graph} $\mathcal{M}$:
 
-\begin{proposition}[Decidability and PSPACE Characterization at $\Delta = 1$]\label{prop:pspace}
-For fixed $(b, P, \sigma)$ with $\Delta = 1$ (wire growth $+1$ per half per period), closing a complementary wire $(w_L, w_R)$ with a middle block of length $|M| \le M_{\max}$ is decidable in $\mathrm{PSPACE}$ (and in exact linear time in the reachable Markovian state graph of size $\le b^{|M|} \cdot 2^{2P}$), because inward expansion from the wire-middle interface $(c_R, c_M)$ is purely Markovian and depth-free: a state is solely the $P$-phase carry boundary vector $(c_{\mathrm{in}}, c_{\mathrm{out}}) \in \{0,1\}^{2P}$, and closure occurs iff the path hits a valid center reflection $(c_{\mathrm{in}} = c_{\mathrm{out}})$ with non-palindromic outer/wire invariants.
+\begin{proposition}[Unbounded-$|M|$ Decidability and $\mathrm{PSPACE}$ Upper Bound]\label{prop:pspace}
+For ANY fixed base $b \ge 2$, full period $P \ge 2$, and reachable 1-digit outer carry conduit $(c_R, c_M)$ with overflow schedule $\sigma \subseteq \{0,\dots,P-1\}$ of even cardinality $|\sigma| = 2\Delta \ge 2$, deciding whether there exists a closing middle block $M$ of \emph{arbitrary} finite length $|M| \ge 0$ is unconditionally \textbf{decidable}, lies in $\mathrm{PSPACE}$ in the input size $(P, \log b)$, and runs in exact linear time in the reachable Stage-2 Markovian state graph $\mathcal{M}_{b,P,\sigma}$ of size
+\[
+  |V(\mathcal{M}_{b,P,\sigma})| \;\le\; (\Delta + 1)\, 2^{2P}\, b^{4\Delta}
+\]
+(collapsing to $\le 2^{2P} b^2$ at $\Delta = 1$ with $P - 1 \in \sigma$).
 \end{proposition}
 
-Our coupled C prover (\texttt{theory/dfa\_full\_prover.c}) combines exact Tarjan SCC discovery of outer carry conduits with depth-free BFS over the Markovian middle graph. It rediscovers all three of Seal's (1996) sporadic bases ($11, 17, 26$) in $< 0.07\,\mathrm{s}$ and discovers \textbf{six non-power-of-two bases}, including \textbf{Base~9 ($3^2 < 10$)}—the first base smaller than $10$ proved outside $\{2, 4, 6, 8\}$—and four additional previously open composite bases ($50, 77, 98, 146$).
+\begin{proof}
+Scan a candidate middle block $M^{(0)}$ inward from its two wire--middle interfaces one mirror digit pair $(x_i, y_i) = (M^{(0)}_i, M^{(0)}_{|M|-1-i})$ at a time ($i = 0, 1, \dots, \lfloor |M|/2 \rfloor - 1$). Propagating $(x_i, y_i)$ through all $P$ phases of $T_b^P$ requires only:
+\begin{enumerate}
+  \item the $2P$-bit carry boundary vector $(c_L, c_R) \in \{0,1\}^{2P}$ passing across depth $i$ on the left and right halves of the middle block;
+  \item the $k_{\mathrm{int}} \le 2\Delta$ overflow-shift digit registers $x_{\mathrm{sh}} \in \{0,\dots,b-1\}^{k_{\mathrm{int}}}$ carrying shifted digits from each internal overflow phase $t \in \sigma \setminus \{P-1\}$ into phase $t+1$ (at depth $0$, initialized from the wire sequence $w_L$); and
+  \item two $\Delta$-digit shift-history FIFO buffers $(x_{\mathrm{hist}}, y_{\mathrm{hist}}) \in \{0,\dots,b-1\}^{2\Delta}$ (plus the transient boundary tag $\min(i,\Delta) \in \{0,\dots,\Delta\}$ for $i < \Delta$) storing the $\Delta$ most recently chosen outer pairs so that the period-$P$ self-similarity requirement $M^{(P)}_{i+\Delta} = M^{(0)}_i$ and $M^{(P)}_{|M|-1-i-\Delta} = M^{(0)}_{|M|-1-i}$ is enforced purely locally at every inward step.
+\end{enumerate}
+Because all three components lie in a finite state space of size at most $(\Delta+1)\,2^{2P}\,b^{4\Delta}$ independent of $|M|$, inward expansion defines a finite directed graph $\mathcal{M}_{b,P,\sigma}$ with a unique root $s_0$ determined by $(w_L, w_R, c_R, c_M)$. A closing middle block of length $2d$ (even) or $2d+1$ (odd) exists iff there is a directed walk of length $d$ in $\mathcal{M}_{b,P,\sigma}$ from $s_0$ to a state $s$ admitting a valid center-reflection closure (an even reflection $c_{L,t} = c_{R,t}$ across the symmetry axis, or an odd center digit $m_0 \in \{0,\dots,b-1\}$, whose final shifted outputs match $(x_{\mathrm{hist}}, y_{\mathrm{hist}})$). Exhaustive graph traversal (BFS) therefore decides existence for \emph{unbounded} $|M| \ge 0$ in time linear in $|V(\mathcal{M}_{b,P,\sigma})|$. Moreover, since $2\Delta \le P$, each state occupies $O(P + \Delta\log b) = O(P\log b)$ bits and each transition is checkable in polynomial time; nondeterministic reachability from $s_0$ to an accepting state using a binary step counter up to $|V(\mathcal{M}_{b,P,\sigma})|$ uses $O(P\log b)$ space, placing the problem in $\mathrm{NPSPACE} = \mathrm{PSPACE}$ by Savitch's theorem.
+\end{proof}
+
+Our coupled C prover (\texttt{theory/dfa\_full\_prover.c}) combines exact Tarjan SCC discovery of outer carry conduits with depth-free BFS over the Markovian middle graph $\mathcal{M}_{b,P,\sigma}$. It rediscovers all three of Seal's (1996) sporadic bases ($11, 17, 26$) in $< 0.07\,\mathrm{s}$ and discovers \textbf{six non-power-of-two bases}, including \textbf{Base~9 ($3^2 < 10$)}—the first base smaller than $10$ proved outside $\{2, 4, 6, 8\}$—and four additional previously open composite bases ($50, 77, 98, 146$).
 
 \begin{theorem}[Constructive Proof of Base~9, $b = 3^2 < 10$]\label{thm:base9}
 In base $b = 9$, define the 46-digit prefix $P_9$, 7-digit middle $M_9$, and 46-digit suffix $S_9$ by
@@ -327,34 +436,35 @@ For every integer $n \ge 1$, the word $W_9(n) = P_9 \cdot 8^n \cdot M_9 \cdot 0^
 \end{theorem}
 
 \begin{proof}
-Symbolic block reverse-and-add over $W_9(n)$ for arbitrary $n \ge 1$ executes 10 exact phases with overflow schedule $\sigma = \{3, 4, 8, 9\}$ (four overflows total, shifting wire length by $+2$ per half), wire carries $(c_R, c_M) = (0, 1)$ at steps $1$--$4$ and $6$--$9$ and $(1, 0)$ at steps $5$ and $10$, and strictly complementary wires $(8, 0) \leftrightarrow (0, 8)$ guaranteeing non-palindromicity at every intermediate step. The entire 10-step transition is audited independently in $<0.01\,\mathrm{s}$ by our zero-dependency kernel \texttt{formal/verify\_kernel.py} (which verifies all $n \ge 1$ symbolically and cross-checks $n=1$ in exact integer arithmetic).
+Symbolic block reverse-and-add over $W_9(n)$ for arbitrary $n \ge 1$ executes 10 exact phases with overflow schedule $\sigma = \{3, 4, 8, 9\}$ (four overflows total, shifting wire length by $+2$ per half), wire carries $(c_R, c_M) = (0, 1)$ at steps $1$--$4$ and $6$--$9$ and $(1, 0)$ at steps $5$ and $10$, and strictly complementary wires $(8, 0) \leftrightarrow (0, 8)$ guaranteeing non-palindromicity at every intermediate step. The entire 10-step symbolic transition is machine-checked both by our zero-dependency Python kernel \texttt{formal/verify\_kernel.py} ($<0.01\,\mathrm{s}$) and inside the \textbf{Lean~4 (\texttt{v4.14.0}) kernel} as theorem \texttt{Lychrel.base9\_is\_lychrel} (\texttt{0 sorry}, pure kernel \texttt{by decide}).
 \end{proof}
 
-Table~\ref{tab:19bases} summarizes all 19 bases symbolically certified in the artifact \texttt{verified\_proof\_certificates.json} (under \texttt{theory/results/}).
+Table~\ref{tab:19bases} summarizes all 19 symbolically certified bases (archived in \texttt{theory/results/} as \texttt{verified\_proof\_certificates.json}), including \textbf{14 bases} (100\% of our 9 non-power-of-two bases plus $b = 2, 4, 8, 16, 32$) formally proved inside the Lean~4 (\texttt{v4.14.0}) kernel with zero \texttt{sorry}.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete catalog of 19 bases symbolically proved for all $n \ge n_{\min}$ and audited zero-trust by \texttt{formal/verify\_kernel.py}.}
+\caption{Complete catalog of 19 bases symbolically proved for all $n \ge n_{\min}$ and audited zero-trust by \texttt{formal/verify\_kernel.py} and Lean~4 (\texttt{v4.14.0}, 14 bases kernel-verified by \texttt{decide}, 0 \texttt{sorry}).}
 \label{tab:19bases}
 \small
-\begin{tabular}{@{}rllrrrrl@{}}
+\begin{tabular}{@{}rllrrrrlc@{}}
 \toprule
-Base $b$ & Factorization & Provenance & Period $P$ & $\Delta$ & $L$ & $|M|$ & Threshold \\
+Base $b$ & Fact. & Provenance & $P$ & $\Delta$ & $L$ & $|M|$ & Threshold & Lean~4 \\
 \midrule
-$2$      & $2^1$       & Classical (Duncan/Sprague) & $4$  & $1$ & $2$  & $3$  & $n \ge 1$ \\
-$4$      & $2^2$       & Theorem~\ref{thm:pow2}     & $6$  & $1$ & $2$  & $3$  & $n \ge 1$ \\
-$8$      & $2^3$       & Theorem~\ref{thm:pow2}     & $8$  & $1$ & $2$  & $3$  & $n \ge 1$ \\
-$16\dots 1024$ & $2^4\dots 2^{10}$ & Theorem~\ref{thm:pow2} (7 bases) & $10\dots 22$ & $1$ & $2$ & $3$ & $n \ge 1$ \\
+$2$      & $2^1$       & Classical (Duncan/Sprague) & $4$  & $1$ & $2$  & $3$  & $n \ge 1$ & \checkmark \\
+$4$      & $2^2$       & Theorem~\ref{thm:pow2}     & $6$  & $1$ & $2$  & $3$  & $n \ge 1$ & \checkmark \\
+$8$      & $2^3$       & Theorem~\ref{thm:pow2}     & $8$  & $1$ & $2$  & $3$  & $n \ge 1$ & \checkmark \\
+$16, 32$ & $2^4, 2^5$  & Theorem~\ref{thm:pow2}     & $10, 12$ & $1$ & $2$ & $3$ & $n \ge 1$ & \checkmark \\
+$64\dots 1024$ & $2^6\dots 2^{10}$ & Theorem~\ref{thm:pow2} (5 bases) & $14\dots 22$ & $1$ & $2$ & $3$ & $n \ge 1$ & Thm.~\ref{thm:pow2} \\
 \midrule
-\textbf{9} & $\mathbf{3^2}$ & \textbf{New (Theorem~\ref{thm:base9}, $<10$!)} & \textbf{10} & \textbf{2} & \textbf{46} & \textbf{7} & $\mathbf{n \ge 1}$ \\
-$11$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $7$  & $42$ & $n \ge 1$ \\
-$17$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $28$ & $20$ & $n \ge 2$ \\
-$20$     & $2^2\cdot 5$ & Kusayama (2026) / auto-proved & $8$  & $1$ & $91$ & $27$ & $n \ge 1$ \\
-$26$     & $2\cdot 13$ & Seal (1996), auto-rediscovered & $4$  & $1$ & $8$  & $4$  & $n \ge 1$ \\
-\textbf{50}  & $\mathbf{2\cdot 5^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{36} & \textbf{9}  & $\mathbf{n \ge 1}$ \\
-\textbf{77}  & $\mathbf{7\cdot 11}$  & \textbf{New (auto-proved, odd)} & \textbf{6} & \textbf{1} & \textbf{4}  & \textbf{51} & $\mathbf{n \ge 1}$ \\
-\textbf{98}  & $\mathbf{2\cdot 7^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{37} & \textbf{15} & $\mathbf{n \ge 1}$ \\
-\textbf{146} & $\mathbf{2\cdot 73}$  & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{80} & \textbf{7}  & $\mathbf{n \ge 1}$ \\
+\textbf{9} & $\mathbf{3^2}$ & \textbf{New (Theorem~\ref{thm:base9}, $<10$!)} & \textbf{10} & \textbf{2} & \textbf{46} & \textbf{7} & $\mathbf{n \ge 1}$ & \checkmark \\
+$11$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $7$  & $42$ & $n \ge 1$ & \checkmark \\
+$17$     & prime       & Seal (1996), auto-rediscovered & $6$  & $1$ & $28$ & $20$ & $n \ge 2$ & \checkmark \\
+$20$     & $2^2\cdot 5$ & Kusayama (2026) / auto-proved & $8$  & $1$ & $91$ & $27$ & $n \ge 1$ & \checkmark \\
+$26$     & $2\cdot 13$ & Seal (1996), auto-rediscovered & $4$  & $1$ & $8$  & $4$  & $n \ge 1$ & \checkmark \\
+\textbf{50}  & $\mathbf{2\cdot 5^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{36} & \textbf{9}  & $\mathbf{n \ge 1}$ & \checkmark \\
+\textbf{77}  & $\mathbf{7\cdot 11}$  & \textbf{New (auto-proved, odd)} & \textbf{6} & \textbf{1} & \textbf{4}  & \textbf{51} & $\mathbf{n \ge 1}$ & \checkmark \\
+\textbf{98}  & $\mathbf{2\cdot 7^2}$ & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{37} & \textbf{15} & $\mathbf{n \ge 1}$ & \checkmark \\
+\textbf{146} & $\mathbf{2\cdot 73}$  & \textbf{New (auto-proved)} & \textbf{4} & \textbf{1} & \textbf{80} & \textbf{7}  & $\mathbf{n \ge 1}$ & \checkmark \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -376,6 +486,7 @@ Exact, zero-truncation DFA/SCC computation yields:
   \item \textbf{Base-10 Clean Carry Conduits at $p = 11, 12$}: At $p=11$, mask \texttt{0x470} yields a 29-digit outer conduit feeding a $9/0$ wire (whose $P=11, \Delta=2$ middle closure is exhaustively refuted in $3{,}180$ states); at $p=12$, mask \texttt{0x888} yields three mod-9-selected $9/0$ self-loops at $L=53$ plus an isolated 9-digit pure wire ($U = \texttt{482540568}, V = \texttt{585505518}$).
   \item \textbf{Base~12 ($p = 2 \dots 13$)}: All twelve consecutive periods $p \in \{2, \dots, 13\}$ are 100\% exact finite DAGs (zero truncation across all $16{,}380$ schedules).
   \item \textbf{Cross-Base Positive-Entropy SFTs}: Base~5 at $p=5$ (\texttt{0x12}) contains a 42-node SFT ($k_{\min} = 13, \lambda_{\max} = 1.047203$); Base~6 at $p=6$ (\texttt{0x2a}) contains a 238-node SFT ($\lambda_{\max} = 1.241278, h = 0.31183\text{ bits/digit}$) enclosing the $L=6$ self-loop underlying Hughes's Base-6 proof; Base~3 ($p \le 14$) and Base~7 ($p \le 14$) are completely classified with zero truncation, with all Base-7 1-digit self-loops ($p \le 12$) exhaustively dead for arbitrary $|M| \ge 0$.
+  \item \textbf{Exact 1-Digit Refutations in Base~5 ($p \le 14$) and Base~18 ($p \le 10$)}: Across all $16{,}382$ overflow schedules of Base~5 for $p = 2 \dots 14$ (zero truncation), ZERO symmetric 1-digit conduits exist anywhere, ZERO complementary 1-digit conduits exist for any $p \ne 8$, and at $p = 8$ all $6$ complementary conduits (across masks \texttt{0x92}, \texttt{0x94}, \texttt{0xa4}, $k_{\mathrm{ovf}} = 3$) are exhaustively dead at minimal full period $P = 16$ (\texttt{dead=6, trunc=0}) for arbitrary $|M| \ge 0$. Likewise, in Base~18 ($p = 2 \dots 10$), all complementary 1-digit conduits (\texttt{p=5}: \texttt{dead=2, trunc=0}) are exhaustively dead; and in Bases $13, 15, 19, 21, 22, 23$, ZERO complementary 1-digit conduits exist across all $p = 2 \dots 10$.
 \end{enumerate}
 \end{theorem}
 
@@ -397,6 +508,40 @@ $10$ & $8$  & \texttt{0xaa}  & $244{,}785$ & $3$ & $1{,}104$ & $0$ & $20$ & $1.0
 $10$ & $12$ & \texttt{0x888} & $136{,}653$ & $4$ & $9$     & $3$ & $9$  & $1.000000$ ($0.00000$) \\
 $13$ & $2$  & \texttt{0x2}   & $18$      & $1$ & $5$     & $0$ & $5$  & $1.000000$ ($0.00000$) \\
 $19$ & $2$  & \texttt{0x2}   & $14$      & $1$ & $4$     & $0$ & $4$  & $1.000000$ ($0.00000$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Bit-Vector SMT Middle-Block Bounds at High Growth Rate (\texorpdfstring{$\Delta \ge 2$}{Delta >= 2})}
+
+When $\Delta \ge 3$, the full Stage-2 Markovian graph $\mathcal{M}_{b,P,\sigma}$ grows too large for exhaustive explicit BFS (e.g., Base~10 at $p=11, P=22, \Delta=4$ and $p=12, P=24, \Delta=3$). To probe deeper middle lengths without memory blowup, we encode the exact $P$-step middle-block transition system directly as a quantifier-free bit-vector formula (\texttt{QF\_BV}) in SMT-LIB2 (\texttt{theory/z3\_middle\_solver.py}) and discharge it with Z3. As an end-to-end soundness sanity check, Z3 rediscovers our Base-9 $\Delta=2$ middle block $M_9 = \texttt{8783278}$ at $|M|=7$ in $0.631\,\mathrm{s}$ (independently verified in exact arithmetic). Across all high-$\Delta$ conduits of Bases $10, 3,$ and $7$ (archived in \texttt{theory/results/z3\_smt\_results.json}), Z3 establishes the following exact middle-block lower bounds:
+
+\begin{proposition}[Z3 Bit-Vector SMT Middle-Block Obstruction Bounds]\label{prop:z3}
+Under exact \texttt{QF\_BV} SMT encoding (zero \texttt{SAT}, zero \texttt{UNKNOWN} across the stated contiguous intervals):
+\begin{enumerate}
+  \item \textbf{Base~10 ($p=11, 12$)}: ALL FOUR minimal-period 1-digit complementary conduits—\texttt{0x470} at $P=22, \Delta=4$, and all three mod-9-selected \texttt{0x888} self-loops ($c_S \in \{\texttt{0x4ad}, \texttt{0xad4}, \texttt{0xd4a}\}$) at $P=24, \Delta=3$—are \textbf{100\% UNSAT for EVERY middle length $1 \le |M| \le 30$} (extending our prior Markovian BFS cap of $|M| \le 6\text{--}14$ by $2\text{--}5\times$).
+  \item \textbf{Base~3 ($p=8$)} and \textbf{Base~7 ($p=3, 12$)}: Base-3 \texttt{0x9b} ($P=16, \Delta=5$) is UNSAT for all $1 \le |M| \le 25$ (plus $|M| \in \{28, 29\}$); Base-7 \texttt{0x4} ($P=6, \Delta=1$, both conduits) is UNSAT for $1 \le |M| \le 30$; Base-7 \texttt{0x924} ($P=12, \Delta=2$, both conduits) is UNSAT for $1 \le |M| \le 25$; and Base-7 \texttt{0xd48} ($P=24, \Delta=5$) is UNSAT for $1 \le |M| \le 11$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Z3 \texttt{QF\_BV} SMT middle-block bounds (\texttt{theory/results/z3\_smt\_results.json}).}
+\label{tab:z3}
+\small
+\begin{tabular}{@{}rrllrrll@{}}
+\toprule
+Base $b$ & $p_{\mathrm{out}}$ & Mask $\sigma$ & Conduit $c_S$ & $P$ & $\Delta$ & Contiguous Range & Z3 Verdict \\
+\midrule
+$9$  & $5$  & \texttt{0x15}  & \texttt{0xa} (sanity) & $10$ & $2$ & $|M|=7$ & \textbf{SAT} ($M_9$, $0.63\,\mathrm{s}$) \\
+\midrule
+$10$ & $11$ & \texttt{0x470} & \texttt{0x597} & $22$ & $4$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+$10$ & $12$ & \texttt{0x888} & \texttt{0x4ad}, \texttt{0xad4}, \texttt{0xd4a} (all 3) & $24$ & $3$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+\midrule
+$3$  & $8$  & \texttt{0x9b}  & complementary & $16$ & $5$ & $1 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
+$7$  & $3$  & \texttt{0x4}   & \texttt{0x3}, \texttt{0x1} (both) & $6$  & $1$ & $1 \le |M| \le 30$ & \textbf{100\% UNSAT} \\
+$7$  & $12$ & \texttt{0x924} & \texttt{0x6db}, \texttt{0x249} (both) & $12$ & $2$ & $1 \le |M| \le 25$ & \textbf{100\% UNSAT} \\
+$7$  & $12$ & \texttt{0xd48} & \texttt{0x9b4} & $24$ & $5$ & $1 \le |M| \le 11$ & \textbf{100\% UNSAT} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -431,17 +576,21 @@ To complement the exact theory with large-scale Base-10 empirical evidence, we e
 
 To eliminate trusted-codebase risk from our high-speed C search engines, we provide two independent verification artifacts in \texttt{formal/}:
 \begin{enumerate}
-  \item \textbf{Zero-Dependency Trusted Python Kernel (\texttt{formal/verify\_kernel.py})}: $\sim 350$ lines using only the Python standard library, with zero imports from \texttt{theory/}. It symbolically executes every step of all 19 certificates in Table~\ref{tab:19bases}, tracks the exact minimum wire offset $n_{\min}$ to exclude underflow, certifies stepwise non-palindromicity, independently audits the affine-polynomial induction of Theorem~\ref{thm:pow2} for all $k \ge 2$, and re-verifies Theorems~\ref{thm:mod6} and~\ref{thm:mersenne}. All checks pass $100\%$ in $< 1\,\mathrm{s}$.
-  \item \textbf{Standalone Lean~4 Package (\texttt{formal/lean4/})}: Zero-Mathlib Lean~4 (\texttt{v4.14.0}) formalization containing \texttt{Lychrel/Basic.lean}, \texttt{Lychrel/MersenneInvariant.lean} (proving \texttt{phase\_difference\_mod}, \texttt{phiCharge\_root\_zero}, and \texttt{base10\_p12\_selection\_rule}), and \texttt{Lychrel/InductiveCertificate.lean} (proving universal \texttt{conduit\_soundness} and encoding the Base-9 and $b=2^k$ templates).
+  \item \textbf{Zero-Dependency Trusted Python Kernel (\texttt{formal/verify\_kernel.py})}: $\sim 350$ lines using only the Python standard library, with zero imports from \texttt{theory/}. It symbolically executes every step of all 19 certificates in Table~\ref{tab:19bases}, tracks the exact minimum wire offset $n_{\min}$ to exclude underflow, certifies stepwise non-palindromicity, independently audits the affine-polynomial induction of Theorem~\ref{thm:pow2} for all $k \ge 2$, and re-verifies Theorems~\ref{thm:mod6}, \ref{thm:mersenne}, and~\ref{thm:mod4-stage2}. All checks pass $100\%$ in $< 1\,\mathrm{s}$.
+  \item \textbf{Machine-Checked Lean~4 (\texttt{v4.14.0}) Package (\texttt{formal/lean4/})}: Zero-Mathlib standalone formalization compiled cleanly via \texttt{lake build} with \textbf{0 errors, 0 warnings, 0 \texttt{sorry}, 0 \texttt{native\_decide}, and 0 custom axioms} (verified by \texttt{\#print axioms}: only standard Lean foundations \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}). It kernel-verifies:
+  \begin{itemize}\sloppy
+    \item \texttt{Lychrel/MersenneInvariant.lean}: proves \texttt{phiCharge\_conserved} (Theorem~\ref{thm:mersenne}), \texttt{phiCharge\_root\_zero}, and \texttt{base10\_p12\_selection\_rule};
+    \item \texttt{Lychrel/InductiveCertificate.lean}: proves universal symbolic reflection soundness (\texttt{verifyCertificate\_sound}) plus \textbf{14 concrete Lychrel theorems} by pure kernel \texttt{by decide} for all $n \ge n_{\min}$: five powers of two (\texttt{base2}, \texttt{base4}, \texttt{base8}, \texttt{base16}, \texttt{base32}) and \emph{100\% of our nine non-power-of-two bases} (\texttt{base9}, \texttt{base11}, \texttt{base17}, \texttt{base20}, \texttt{base26}, \texttt{base50}, \texttt{base77}, \texttt{base98}, \texttt{base146}, each named \texttt{base\emph{b}\_is\_lychrel}).
+  \end{itemize}
 \end{enumerate}
 
 We conclude with three concrete open problems motivated directly by our results:
 \begin{conjecture}[Base-10 Multi-Digit Wire Obstruction]
-Does any of the Base-10 carry conduits at $p=8$ (\texttt{0xaa}, $k_{\min}=20$), $p=11$ (\texttt{0x470}), or $p=12$ (\texttt{0x888}, $k=1, 9$) admit a finite closing middle block $M$ of arbitrarily large length $|M|$, or does a higher-order carry obstruction prevent middle closure across all fixed-period Base-10 conduits?
+Does any of the Base-10 carry conduits at $p=8$ (\texttt{0xaa}, $k_{\min}=20$), $p=11$ (\texttt{0x470}, UNSAT for $|M| \le 30$), or $p=12$ (\texttt{0x888}, $k=1$ UNSAT for $|M| \le 30$, plus $k=9$) admit a finite closing middle block $M$ of arbitrarily large length $|M|$, or does a higher-order carry obstruction (analogous to Theorem~\ref{thm:mod4-stage2}) prevent middle closure across all fixed-period Base-10 conduits?
 \end{conjecture}
 
 \begin{conjecture}[Smallest Odd Prime Bases $b \in \{3, 5, 7\}$]
-Our exact DFA classification shows that Base~3 ($p \le 14$) has cyclic outer conduits only at $p \in \{5, 8, 10\}$, Base~5 has a positive-entropy SFT at $p=5$ (\texttt{0x12}), and Base~7 has pure cycles at $p=2$ ($k=6$) and $p=6$ ($k=44$). Resolving middle closure (via SAT/SMT or backward-from-center search) on the Base-5 $p=5$ SFT or Base-3 $p=5$ conduit is the sharpest path toward the first proof of a prime base smaller than $11$.
+Our exact DFA and SMT classification eliminates all 1-digit complementary conduits in Base~5 for $p \le 14, P \le 16$, all Base-7 1-digit conduits for $p \le 12$, and Base-3 \texttt{p=8 (0x9b)} for $|M| \le 25$, while revealing cyclic multi-digit structures including Base~3 at $p=5$ (3 truncated conduits), Base~5 at $p=5$ (\texttt{0x12}, 42-node positive-entropy SFT), and Base~7 at $p=2, 6$ ($k=6, 44$). Resolving middle closure on multi-digit SFT wires (such as Base~5 \texttt{0x12}) or Base-3 $p=5$ is the sharpest path toward the first proof of a prime base smaller than $11$.
 \end{conjecture}
 
 \begin{conjecture}[Entropy Threshold for Sporadic Lychrel Bases]

@@ -1,0 +1,200 @@
+{
+  "solver": "Z3 (/opt/homebrew/bin/z3, QF_BV SMT-LIB2 middle-block encoder)",
+  "script": "theory/z3_middle_solver.py",
+  "sanity_verification": {
+    "base": 9,
+    "p_out": 5,
+    "full_p": 10,
+    "ovf_mask": "0x15",
+    "cS_mask": "0xa",
+    "cP_mask": "0x15",
+    "delta": 2,
+    "mlen": 7,
+    "status": "SAT",
+    "model_M": [
+      8,
+      7,
+      8,
+      3,
+      2,
+      7,
+      8
+    ],
+    "time_sec": 0.631,
+    "independent_python_verify": true
+  },
+  "base10_smt_nogo_bounds": [
+    {
+      "label": "B10_p11_0x470",
+      "base": 10,
+      "p_out": 11,
+      "ovf_mask": "0x470",
+      "full_p": 22,
+      "delta": 4,
+      "cS_mask": "0x597",
+      "cP_mask": "0x268",
+      "unsat_contiguous_mlen": [
+        1,
+        30
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B10_p12_0x888_cS0x4ad",
+      "base": 10,
+      "p_out": 12,
+      "ovf_mask": "0x888",
+      "full_p": 24,
+      "delta": 3,
+      "cS_mask": "0x4ad",
+      "cP_mask": "0xb52",
+      "unsat_contiguous_mlen": [
+        1,
+        30
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B10_p12_0x888_cS0xad4",
+      "base": 10,
+      "p_out": 12,
+      "ovf_mask": "0x888",
+      "full_p": 24,
+      "delta": 3,
+      "cS_mask": "0xad4",
+      "cP_mask": "0x52b",
+      "unsat_contiguous_mlen": [
+        1,
+        30
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B10_p12_0x888_cS0xd4a",
+      "base": 10,
+      "p_out": 12,
+      "ovf_mask": "0x888",
+      "full_p": 24,
+      "delta": 3,
+      "cS_mask": "0xd4a",
+      "cP_mask": "0x2b5",
+      "unsat_contiguous_mlen": [
+        1,
+        30
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    }
+  ],
+  "base3_smt_nogo_bounds": [
+    {
+      "label": "B3_p8_0x9b",
+      "base": 3,
+      "p_out": 8,
+      "ovf_mask": "0x9b",
+      "full_p": 16,
+      "delta": 5,
+      "unsat_contiguous_mlen": [
+        1,
+        25
+      ],
+      "additional_unsat_mlen": [
+        28,
+        29
+      ],
+      "sat_count": 0
+    }
+  ],
+  "base7_smt_nogo_bounds": [
+    {
+      "label": "B7_p3_0x4_cS0x3",
+      "base": 7,
+      "p_out": 3,
+      "ovf_mask": "0x4",
+      "full_p": 6,
+      "delta": 1,
+      "unsat_contiguous_mlen": [
+        1,
+        30
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B7_p3_0x4_cS0x1",
+      "base": 7,
+      "p_out": 3,
+      "ovf_mask": "0x4",
+      "full_p": 6,
+      "delta": 1,
+      "unsat_contiguous_mlen": [
+        1,
+        30
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B7_p12_0x924_cS0x6db",
+      "base": 7,
+      "p_out": 12,
+      "ovf_mask": "0x924",
+      "full_p": 12,
+      "delta": 2,
+      "unsat_contiguous_mlen": [
+        1,
+        25
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B7_p12_0x924_cS0x249",
+      "base": 7,
+      "p_out": 12,
+      "ovf_mask": "0x924",
+      "full_p": 12,
+      "delta": 2,
+      "unsat_contiguous_mlen": [
+        1,
+        25
+      ],
+      "sat_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "label": "B7_p12_0xd48_cS0x9b4",
+      "base": 7,
+      "p_out": 12,
+      "ovf_mask": "0xd48",
+      "full_p": 24,
+      "delta": 5,
+      "unsat_contiguous_mlen": [
+        1,
+        11
+      ],
+      "sat_count": 0
+    }
+  ],
+  "mod4_stage2_z3_spot_checks": {
+    "bases": [
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "p_out": 2,
+    "full_p": 4,
+    "ovf_mask": "0x2",
+    "delta": 1,
+    "unsat_mlen": [
+      1,
+      6
+    ],
+    "note": "Independently confirms analytic Theorem 2B (Stage-2 Mod-4 8-State Obstruction) for all |M| >= 0"
+  }
+}

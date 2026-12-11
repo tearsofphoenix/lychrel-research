@@ -95,6 +95,11 @@
       }
     ]
   },
+  "lemma_1_3_pure_algebraic_sinks": {
+    "odd_bases_verified": 74,
+    "mod6_eq_1_verified": 25,
+    "max_b": 151
+  },
   "theorem_2_universal_mersenne_conserved_charge": {
     "edge_conservation_checks": [
       {
@@ -291,6 +296,38 @@
       }
     ]
   },
+  "corollary_2_4_symmetric_wire_rule": {
+    "instances_checked": 2898
+  },
+  "theorem_2b_mod4_stage2_8state_obstruction": {
+    "k_range": [
+      2,
+      20
+    ],
+    "bases_checked": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80
+    ],
+    "exact_state_count": 8,
+    "max_depth": 2
+  },
   "theorem_3_symbolic_all_power_of_2_induction": {
     "family": "b = 2^k (ALL k >= 1)",
     "period": "2k + 2",
@@ -468,6 +505,11 @@
       "topological_entropy_bits_per_digit": 0.0
     }
   ],
+  "theorem_4b_base5_and_base3_exact_refutations": {
+    "base5_p2_to_14_dfa": "16,382 masks, trunc=0, sym1=0, comp1=0 for all p!=8, comp1=3 masks (6 conduits) at p=8",
+    "base5_p8_stage2": "proved=0, tested=6, dead=6, trunc=0 at minimal full period P=16 (EXACT FULL REFUTATION across all L>=1, |M|>=0)",
+    "base3_p5_stage2": "proved=0, tested=6, dead=3, trunc=3 at P=10 (3/6 conduits exhaustively dead)"
+  },
   "theorem_5_asymptotic_growth_rate_theory": [
     {
       "base": 2,

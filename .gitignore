@@ -29,3 +29,13 @@ colab/base10_conduit_cuda
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Lean 4 build artifacts
+formal/lean4/.lake/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
